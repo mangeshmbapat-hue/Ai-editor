@@ -178,3 +178,14 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
 
 ## Project: media-watchdog
 - 2026-11-09 · owner · Visual order for this reel: dramatic newsroom with a journalist facing camera → independent YouTube studios, digital creators, podcasts, social feeds → contrasting political narratives, fact-checking → many microphones pointed at people in power. Closing on-screen text: "More voices. More accountability. Better democracy." Source: owner's cues "Start with a dramatic newsroom and a journalist facing the camera ... On-screen closing text: More voices. More accountability. Better democracy." (media-watchdog)
+
+## Project: drdo-trisonic
+- 2026-11-30 · owner · Explainer Editor, DRDO Trisonic Wind Tunnel (16:9, 1920x1080, owner's VO and locked script): where the owner gives a visual hint, build exactly what it says; fill the gaps with good visuals of the editor's own choice. Source: owner's brief, rule 1 (drdo-trisonic)
+- 2026-11-30 · owner · This video is a presentation for army officers: it must look premium and serious. Source: owner's brief, rule 2 (drdo-trisonic)
+- 2026-11-30 · owner · Keep the taught theme with one army-tone colour theme (olive / khaki / military green family, at most one accent); do not change colours much between scenes. Source: owner's brief, rule 3 (drdo-trisonic)
+- 2026-11-30 · owner · Everything comes in with effects and transitions. Source: owner's brief, rule 4 (drdo-trisonic)
+- 2026-11-30 · owner · Every image and text lands exactly when its word is spoken in the VO; nothing overlaps (no text on text, no element on another element). Source: owner's brief, rule 5 (drdo-trisonic)
+- 2026-11-30 · owner · Animations are not rushed; the viewer must see them properly. Text stays on screen long enough to read and never leaves early. Source: owner's brief, rule 6 (drdo-trisonic)
+- 2026-11-30 · owner · No screen stays empty for long and the start is never blank: the P1 "black screen" is only a very brief dark open, with the silhouettes and wind streaks appearing right away. Source: owner's brief, rule 7 (drdo-trisonic)
+- 2026-11-30 · owner · The owner wants the storyboard fast. Source: owner's brief, rule 8 (drdo-trisonic)
+- 2026-11-30 · owner · End card on black: "TESTING THE SCIENCE OF FLIGHT. BUILDING INDIA'S AEROSPACE FUTURE." with the IDRW 2.0 logo below it (logo file still to come from the owner). Source: owner's brief (drdo-trisonic)
