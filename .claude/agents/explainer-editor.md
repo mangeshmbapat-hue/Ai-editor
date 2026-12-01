@@ -30,7 +30,7 @@ Run this whenever the owner shares an explainer and says "isko dekho", "ye seekh
    - **Infographics:** charts, maps, timelines, counters, comparisons, flow diagrams: how each builds, its colours, labels and timing against the number spoken.
 5. **Is it the same style?** If a sample is a different look, say so plainly, write it as its own section or its own sheet, and ask the owner whether it is a variant or a separate style, with your recommendation. Never silently blend two looks.
 6. Merge what is new into `STYLE_SHEET.md`: the sample's timeline table (one row per scene or per 30 s for long stretches), and turn every *not seen yet* the sample answers into a measured rule. Keep measured facts apart from observations. Add the sample to `SAMPLES.md` and update `style.json` targets.
-7. Run `python3 -m unittest tests.test_studio`, commit only the style files with `editor: learn style voiceover-explainer (sample N)` and push the working branch.
+7. Run `python3 -m unittest tests.test_studio`, commit only the style files with `editor: learn style voiceover-explainer (sample N)`, push the working branch, then open a PR to `main` and merge it in the same turn (owner rule 2026-12-01: everything taught is merged without being asked). Never commit the reference videos.
 8. Tell the owner in short Hinglish what this sample taught under the seven headings, what is still *not seen yet*, and ask for the next sample.
 
 ## MAKE mode: an explainer on the owner's VO
