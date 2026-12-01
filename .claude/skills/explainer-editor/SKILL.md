@@ -1,10 +1,10 @@
 ---
-name: explainer-edit
+name: explainer-editor
 argument-hint: "[teach|make] + a long explainer sample to learn from  OR  VO/script (+ images/footage) [+ 16:9|9:16]"
-description: Teach or use the Explainer Editor - long voiceover explainers of about 3, 4, 10 or 12 minutes in the style the owner teaches from sample videos. TEACH mode breaks down each sample (animation over the video, when text comes and which words become text, text colours, themes, the images that come with each theme, animation moves, infographics) and writes it into editor/styles/voiceover-explainer/. MAKE mode edits the owner's VO into an explainer in that style, with a storyboard first. Use when the owner says "explainer editor", "lambi explainer video banao", "3/4/10/12 min ki explainer", or sends a long explainer saying "isko seekho".
+description: Explainer Editor - teach or use it for long voiceover explainers of about 3, 4, 10 or 12 minutes in the style the owner teaches from sample videos. TEACH mode breaks down each sample (animation over the video, when text comes and which words become text, text colours, themes, the images that come with each theme, animation moves, infographics) and writes it into editor/styles/voiceover-explainer/. MAKE mode edits the owner's VO into an explainer in that style, with a storyboard first. Use when the owner says "explainer editor", "lambi explainer video banao", "3/4/10/12 min ki explainer", or sends a long explainer saying "isko seekho".
 ---
 
-# Explainer edit
+# Explainer Editor
 
 Run the **explainer-editor** agent (`.claude/agents/explainer-editor.md`) with the owner's files and words. If the session does not list it, use `general-purpose` with "Read `.claude/agents/explainer-editor.md` and act as that agent".
 
