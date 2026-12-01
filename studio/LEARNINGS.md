@@ -186,3 +186,4 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
 
 ## Project: coronet-plc-scada
 - 2026-12-01 · owner · Coronet Engineers PLC/SCADA case study: Vox paper-cutout style for an engineers/industrial B2B audience; the owner's script (Script 3) is locked word for word; its on-screen texts ("Manual Operations = Hidden Losses", "Real-Time Monitoring", "Zero Human Error", "25+ Years Legacy", "Schneider Electric System Integrator", the end screen "Coronet Engineers Pvt. Ltd.", "coronet.in", "Book a Free Plant Automation Audit") appear exactly as written. Source (translated from Hindi): "edit it in Vox style ... it is an engineers/industrial B2B video ... make it exactly as written" (coronet-plc-scada)
+- 2026-12-01 · owner · Coronet PLC/SCADA video is 9:16 (vertical), not 16:9; this replaces the earlier 16:9 assumption for this video. Source (relayed by the main session): "size is 9:16 (vertical), NOT 16:9" (coronet-plc-scada)
