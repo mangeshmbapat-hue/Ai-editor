@@ -179,3 +179,15 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
 
 ## Project: media-watchdog
 - 2026-11-09 · owner · Visual order for this reel: dramatic newsroom with a journalist facing camera → independent YouTube studios, digital creators, podcasts, social feeds → contrasting political narratives, fact-checking → many microphones pointed at people in power. Closing on-screen text: "More voices. More accountability. Better democracy." Source: owner's cues "Start with a dramatic newsroom and a journalist facing the camera ... On-screen closing text: More voices. More accountability. Better democracy." (media-watchdog)
+
+## Project: coronet-panels
+- 2026-12-01 · owner · Coronet Engineers 33kV panels presentation explainer (Explainer Editor, owner script locked, 7 paras with owner visual notes):
+  - Theme: navy blue background throughout, white text, at most one accent (yellow or whatever fits). End card in white and blue.
+  - No outline/line-art objects. Build solid, shaded, realistic-looking silhouettes (electrical panel, busbars, CNC, etc.) and show the panel blast/spark properly, then the white bold text "1 Small Mistake = ₹10 Cr Plant Shutdown".
+  - Text in good fonts matching the Coronet logo typeface (bold geometric/extended sans).
+  - The owner's workers photo goes only in para 2 (Sonipat plant); use it nowhere else. Para 2 shows Sonipat/Nathupur on a map with a drone-style top view.
+  - The blue logo gets a white outline stroke of at least 4-5 px so it never merges into navy.
+  - Music light, under the VO, with an engineering/industrial feel.
+  - Every image or text lands on its spoken word, holds long enough to read comfortably, and leaves slowly and smoothly; no fast changes; smooth transitions. It is for presenting to engineers.
+  - Reference standard: the army/DRDO explainer.
+  Source: "kuch bhi ye sab outline se nahi banna chahiye ... shilhouette ya nakli type ka electric panel banana, usme blast hote hue dikhana ... theme ekdam maintain rakhna, navy blue aur white ... jis tarike se Coronet ke logo ke andar font use kiya gaya hai vaisa font ... koi bhi video ya photo ya text jaldi nahi jana chahiye ... logo ko outline ya stroke de dena white color se ... stroke kam se kam 4 ya 5" (coronet-panels)
