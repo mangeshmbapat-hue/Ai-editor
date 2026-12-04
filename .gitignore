@@ -10,3 +10,6 @@ exports/
 .env
 .env.*
 !.env.example
+
+# Owner deliverables (exports stay out of commits)
+deliverables/
