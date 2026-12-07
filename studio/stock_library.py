@@ -49,10 +49,9 @@ ITEMS = {
     "cutting-chai": "cutting chai glass", "chai-kulhad": "chai kulhad", "onion-pakoda": "onion pakoda",
     "samosa-chutney": "samosa with chutney", "bun-maska": "bun maska",
     # telecom and markets (Animation Editor, ICICI Direct explainer 2026-12-07)
-    "cell-tower": "mobile phone tower antenna", "server-rack": "data center server racks",
-    "fiber-optic": "optical fiber cables light", "sim-card": "SIM card", "router": "wireless router",
-    "india-map": "India location map blank", "documents-stack": "stack of documents paper files",
-    "calculator": "calculator", "padlock": "padlock", "construction-crane": "construction crane building site",
+    # (2026-12-07: server racks, fibre, router, India map, documents, padlock, crane, magnifier and gavel searches
+    # returned wrong photos and were removed; search better terms before adding them again)
+    "cell-tower": "mobile phone tower antenna", "sim-card": "SIM card", "calculator": "calculator",
 }
 
 
