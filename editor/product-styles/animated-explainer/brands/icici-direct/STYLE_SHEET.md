@@ -26,3 +26,8 @@ Aspect: set per video; the first ICICI Direct video (2026-12-07) is 9:16, 1080x1
 - Backgrounds vary: split slides (white lower half, orange top; white text only on the orange or on red boxes, red tags and red chart lines on the white), full orange slides, and every 3-4 slides the real telecom-tower photo large at about 10 % opacity merged into the ground. Other background imagery only when it matches the VO at that moment.
 - Charts creative: 3D gradient bars, icons on top, glow, value tags, people stacking. Certificates look real (double border, gold seal, depth, fan). Checklist items get an animated green tick (#2EAD5B) in a side column (owner exception).
 - Deliver the MP4 only.
+
+## Living motion (owner, 2026-12-07, storyboard v2 approval)
+- The tower photo layer moves very slowly for its whole section: scale 1.00 to 1.06, a small upward and sideways pan, linear.
+- Every held element (text block, chip, card, icon ring, badge, photo) floats gently while on screen (about 3 px sideways and 6 px vertical, 3-5 s cycles, each on its own phase), on the CSS `translate` property so entrances, holds and exits stay exactly as approved. Bars and other SVG parts on a baseline never float.
+- No wipe covers readable text: the outgoing scene's content blurs out just before its wipe disc starts; the wipe's orange cover clears before the next slide's first text comes up.
