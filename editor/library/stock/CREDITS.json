@@ -277,5 +277,86 @@
   "author": "Yakshitha",
   "file": "onion-pakoda.jpg",
   "fetched": "2026-11-10"
+ },
+ "cell-tower": {
+  "title": "File:Cell Tower Ciudad del Carmen2020.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Cell_Tower_Ciudad_del_Carmen2020.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cell_Tower_Ciudad_del_Carmen2020.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Cvmontuy",
+  "file": "cell-tower.jpg",
+  "fetched": "2026-12-07"
+ },
+ "server-rack": {
+  "title": "File:Duga-1 radar data center inside empty server racks 2018.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Duga-1_radar_data_center_inside_empty_server_racks_2018.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Duga-1_radar_data_center_inside_empty_server_racks_2018.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Joël van der Loo",
+  "file": "server-rack.jpg",
+  "fetched": "2026-12-07"
+ },
+ "fiber-optic": {
+  "title": "File:MoST Fiber Optic Cable Display.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/MoST_Fiber_Optic_Cable_Display.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MoST_Fiber_Optic_Cable_Display.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Winver351",
+  "file": "fiber-optic.jpg",
+  "fetched": "2026-12-07"
+ },
+ "sim-card": {
+  "title": "File:Formats de cartes SIM.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Formats_de_cartes_SIM.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Formats_de_cartes_SIM.jpg",
+  "licence": "CC BY-SA 3.0",
+  "author": "Bidouille82",
+  "file": "sim-card.jpg",
+  "fetched": "2026-12-07"
+ },
+ "router": {
+  "title": "File:Wi-fi router in North York Centre station.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Wi-fi_router_in_North_York_Centre_station.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wi-fi_router_in_North_York_Centre_station.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Al12si",
+  "file": "router.jpg",
+  "fetched": "2026-12-07"
+ },
+ "india-map": {
+  "title": "File:Blank swift (Caltoris kumara kumara).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Blank_swift_%28Caltoris_kumara_kumara%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Blank_swift_(Caltoris_kumara_kumara).jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Charles J. Sharp",
+  "file": "india-map.jpg",
+  "fetched": "2026-12-07"
+ },
+ "documents-stack": {
+  "title": "File:NORTHWEST PAPER COMPANY AT CLOQUET, MINNESOTA, ON THE ST LOUIS RIVER. DISCHARGE FROM THE SMOKE STACK RISES 800 TO... - NARA - 551567.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/NORTHWEST_PAPER_COMPANY_AT_CLOQUET%2C_MINNESOTA%2C_ON_THE_ST_LOUIS_RIVER._DISCHARGE_FROM_THE_SMOKE_STACK_RISES_800_TO..._-_NARA_-_551567.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:NORTHWEST_PAPER_COMPANY_AT_CLOQUET,_MINNESOTA,_ON_THE_ST_LOUIS_RIVER._DISCHARGE_FROM_THE_SMOKE_STACK_RISES_800_TO..._-_NARA_-_551567.jpg",
+  "licence": "Public domain",
+  "author": "Donald Emmerich",
+  "file": "documents-stack.jpg",
+  "fetched": "2026-12-07"
+ },
+ "calculator": {
+  "title": "File:Citizen SLD-100NR calculator.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Citizen_SLD-100NR_calculator.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Citizen_SLD-100NR_calculator.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "LoMit",
+  "file": "calculator.jpg",
+  "fetched": "2026-12-07"
+ },
+ "magnifier": {
+  "title": "File:Magnifying glass2.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Magnifying_glass2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Magnifying_glass2.jpg",
+  "licence": "Public domain",
+  "author": "Heptagon",
+  "file": "magnifier.jpg",
+  "fetched": "2026-12-07"
  }
 }

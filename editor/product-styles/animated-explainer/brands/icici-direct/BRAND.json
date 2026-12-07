@@ -11,8 +11,14 @@
     "bottom": "#D75624",
     "css": "linear-gradient(180deg, #ED7F22 0%, #EA7C22 45%, #E16A25 75%, #D75624 100%)"
   },
-  "text": { "colour": "#FFFFFF", "rule": "all text is white; no coloured words. Emphasis by weight, size and a soft white glow, or white text on a red carrier." },
-  "icons": { "colour": "#FFFFFF", "rule": "all icons white: line icons (stroke 5-7 px at 1080p) or white solid; never another colour" },
+  "text": {
+    "colour": "#FFFFFF",
+    "rule": "all text is white; no coloured words. Emphasis by weight, size and a soft white glow, or white text on a red carrier."
+  },
+  "icons": {
+    "colour": "#FFFFFF",
+    "rule": "all icons white: line icons (stroke 5-7 px at 1080p) or white solid; never another colour"
+  },
   "boxes": {
     "colour": "#932C21",
     "sampled_solid": "#962B1F",
@@ -24,5 +30,12 @@
   "imagery": "realistic soft cutouts (gold coins, money bag, oil barrel style product art in the banner); gold/metal tones of real objects stay natural",
   "type": "one bold geometric sans (banner reads like a rounded geometric sans such as Poppins/Gilroy); headlines bold sentence case, 2 lines max",
   "transitions": "circle wipes in the red #932C21 with an orange ground underneath (no foreign colours)",
-  "never": ["coloured text", "non-white icons", "boxes in any colour other than the red", "dark or white full-screen grounds", "random accent colours"]
+  "never": [
+    "coloured text",
+    "non-white icons",
+    "boxes in any colour other than the red",
+    "dark or white full-screen grounds",
+    "random accent colours"
+  ],
+  "aspect": "set per video; the first ICICI Direct video (2026-12-07) is 9:16, 1080x1920 (owner update). Layouts are written in fractions of the frame."
 }
