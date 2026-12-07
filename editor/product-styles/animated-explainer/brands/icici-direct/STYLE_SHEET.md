@@ -17,3 +17,12 @@ Aspect: set per video; the first ICICI Direct video (2026-12-07) is 9:16, 1080x1
 ## Motion (owner, 2026-12-07)
 - Fast in, late out: every text, icon, graph and image enters quickly on its word with a clear entrance (pop, rise, draw-on, counter), then holds until the scene change so it can be read; nothing leaves early.
 - Risk and warning scenes: a red siren light behind the warning icon (a rotating red beam plus a pulsing red glow).
+
+## Owner corrections after the first render (2026-12-07, newest wins)
+- Hold every slide until it is readable; never transition early. Merge beats so content stays on screen.
+- No overlap between consecutive slides: the outgoing slide is fully gone before incoming text/icons appear, or a clean wipe. Never two texts superimposed.
+- Graphs grow upward from on the white baseline; nothing from below it.
+- More icons: revenue gets cash/rupee-note/wallet icons, profit coins, shares certificates.
+- Backgrounds vary: split slides (white lower half, orange top; white text only on the orange or on red boxes, red tags and red chart lines on the white), full orange slides, and every 3-4 slides the real telecom-tower photo large at about 10 % opacity merged into the ground. Other background imagery only when it matches the VO at that moment.
+- Charts creative: 3D gradient bars, icons on top, glow, value tags, people stacking. Certificates look real (double border, gold seal, depth, fan). Checklist items get an animated green tick (#2EAD5B) in a side column (owner exception).
+- Deliver the MP4 only.
