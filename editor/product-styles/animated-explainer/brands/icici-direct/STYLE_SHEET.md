@@ -13,3 +13,7 @@ Owner rule 2026-12-07: every ICICI Direct video uses these colours. Values sampl
 
 Wipes: a red `#932C21` circle wipe, orange ground underneath. One type family, bold geometric sans. Built on look A's structure (`../../STYLE_SHEET.md`), recoloured to this brand.
 Aspect: set per video; the first ICICI Direct video (2026-12-07) is 9:16, 1080x1920.
+
+## Motion (owner, 2026-12-07)
+- Fast in, late out: every text, icon, graph and image enters quickly on its word with a clear entrance (pop, rise, draw-on, counter), then holds until the scene change so it can be read; nothing leaves early.
+- Risk and warning scenes: a red siren light behind the warning icon (a rotating red beam plus a pulsing red glow).
