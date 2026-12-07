@@ -55,7 +55,14 @@
       "products": "software, apps, AI tools, services explained with a voiceover",
       "status": "in use 2026-11-13 (McDonald's explainer, look A); looks B-E learned from owner samples",
       "sheet": "editor/product-styles/animated-explainer/STYLE_SHEET.md",
-      "brands": {}
+      "brands": {
+        "icici-direct": {
+          "name": "ICICI Direct (client)",
+          "status": "owner rule 2026-12-07: client colours for all ICICI Direct videos",
+          "sheet": "editor/product-styles/animated-explainer/brands/icici-direct/STYLE_SHEET.md",
+          "theme": "editor/product-styles/animated-explainer/brands/icici-direct/BRAND.json"
+        }
+      }
     },
     "history-cutout": {
       "name": "History cutout explainer (cinematic history-to-today)",
