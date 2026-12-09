@@ -403,5 +403,14 @@
   "author": "Quercus acuta",
   "file": "headphones.jpg",
   "fetched": "2026-12-09"
+ },
+ "world-map": {
+  "title": "File:Land shallow topo 2048.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Land_shallow_topo_2048.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg",
+  "licence": "Public domain",
+  "author": "Reto Stöckli/NASA GSFC (land surface, shallow water, clouds); Robert Simmon (ocean color, compositing, 3D globes, animat",
+  "file": "world-map.jpg",
+  "fetched": "2026-12-09"
  }
 }

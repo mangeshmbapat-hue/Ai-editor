@@ -32,6 +32,7 @@ ITEMS = {
     "news-studio": "television news studio", "camera-tv": "television studio camera equipment",
     "stage": "empty stage spotlight theatre", "crowd": "crowd concert audience",
     "earth": "The Blue Marble Earth",
+    "world-map": "Land shallow topo 2048",
     "laptop": "laptop computer", "smartphone": "smartphone in hand", "computer-desk": "desktop computer office",
     "supreme-court-india": "Supreme Court of India building", "parliament-india": "Parliament House New Delhi",
     "bank-building": "Reserve Bank of India Mumbai headquarters", "atm": "automated teller machine India photograph", "stock-market-screen": "stock market display board",
