@@ -1,12 +1,14 @@
-# Style sheet: AE client motion
+# Style sheet: EarnEdits style (the client's After Effects style)
 
 Slug `ae-client-motion` · family **motion graphics** · owner: After Effects Editor (`.claude/agents/after-effects-editor.md`, `/after-effects-editor`).
 
-The owner's client makes all their videos in After Effects. This sheet records that client's style so the After Effects Editor can rebuild it. Started 2026-12-09. Everything here comes from the owner's samples (`SAMPLES.md`); anything marked *not seen yet* is learned from a sample, never guessed. **Status: 1 sample learned; the owner asked for this editor to make videos on request (2026-12-09).**
+The owner's client wants reels edited like the creator **EarnEdits**, who makes everything in After Effects. When the owner says **"EarnEdits jaisa edit karo"** (or "unedits wala style"), use this sheet: it is a **bank** of looks, scenes, backgrounds, text styles and moves learned from EarnEdits reels. EarnEdits edits every reel differently, so do not copy one reel. For each line of the VO, pick creatively from the bank the scene, background, cutout treatment, text and transition that fits the words best, and keep the whole reel lively. The owner will not specify any of it (owner rule 2026-12-09). Started 2026-12-09; everything here comes from the owner's samples (`SAMPLES.md`). Never copy EarnEdits' handle, watermark, ads or end cards.
 
-Name for this look: **look 1, AI-realistic history short.** A 30 s English VO history fact ("the first touchscreen") told with photo-real AI scenes, each scene cut on the spoken idea, with After Effects camera moves, word-by-word bold type and blur-to-text holds. The owner says the client wants **the same kind of video** (2026-12-09).
+**Looks in the bank:**
+- **Look 1, AI-realistic history short** (sample 1): photo-real AI scenes, dark vintage grade, touch reactions, blueprint grid text. Sections below, up to "Look 2".
+- **Look 2, paper-collage money explainer** (sample 2, the owner's "best reel"): a new textured backdrop every ~1.7 s, sticker cutouts, flat-lay desks with props, bold mixed type, always-on subtitles. See "Look 2".
 
-Sample 1 is 40.8 s. The story is 0–30.3 s. From 30.4 s it is the creator's own ad (a retro monitor on black playing their website, URL in green, Instagram logo). That ad is trimmed from measurement and never copied; only its *screen-replace inside a monitor* technique is learned (§6).
+# Look 1: AI-realistic history short (sample 1)
 
 ## The owner's brief for this look (2026-12-09, in their words, short)
 1. Theme: dark, vintage, cinematic. Bright is also fine, but keep it **realistic**.
@@ -115,6 +117,65 @@ Rebuilt in code (`kit/practice-s1-end.html`, plates by `kit/make_plates.py`) and
 - **Blur to text:** the blur is fully on (~15 px at 1080, 8 % darker) ~0.3 s before the first word of the new line, so it starts ~0.35 s before that word.
 - **Iris:** a black circle grows from the centre in 0.25 s and reveals the next shot inside it.
 
+
+# Look 2: paper-collage money explainer (sample 2, 2026-12-09)
+A 41.5 s story (English VO, Warren Buffett's cash pile), then the creator's ad from 41.5 s (not copied). The owner calls this EarnEdits' best reel: learn every frame.
+
+## Measured
+- 480x864, 30 fps, 9:16. VO 2.8 words/s, loudness −14 LUFS.
+- **Scenes counted by hand: ~25 in 41.5 s, one every ~1.7 s** (the detector's 13 cuts per 10 s counts number flips and swings). Every scene is a different backdrop; nothing repeats except the dark porthole move.
+- Cut on the first word of the new idea, within ±0.1 s.
+- **Always-on subtitles** (unlike look 1): the spoken phrase in small white semibold sans on a dark translucent rounded box, centred at ~0.75 H, ~3–4 % of H, changing phrase by phrase. They sit on top of everything.
+- Colours: poster red #d11316, deep red #872429, warm yellow #f9b90f, blue paper #2b57c6 / #24459b, Greek blue #07336e, mat green #465e35, black chalk #212121, cream card #f6edde.
+
+## Timeline
+| Time | VO | Scene and background | Moves |
+|---|---|---|---|
+| 0.0–1.1 | Warren Buffett has | Flat-lay desk on grid paper (dollar bills, notebooks, a blue card) with a tablet showing a big-head caricature of him on green grass, speech bubble | Slow push into the tablet |
+| 1.1–3.9 | $381 billion in | His **sticker cutout** (thick white border, big head) on white; then **red-and-white wavy op-art rings grow out from behind him** to fill the frame (0.1–0.3 s), slowly breathing | Cutout pops in; head moves a little; "300" in black heavy type on a torn white paper label below; on "381" a **red sticker "81" slaps over "00"** (0.15 s, slight overshoot and tilt); "billion dollars" **writes on in yellow handwriting** across the top (~0.5 s) |
+| 3.9–5.2 | cash | **Cash fan wipe**: a fan of B&W $100 bills sweeps in rotating from the right and fills the frame, holds turning slowly | Out: bills fly out, a single bill slides diagonally across, revealing the next scene |
+| 5.2–8.6 | That's more money than the whole country of Greece makes | **Greek flag flat-lay**: the flag as tablecloth, pens laid as a frame round the centre, coins, an olive bowl, a Greek stamp, props in the corners | Words stack word by word in the centre in heavy white distressed caps (THEN THE / WHOLE / COUNTRY / OF / GREECE); on "Greece makes" a **white paper card with a 3D blue relief map of Greece** slides in from the left, tilted ~−8° → −4°, and lands over the text (~0.4 s). The map is in **blue because blue is Greece's colour** |
+| 8.6–10.3 | But he's not spending it | Real photo of him smiling, holding a $1 bill, dark brick-library wall | Yellow heavy caps BUT HE IS NOT / SPENDING IT, word by word, sliding in at the bottom |
+| 10.3–11.0 | For nearly | Counter: "one / 1" on red, "two / 2" on grey, "three / 3" on black, a hard cut per beat | Word above with red rules, huge numeral, small tally 1-2-3 at the right, square grid at the left filling up |
+| 11.0–12.0 | three years | White | Slot-machine digits roll to a big red "3" between black and grey digits; THREE YEARS below |
+| 12.0–13.1 | he's been selling | **3D paper studio**: blue backdrop, potted plants, his full-body cutout standing, **gold coins floating** near and far (near ones blurred) | Coins drift (parallax); HE'S BEEN / SELLING word by word over him |
+| 13.1–15.3 | even as the S&P 500 | Same blue set; a **chalkboard on a string swings in on a nail** | Pendulum swing settles (about −12° → +6° → −3° → 0 over ~0.7 s); S&P 500 appears letter by letter |
+| 15.3–17.6 | went up 80% | **Porthole push**: a dark tube ring sweeps in from the right; the camera pushes through it and the board is now seen inside a round dark porthole | WENT UP fades in word by word; red "80" then "%" pop in with a red 3D edge |
+| 17.6–20.5 | So while everyone else is buying, he's waiting | Green cutting-mat desk (clock, keyboard, folder, pen) | **Real hands slide and deal bills** in stop-motion steps; on "waiting" one hand rests flat on the money |
+| 20.5–22.6 | Why? Because he's done this before | Porthole push again into the hand on the bill | A **red tag "WHY"** (yellow text, black edge) sits on the palm and stays; BECAUSE HE'S DONE / THIS BEFORE word by word |
+| 22.6–25.4 | In 1999 and 2007 | Grainy blue paper | Classic serif: "In" / "And" in white, years in pink serif on dark green boxes, word by word, gentle float |
+| 25.4–26.0 | he waited | Maroon damask wall, his portrait in a gold frame | HE (grey) → WAITED (white) at the bottom |
+| 26.0–27.0 | then bought big | Fast **zoom out**: the frame is inside a ring of $100 bills | Square pixel type in black boxes: THEN, BOUGHT, then a huge BIG |
+| 27.0–29.5 | when prices crashed. And now, the market | Black chalk texture | Square pixel type, each word fading grey → white; CRASHED in red; & NOW THE / MARKET with a red underline |
+| 29.5–31.8 | is at 230% | Green grid paper | **Pixel number tiles** (white tiles, red edge) build digit by digit 2 → 20 → 200; the middle tile hops and flips 0 → 3 = 230; PERCENT types on below |
+| 31.8–33.1 | of the US economy | Same | A **postage stamp "US"** (stars, serrated edge) slides in tilted from the bottom left, and a politician's **head cutout peeks** from behind it |
+| 33.1–35.0 | That's very high | Red gradient | Yellow heavy caps THAT'S / VERY / HIGH, each line bigger, word by word |
+| 35.0–36.4 | So he's sitting on cash | His photo on blue | **The top of his head lifts like a lid, revealing a pile of gold coins inside**; yellow caps BUT HE'S / SITTING / ON CASH |
+| 36.4–37.1 | waiting | Black | WAITING in red heavy caps, wiped on letter by letter |
+| 37.1–40.0 | The real question is, do prices fall first | Wooden desk flat-lay: clipboard with white paper, headphones, tins | Black marker handwriting writes on word by word; on "do prices fall" **two hands rise from the bottom, palms up**, and **coins fall and bounce** from the top |
+| 40.0–41.5 | or does he start buying? | Same | A **yellow card slides up** over the clipboard; OR DOES HE / START / BUYING in white heavy caps, BUYING fading in |
+
+## Rules for look 2
+- **A new backdrop for every idea**, chosen for its meaning: money → bills, a desk with cash or cash fans; a country → its flag as a flat-lay and its map; time → a counter; a market → a chalkboard; danger → red; waiting → black.
+- **Flat-lays**, seen from straight above: a textured surface (grid paper, cutting mat, wood, a flag) with real props round the edges (pens, coins, clocks, keyboards, folders, headphones, stamps, food) framing an empty centre for the text. Props drift slightly.
+- **Cutouts** get a thick white sticker border. Backgrounds can grow **from behind** a cutout (op-art rings). Collage gags are welcome (a head that opens to show coins, a head peeking from behind a stamp).
+- **Maps** come printed on a white paper card that slides in, as a 3D relief in the country's main colour (Greece blue).
+- **Type changes with the scene**, never one font for the whole reel: heavy white caps (distressed on textures), yellow heavy caps on red or dark, classic serif with coloured boxes, square pixel type, black marker handwriting, yellow script. Words come one by one on their spoken word.
+- **Numbers are built**: stickers slapped over digits, digit tiles that flip, slot-machine rolls, counters that change the background per beat.
+- **Transitions**: mostly hard cuts with no effect (the owner noted this). Special ones: push into a screen, cash fan wipe, dark porthole push, fast zoom out to reveal a ring of objects.
+- **Everything keeps moving**: floating coins, a breathing background, drifting props, slow pushes.
+- **Hands**: real hand cutouts that move in stop-motion steps (dealing bills, resting, rising palms up). Moving a hand picture in steps works in code; the hand pictures come from the owner or Gemini.
+
+## Practice 2 (2026-12-09): what rebuilding sample 2, 0–5.6 s taught
+Rebuilt in code (`kit/practice-s2-opening.html`) and matched side by side with the original.
+- **Op-art rings follow the cutout's own outline.** They are bands of the distance from the cutout's edge (band ~78 px at 1080), with a slow big wobble, red #ac1420 and cream #ece8e1. Each band has a dark shadow on its inner edge, so the rings read as stacked cut paper. They grow out from the cutout in ~0.3 s, keep drifting outward slowly and breathe ±2 %.
+- **After the reveal the camera pushes in ~26 % in 0.5 s** (ease-out), then keeps creeping. The cutout fills about 40 % of the frame height.
+- **Number label:** torn white paper strip under the feet (~0.74 H before the push), black Archivo Black digits. The subtitle box overlaps its top edge. The red sticker with white digits lands over the changed digits: scale 1.5→1, rotation −10°→−3°, 0.16 s with overshoot.
+- **Handwriting:** yellow script (Caveat SemiBold, ~185 px, slight −2° tilt) about 0.95 of the frame wide at ~0.23 H. It writes left to right in 0.35 s.
+- **Cash fan wipe:** in from the top right, turned ~40°, scaling 1.25→1.06, in 0.22 s; it holds with a slow 3° turn. It leaves on a **hard cut** to the next scene, where one big bill flies across from the left to the bottom right in 0.35 s.
+- **Subtitle box:** Inter SemiBold ~46 px, white on rgba(38,38,40,.78), radius 10, at 0.755 H.
+- Sticker cutouts here have a red border (sample 2); a white border is also used. Match the border colour to the scene.
+
 ## Move library
 | Move | Seen in | Duration | Values | Easing | Notes |
 |---|---|---|---|---|---|
@@ -133,6 +194,23 @@ Rebuilt in code (`kit/practice-s1-end.html`, plates by `kit/make_plates.py`) and
 | Blur to text | s1 29.0 | 0.3 s | whole frame blur ~20 px, text builds on top | ease-out | end of a line |
 | Iris reveal | s1 30.3 | 0.25 s | a circle grows from the centre showing the next shot | linear | end |
 | Screen replace | s1 30.4 (ad) | — | video tracked into a monitor screen | — | technique only |
+| Sticker number slap | s2 2.0 | 0.15 s | a red sticker digit group lands over the old digits, scale 1.3→1, ~5° tilt | overshoot | numbers |
+| Background grows behind a cutout | s2 1.2 | 0.3 s | op-art rings scale up from the cutout outward, then breathe ±2 % | ease-out | openings |
+| Handwriting write-on | s2 3.4, 37.2 | ~0.5 s per phrase | stroke reveal, yellow script or black marker | linear | |
+| Cash fan wipe | s2 3.9–5.2 | 0.2 s in, 0.3 s out | B&W bill fan rotates in and fills the frame; bills fly out to reveal the next scene | ease-out / ease-in | money |
+| Map card slide | s2 7.5 | 0.4 s | white card with the relief map in the country's colour, from the left, −8°→−4° | ease-out | countries |
+| Background-per-beat counter | s2 10.3 | one beat each | red → grey → black backgrounds, numeral 1/2/3 | hard cuts | counts |
+| Slot-machine digits | s2 11.0 | 0.3 s | digits roll vertically and land | ease-out | |
+| Pendulum sign swing | s2 13.1 | 0.7 s | −12° → +6° → −3° → 0 around a nail | damped | boards and signs |
+| Porthole push | s2 15.3, 20.5 | 0.35 s | a dark tube ring sweeps in, the camera pushes through, the next shot sits inside a round vignette | ease-in-out | emphasis |
+| Stop-motion hands | s2 17.6 | 3–4 steps a second | hand cutouts move bills in held steps | hold frames | desks |
+| Tag on an object | s2 20.6 | 0.1 s pop | red tag with yellow word, sticks to the object | pop | questions |
+| Pixel digit tiles | s2 29.5 | 0.1 s per tile | white tiles, red edge; one tile hops and flips to change a digit | pop | big numbers |
+| Stamp + peeking head | s2 31.8 | 0.4 s | serrated stamp slides in tilted; a head cutout peeks from behind | ease-out | countries, people |
+| Head lid gag | s2 35.3 | 0.5 s | the top of the head cutout lifts and tilts; a pile of coins shows inside | ease-out | "sitting on cash" style lines |
+| Rising hands + falling coins | s2 38.4 | 0.4 s, then bounce | hand cutouts rise from the bottom; coins fall with a bounce | gravity | questions about money |
+| Card slide-up | s2 40.0 | 0.3 s | a yellow card slides up over the scene with the closing question | ease-out | endings |
+
 
 ## What code can and cannot rebuild
 - Can: every camera move, push, pan, zoom-out reveal, focus pull, blur, text animator, name tag, glow line draw, crack overlay, page peel, iris wipe, phone pop and drop, screen replace on a still or a slow-moving shot.
