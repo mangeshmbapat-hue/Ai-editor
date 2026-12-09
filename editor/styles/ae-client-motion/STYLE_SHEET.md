@@ -1,8 +1,8 @@
 # Style sheet: AE client motion
 
-Slug `ae-client-motion` · family **motion graphics** · owner: AE Editor (`.claude/agents/ae-editor.md`).
+Slug `ae-client-motion` · family **motion graphics** · owner: After Effects Editor (`.claude/agents/after-effects-editor.md`, `/after-effects-editor`).
 
-The owner's client makes all their videos in After Effects. This sheet records that client's style so the AE Editor can rebuild it. Started 2026-12-09. Everything here comes from the owner's samples (`SAMPLES.md`); anything marked *not seen yet* is learned from a sample, never guessed. **Status: learning (1 sample), not approved.**
+The owner's client makes all their videos in After Effects. This sheet records that client's style so the After Effects Editor can rebuild it. Started 2026-12-09. Everything here comes from the owner's samples (`SAMPLES.md`); anything marked *not seen yet* is learned from a sample, never guessed. **Status: 1 sample learned; the owner asked for this editor to make videos on request (2026-12-09).**
 
 Name for this look: **look 1, AI-realistic history short.** A 30 s English VO history fact ("the first touchscreen") told with photo-real AI scenes, each scene cut on the spoken idea, with After Effects camera moves, word-by-word bold type and blur-to-text holds. The owner says the client wants **the same kind of video** (2026-12-09).
 
@@ -99,11 +99,11 @@ Most of this look is photo-real AI pictures with only **slight movement**. The o
 - **The owner's photos:** the owner sends plain photos (for example, a front photo of a person). A front photo can be used as it is.
 - **New pose or action** (the person touching a computer, drawing with a pen, holding a phone): the editor cannot paint a new photo-real picture itself. It writes one exact Gemini prompt per scene (photo to attach, pose, action, setting, era, light, 9:16). The owner makes the picture in Gemini and sends it back. Never present a code composite as a generated photo.
 - **Slight movement in code**, on every picture:
-  - head move: only a gentle left-right sway, slow and smooth: about ±5° yaw with ±2° roll, left then right then back over ~3 s, with a slow ~6 % push. Never turn the face round (16° was far too much) and never so small it cannot be seen (3° over 4 s was too slow). Owner rule 2026-12-09. Code: `editor/styles/ae-client-motion/kit/headturn.py`
+  - head move: **none in code.** Three code tests (3° tilt, 16° turn, ±5° sway) were all rejected by the owner (2026-12-09). Portraits stay still with a slow push; real head motion only from a Gemini video the owner makes.
   - hand: a hand layer slides in or moves a little
   - slow push of 3–5 %
   - effects for the touched thing (glow, crack, page pull)
-- Tested 2026-12-09: v1 (3° tilt over 4 s) too slow; v2 (16° turn) far too much, the face flipped; v3 (gentle ±5° left-right sway, ~3 s) sent for approval.
+
 
 ## Move library
 | Move | Seen in | Duration | Values | Easing | Notes |
@@ -113,7 +113,7 @@ Most of this look is photo-real AI pictures with only **slight movement**. The o
 | Phone crack | s1 2.0 | 0.2 s | shake + motion blur, cracked screen after | — | on the word |
 | Calendar page pull | s1 3.0 | 0.3 s | a hand pulls the old page down; it falls out | ease-in | every date change |
 | Name tag | s1 5.6 | 0.3 s | red box pops, text wipes in left→right | ease-out | tracks with the push |
-| Head sway | s1 4.3, 26.5 | ~3 s cycle | gentle left-right, ±5° yaw, ±2° roll, slow push ~6 % | sine | portraits; `kit/headturn.py` |
+| Portrait hold | s1 4.3, 26.5 | whole scene | still picture, slow push ~4 % (the sample's head sway is AI video) | ease-out | no code head motion |
 | Word-by-word slide | s1 12.7, 16.6, 21.0, 25.3, 29.0 | 0.25 s per word | slide in from the right + blur + fade | ease-out | stays stacked |
 | Italic cutaway word | s1 14.5–16.5 | the word's length | small white italic serif, centre | fade | one per cut |
 | Zoom-out reveal | s1 17.4 | 0.6 s | sky → control room window | ease-out | text locked to the sky |
