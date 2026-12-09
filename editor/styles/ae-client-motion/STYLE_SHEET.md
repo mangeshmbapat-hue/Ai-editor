@@ -99,7 +99,8 @@ The owner's client wants reels edited like the creator **EarnEdits**, who makes 
 ## AI-made scenes
 Most of this look is photo-real AI pictures with only **slight movement**. The owner does not ask for full AI video clips (2026-12-09). The studio has no image-generation API; the owner uses Gemini.
 - **The owner's photos:** the owner sends plain photos (for example, a front photo of a person). A front photo can be used as it is.
-- **New pose or action** (the person touching a computer, drawing with a pen, holding a phone): the editor cannot paint a new photo-real picture itself. It writes one exact Gemini prompt per scene (photo to attach, pose, action, setting, era, light, 9:16). The owner makes the picture in Gemini and sends it back. Never present a code composite as a generated photo.
+- **Free stock first** (owner rule 2026-12-09): hands, machines, laptops, phones, radar screens, money, coins, props and textures come from the studio library `editor/library/stock/` or Wikimedia Commons and NASA via `studio/stock_library.py`. Use free licences only, credit every picture, and check each one by eye.
+- **New pose or action that free stock cannot show** (a specific person touching a computer, drawing with a pen, holding a phone): the editor cannot paint a new photo-real picture itself. It writes one exact Gemini prompt per scene (photo to attach, pose, action, setting, era, light, 9:16). The owner makes the picture in Gemini and sends it back. Never present a code composite as a generated photo.
 - **Slight movement in code**, on every picture:
   - head move: **none in code.** Three code tests (3° tilt, 16° turn, ±5° sway) were all rejected by the owner (2026-12-09). Portraits stay still with a slow push; real head motion only from a Gemini video the owner makes.
   - hand: a hand layer slides in or moves a little
@@ -164,7 +165,7 @@ A 41.5 s story (English VO, Warren Buffett's cash pile), then the creator's ad f
 - **Numbers are built**: stickers slapped over digits, digit tiles that flip, slot-machine rolls, counters that change the background per beat.
 - **Transitions**: mostly hard cuts with no effect (the owner noted this). Special ones: push into a screen, cash fan wipe, dark porthole push, fast zoom out to reveal a ring of objects.
 - **Everything keeps moving**: floating coins, a breathing background, drifting props, slow pushes.
-- **Hands**: real hand cutouts that move in stop-motion steps (dealing bills, resting, rising palms up). Moving a hand picture in steps works in code; the hand pictures come from the owner or Gemini.
+- **Hands**: real hand cutouts that move in stop-motion steps (dealing bills, resting, rising palms up). Moving a hand picture in steps works in code; the hand pictures come from free stock (Commons), the owner or Gemini.
 
 ## Practice 2 (2026-12-09): what rebuilding sample 2, 0–5.6 s taught
 Rebuilt in code (`kit/practice-s2-opening.html`) and matched side by side with the original.

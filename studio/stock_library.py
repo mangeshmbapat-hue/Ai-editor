@@ -45,6 +45,14 @@ ITEMS = {
     "editing-suite": "video editing workstation monitors", "headphones": "studio headphones",
     "ruler": "wooden ruler centimetre", "diamond": "brilliant cut diamond gemstone", "megaphone": "megaphone loudspeaker",
     "perfume": "perfume bottle glass", "magnifier": "magnifying glass", "spotlight": "stage spotlight lamp",
+    # After Effects Editor (EarnEdits style, 2026-12-09): hands, machines, desk props, money, flat-lay surfaces
+    "hand-pointing": "hand pointing index finger isolated", "hand-open-palm": "open palm hand isolated white background",
+    "hands-holding-phone": "hands holding smartphone", "vintage-computer": "DEC VT100 terminal",
+    "crt-monitor": "CRT monitor computer old", "radar-screen": "radar screen display air traffic control",
+    "oscilloscope": "oscilloscope vintage", "typewriter": "typewriter vintage", "rotary-phone": "rotary telephone",
+    "money-dollar-100": "100 dollar bill series 2013 front", "dollar-bundle": "stack of 100 dollar bills",
+    "gold-coins": "gold coins pile", "clipboard": "clipboard with paper", "chalkboard": "blank chalkboard wooden frame",
+    "wood-desk": "wooden table top texture", "grid-paper": "graph paper texture", "postage-stamp": "postage stamp vintage",
     # food (Animation Editor, Chamosa 2026-11-10: real items on every scene)
     "cutting-chai": "cutting chai glass", "chai-kulhad": "chai kulhad", "onion-pakoda": "onion pakoda",
     "samosa-chutney": "samosa with chutney", "bun-maska": "bun maska",
