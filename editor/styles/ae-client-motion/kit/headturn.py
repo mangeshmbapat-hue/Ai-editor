@@ -19,13 +19,14 @@ def sample(img, sx, sy):
     return (a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy
 def ease(t): t=min(max(t,0),1); return t*t*(3-2*t)
 def eout(t): t=min(max(t,0),1); return 1-(1-t)**3
-fps, dur = 30, 3.5
+fps, dur = 30, 4.0
 p = subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(fps),"-i","-",
      "-c:v","libx264","-pix_fmt","yuv420p","-crf","18",out], stdin=subprocess.PIPE)
 for i in range(int(fps*dur)):
     t = i/fps
-    k = ease((t-0.3)/1.2)
-    yaw = math.radians(16)*k; roll = math.radians(-4)*k; pitch = math.radians(-5)*k
+    # gentle left-right sway (owner rule 2026-12-09): left, then right, then back, about 3 s, smooth
+    s = math.sin(2*math.pi*t/3.0) * ease(t/0.4)
+    yaw = math.radians(5)*s; roll = math.radians(2)*s; pitch = 0.0
     # roll: rotate output coords around neck (inverse)
     dx, dy = xx-px, yy-py
     rxx = px + dx*math.cos(roll) - dy*math.sin(roll); ryy = py + dx*math.sin(roll) + dy*math.cos(roll)
@@ -35,7 +36,7 @@ for i in range(int(fps*dur)):
     sx = cx + su*rx; sy = cy + sv*ry
     sx = xx + (sx-xx)*M; sy = yy + (sy-yy)*M         # only inside the feathered head
     fr = sample(A, sx, sy)
-    z = 1.0 + 0.22*eout(t/2.2) + 0.02*(t/dur)        # push like the sample
+    z = 1.0 + 0.06*(t/dur)                           # slow steady push
     cw, ch = W/z, H/z; x0, y0 = (cx/W)*(W-cw)*1.0, (cy/H)*(H-ch)*1.0
     img = Image.fromarray(fr.clip(0,255).astype(np.uint8)).crop((x0,y0,x0+cw,y0+ch)).resize((W,H), Image.LANCZOS)
     p.stdin.write(img.tobytes())
