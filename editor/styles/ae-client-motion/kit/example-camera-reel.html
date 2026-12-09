@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:TT;src:url(BowlbyOneSC-Regular.ttf)}@font-face{font-family:MS;src:url(Montserrat.ttf);font-weight:100 900}html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// "Trillion-fps camera" reel, EarnEdits look 3 (camera mascot, vintage neon) + the camera-journey rules.
+// One canvas, scenes cut on the VO word (words.json times), vintage overlay on every frame, no subtitles.
+const W=1080,H=1920,MAIN=document.getElementById('c').getContext('2d');let ctx=MAIN;
+const OFF=document.createElement('canvas');OFF.width=W;OFF.height=H;const OX=OFF.getContext('2d');
+const BC=document.createElement('canvas');BC.width=W;BC.height=H;const BX=BC.getContext('2d');
+window.READY=false;window.DUR=35.85;const IMG={};
+const files={cam:'assets/camera_mascot.png',mit:'../../../library/stock/mit-dome.jpg',brick:'../../../library/stock/brick-wall.jpg',lab:'../../../library/stock/laser-lab.jpg',bottle:'assets/glass_bottle.png',watch:'../../../library/stock/stopwatch.jpg'};
+let left=Object.keys(files).length;for(const n in files){const i=new Image();i.onload=i.onerror=()=>{if(--left===0)go()};i.src=files[n];IMG[n]=i}
+function go(){Promise.all([document.fonts.load('100px TT'),document.fonts.load('800 100px MS')]).then(()=>{render(0);window.READY=true})}
+window.__timelines={main:{seek(t){render(t)}}};
+const ok=n=>IMG[n]&&IMG[n].naturalWidth>0;
+</script><script src="ae-moves.js"></script><script>
+// ---------- scenes (VO times from words.json) ----------
+const S=[
+ [0.00,1.82,T=>{ // A camera so fast: mascot drops in, orange starburst, speed lines; dashes off right at 1.45
+   darkStudio('#5a4aa8');speedLines(T,cl((T-.9)/.2)*.9);starburst(W/2,H*.5,340,ORANGE,T,.18);
+   const drop=ei(T/.3),land=T>.3?Math.sin(cl((T-.3)/.18)*Math.PI)*.12:0;let x=W/2+ei((T-1.45)/.35)*W*1.2,y=lerp(-500,H*.5,drop);
+   if(T<.3){ctx.save();ctx.globalAlpha=.35;mascot(x,y-120,520,T,{eyes:false});ctx.restore()}
+   ctx.save();ctx.translate(x,y);ctx.scale(1+land,1-land);ctx.translate(-x,-y);mascot(x,y,520,T,{pose:'stand',walk:T>1.4,look:T>1.2?1:0});ctx.restore();
+   neon('A CAMERA',W/2,H*.22,140,T,.2);neon('SO FAST',W/2,H*.8,150,T,.98,{face:'#f3d27a'})}],
+ [1.82,4.44,T=>{ // it could film light itself as it moved: mascot on a tripod films a light pulse; the camera tracks the pulse
+   const lt=T-1.82,pan=eio((T-3.1)/1.2)*W*.35;darkStudio('#2f6a86');ctx.save();ctx.translate(-pan,0);
+   outline('LIGHT',W/2,H*.385,260,T,2.38);starburst(W*.28,H*.56,240,PINK,T,1.9);mascot(W*.28,H*.55,360,T,{pose:'tripod',look:1,lookY:.1});
+   const px=T<3.1?lerp(W*1.05,W*.62,eo((T-2.3)/.8)):lerp(W*.62,W*1.6,eio((T-3.1)/1.3));if(T>2.3)pulse(px,H*.55,GREEN,T<3.1?-260:300,90);ctx.restore();
+   neon('IT COULD FILM',W/2,H*.2,104,T,1.92);neon('LIGHT ITSELF',W/2,H*.27,104,T,2.38,{face:'#eaffb0'});floorText('AS IT MOVED',H*.8,150,T,3.14)}],
+ [4.44,5.88,T=>{ // In 2011: the camera pulls back smoothly while a brick wall builds behind the mascot; 2011 lands on the wall, the mascot looks up at it
+   const z=lerp(1.22,1,eio((T-4.44)/1.44));ctx.save();ctx.translate(W/2,H*.62);ctx.scale(z,z);ctx.translate(-W/2,-H*.62);darkStudio('#6a4a3a');bricks(T,4.44,.6,false);
+   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(W/2,H*.86,300,40,0,0,7);ctx.fill();
+   mascot(W/2,H*.66,400,T,{pose:'stand',lookY:lerp(0,-.8,eo((T-4.7)/.3)),look:0});
+   neon('IN',W/2,H*.2,120,T,4.5);neon('2011',W/2,H*.32,300,T,4.68);ctx.restore()}],
+ [5.88,7.46,T=>{ // researchers at MIT built: MIT dome, treated, rises from below with a slow push
+   const r=eo((T-5.88)/.5),z=1.12+.05*(T-5.88);ctx.fillStyle='#0d0f14';ctx.fillRect(0,0,W,H);cover('mit',z,.5,.62,'sepia(.55) saturate(.7) contrast(1.15) brightness(.8)',0,(1-r)*600);
+   ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(0,0,W,H);neon('RESEARCHERS',W/2,H*.2,120,T,5.9);neon('AT MIT',W/2,H*.29,170,T,6.58,{face:'#f3d27a'});neon('BUILT',W/2,H*.86,130,T,6.94)}],
+ [7.46,8.88,T=>{ // a camera that captured: laser lab, the mascot rises onto the bench; same frame, x-ray blink on "captured"
+   const xr=xray(T,[8.14]);const z=1.08+.04*(T-7.46);cover('lab',z,.74,.5,xr?'brightness(.3) sepia(1) hue-rotate(180deg) saturate(3)':'sepia(.3) contrast(1.15) brightness(.6) blur(6px)');
+   const r=eo((T-7.5)/.45);mascot(W/2,lerp(H*1.2,H*.6,r),480,T,{pose:'stand',filter:xr?'brightness(.4) sepia(1) hue-rotate(180deg) saturate(3)':null});
+   neon('A CAMERA THAT',W/2,H*.2,108,T,7.5,{tint:xr?VIOLET:null});neon('CAPTURED',W/2,H*.28,150,T,8.14,{tint:xr?VIOLET:null})}],
+ [8.88,11.32,T=>{ // about 1 trillion frames per second: background blur, film strip rushes, slot digits, outline TRILLION; zoom into one frame at the end
+   const z=1+ei((T-10.9)/.42)*2.2;ctx.save();ctx.translate(W/2,H*.62);ctx.scale(z,z);ctx.translate(-W/2,-H*.62);
+   cover('lab',1.2,.74,.5,'sepia(.3) contrast(1.1) brightness(.5) blur(18px)');outline('TRILLION',W/2,H*.4,250,T,9.3);
+   filmStrip(H*.62,T,lerp(5200,900,eo((T-9.82)/1)),340);ctx.restore();neon('ABOUT',W/2,H*.15,96,T,8.9);digits('1,000,000,000,000',W/2,H*.25,84,T,8.88);neon('FRAMES PER SECOND',W/2,H*.83,96,T,9.82)}],
+ [11.32,13.36,T=>{ // It slowed time so much: stopwatch, slow push, the second hand drags with motion trails that fade as time slows
+   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);const z=.85+.05*(T-11.32);cover('watch',z,.584,.512,'sepia(.35) contrast(1.1) brightness(.75)');
+   const cx=W/2,cy=H/2,sp=lerp(14,.6,eo((T-11.5)/1.4)),a=(T-11.32)*sp;ctx.save();ctx.translate(cx,cy);for(let i=0;i<10;i++){ctx.save();ctx.rotate(a-i*.05*sp/14);ctx.globalAlpha=(1-i/10)*.6;ctx.fillStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=20;ctx.fillRect(-5,-300*z/.85,10,300*z/.85);ctx.restore()}ctx.restore();
+   neon('IT SLOWED',W/2,H*.13,120,T,11.32);outline('TIME',W/2,H*.215,200,T,11.78);neon('SO MUCH',W/2,H*.86,130,T,12.18)}],
+ [13.36,15.24,T=>{ // a pulse of laser light could be seen: dolly forward down the laser bench, a red pulse runs along the beam
+   const z=1.05+eio((T-13.36)/1.9)*.35;cover('lab',z,.76,.55,'sepia(.25) contrast(1.15) brightness(.65)');
+   const k=((T-13.5)/.9)%1;beam(-50,H*.62,W+50,H*.5,'rgba(255,40,40,.5)',10,.7);if(T>13.5)pulse(lerp(-50,W+50,k),lerp(H*.62,H*.5,k),RED,320,110);
+   neon('A PULSE OF',W/2,H*.18,110,T,13.48);neon('LASER LIGHT',W/2,H*.26,150,T,14.04,{glow:'#ff6a5a'});floorText('COULD BE SEEN',H*.82,120,T,14.62)}],
+ [15.24,18.14,T=>{ // travelling through a bottle, like a ripple: the hero shot; lateral drift, the wavefront crawls through the bottle
+   const dx=lerp(60,-60,(T-15.24)/2.9);darkStudio('#7a5236');ctx.save();ctx.translate(dx,0);const b=bottle(W/2,H*.82,900,T);
+   const k=cl((T-15.5)/2.4);ripple(b,k);if(T>16.95){const rk=(T-17.06)*1.4;for(let i=0;i<3;i++){const rr=(rk-i*.25);if(rr>0&&rr<1){ctx.save();ctx.globalAlpha=1-rr;ctx.strokeStyle=ORANGE;ctx.lineWidth=6;ctx.shadowColor=ORANGE;ctx.shadowBlur=20;ctx.beginPath();ctx.ellipse(W/2,H*.86,80+rr*460,(80+rr*460)*.22,0,0,7);ctx.stroke();ctx.restore()}}}ctx.restore();
+   neon('TRAVELLING THROUGH',W/2,H*.11,96,T,15.24);neon('A BOTTLE',W/2,H*.18,140,T,15.92,{face:'#f3d27a'});outline('LIKE A RIPPLE',W/2,H*.93,130,T,16.72,'rgba(255,190,120,.95)')}],
+ [18.14,20.28,T=>{ // But there was one catch: negative flash, pink starburst, the mascot lying with its feet out
+   darkStudio('#8a3468');starburst(W/2,H*.56,320,PINK,T,18.2,.2);outline('CATCH',W/2,H*.31,200,T,19.42);
+   const k=back((T-18.2)/.25);ctx.save();ctx.translate(W/2,H*.57);ctx.scale(k,k);ctx.translate(-W/2,-H*.57);mascot(W/2,H*.57,440,T,{pose:'lie',rot:-.08,look:-.6,lookY:-.3});ctx.restore();
+   neon('BUT THERE WAS',W/2,H*.2,110,T,18.14);neon('ONE CATCH',W/2,H*.82,150,T,19.12,{face:'#f3d27a'})}],
+ [20.28,22.88,T=>{ // It couldn't capture the moment in a single shot: same frame, a shutter blink, the one photo comes out empty and gets a red X
+   darkStudio('#3e5f86');const sh=xray(T,[21.0,22.08],.08);mascot(W*.3,H*.56,360,T,{pose:'tripod',look:1,filter:sh?'brightness(.4) sepia(1) hue-rotate(180deg) saturate(3)':null});
+   const pk=eo((T-21.2)/.35);if(T>21.2){ctx.save();ctx.translate(W*.7,H*.55);ctx.rotate(lerp(-.4,.08,pk));ctx.scale(pk,pk);ctx.fillStyle='#f4f1e6';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=30;ctx.fillRect(-170,-210,340,420);ctx.shadowBlur=0;ctx.fillStyle='#1b1d24';ctx.fillRect(-145,-185,290,300);
+     ctx.fillStyle='rgba(255,255,255,.12)';ctx.font='60px TT';ctx.textAlign='center';ctx.fillText('?',0,-20);ctx.restore()}
+   if(T>22.1){const xk=eo((T-22.1)/.15);ctx.save();ctx.translate(W*.7,H*.52);ctx.strokeStyle=RED;ctx.lineWidth=36;ctx.lineCap='round';ctx.shadowColor=RED;ctx.shadowBlur=20;ctx.beginPath();ctx.moveTo(-150*xk,-150*xk);ctx.lineTo(150*xk,150*xk);ctx.moveTo(150*xk,-150*xk);ctx.lineTo(-150*xk,150*xk);ctx.stroke();ctx.restore()}
+   neon("IT COULDN'T CAPTURE",W/2,H*.15,96,T,20.3,{tint:sh?VIOLET:null});neon('THE MOMENT',W/2,H*.22,130,T,21.22,{tint:sh?VIOLET:null});neon('IN A SINGLE SHOT',W/2,H*.85,110,T,21.7,{tint:sh?VIOLET:null})}],
+ [22.88,25.48,T=>{ // It fired the laser again and again: same frame, the laser fires on every beat with a flash; AGAIN stacks; counter climbs
+   const fires=[23.58,24.26,24.64,24.98,25.2,25.35],f=fires.filter(x=>T>=x).length;cover('lab',1.15,.76,.55,'sepia(.25) contrast(1.15) brightness(.55)');
+   fires.forEach(x=>{const a=1-cl((T-x)/.25);if(T>=x&&a>0){beam(-50,H*.6,W+50,H*.6,'rgba(255,40,40,.9)',26,a);glow(W*.15,H*.6,300,RED,a)}});
+   neon('IT FIRED THE LASER',W/2,H*.14,100,T,22.9,{glow:'#ff6a5a'});['AGAIN','AND AGAIN'].forEach((s,i)=>neon(s,W/2,H*(.3+i*.09),i?110:150,T,[23.82,24.26][i]));
+   digits('x'+String(Math.min(9999,Math.round(Math.pow(f,4.3)))),W/2,H*.82,150,T,23.6)}],
+ [25.48,26.86,T=>{ // and stitched the slices together: the bottle shot in vertical slices slides in from top and bottom and stitches
+   darkStudio('#7a5236');const n=7,b0={x0:W*.12,x1:W*.88};const sw=(b0.x1-b0.x0)/n;
+   for(let i=0;i<n;i++){const k=eo((T-25.5-i*.07)/.35),dy=(1-k)*(i%2?1:-1)*H*.7;ctx.save();ctx.beginPath();ctx.rect(b0.x0+i*sw+3,H*.24,sw-6,H*.64);ctx.clip();ctx.translate(0,dy);const pg=ctx.createLinearGradient(0,H*.24,0,H*.88);pg.addColorStop(0,'#2c2219');pg.addColorStop(1,'#0e0b08');ctx.fillStyle=pg;ctx.fillRect(0,0,W,H);const b=bottle(W/2,H*.86,1080,T);ripple(b,.15+i*.1);ctx.restore()}
+   if(T>26.2){ctx.save();ctx.strokeStyle='#f4f1e6';ctx.lineWidth=5;ctx.setLineDash([22,16]);for(let i=1;i<n;i++){const x=b0.x0+i*sw,k=eo((T-26.2-i*.03)/.25);ctx.beginPath();ctx.moveTo(x,H*.3);ctx.lineTo(x,lerp(H*.3,H*.84,k));ctx.stroke()}ctx.restore()}
+   neon('STITCHED',W/2,H*.13,150,T,25.48);neon('THE SLICES TOGETHER',W/2,H*.9,96,T,26.08)}],
+ [26.86,29.14,T=>{ // What sounded like magic: background blur, violet starburst, sparkles burst around the mascot
+   const b={};cover('lab',1.25,.74,.5,'sepia(.3) contrast(1.1) brightness(.55) blur(22px) hue-rotate(220deg)');starburst(W/2,H*.52,360,'#8a5cff',T,27.9);sparkles(W/2,H*.52,560,T,28.16,46);
+   mascot(W/2,H*.53,420,T,{pose:'stand',look:Math.sin(T*3)*.6,lookY:-.3});neon('WHAT SOUNDED LIKE',W/2,H*.17,100,T,26.86);neon('MAGIC',W/2,H*.86,220,T,28.16,{face:'#f7e0ff',glow:'#c79bff'})}],
+ [29.14,32.18,T=>{ // was actually a new way of watching light move: start on the mascot's eye, dolly back; the light runs through the words
+   const z=lerp(3.4,1,eio((T-29.14)/1.1));ctx.save();ctx.translate(W/2,H*.6);ctx.scale(z,z);ctx.translate(-W/2,-H*.6);bricks(T,28.0,.01,true);mascot(W/2,H*.62,460,T,{pose:'stand',look:T>30.8?lerp(-1,1,cl((T-30.8)/.8)):0});ctx.restore();
+   const lx=lerp(-200,W+200,cl((T-30.84)/.9));neon('WAS ACTUALLY',W/2,H*.15,104,T,29.14);neon('A NEW WAY',W/2,H*.23,150,T,29.8,{face:'#f3d27a'});neon('OF WATCHING',W/2,H*.83,110,T,30.34,{lit:lx});neon('LIGHT MOVE',W/2,H*.9,130,T,30.84,{lit:lx});
+   if(T>30.84&&T<31.8)pulse(lx,H*.865,GREEN,300,80)}],
+ [32.18,35.85,T=>{ // Turn impossible ideas into incredible edits: the edit timeline builds; IMPOSSIBLE outline swaps to INCREDIBLE
+   const z=1.12-.08*eo((T-32.18)/3);ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);editUI(T,32.18);ctx.restore();ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,H);
+   if(T<33.9){neon('TURN IMPOSSIBLE',W/2,H*.46,96,T,32.18);neon('IDEAS',W/2,H*.54,150,T,33.0,{face:'#f3d27a'})}else{neon('INTO INCREDIBLE',W/2,H*.46,96,T,33.44);neon('EDITS',W/2,H*.54,160,T,34.58,{face:'#f3d27a'})}}],
+];
+const CUTFX=[[4.44,'neg'],[18.14,'neg'],[25.48,'white'],[29.14,'neg']];
+const WHIP=[1.82,5.88,11.32,13.36,15.24,26.86,32.18];   // whip pans at these cuts
+function render(t){const T=Math.min(t,window.DUR-.001);ctx=OX;ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
+  const sc=S.find(s=>T>=s[0]&&T<s[1])||S[S.length-1];ctx.save();sc[2](T);ctx.restore();
+  ctx=MAIN;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  let dx=0,bl=0;WHIP.forEach(w=>{const d=T-w;if(d>-.1&&d<0){dx=-ei((d+.1)/.1)*W*.5;bl=30*ei((d+.1)/.1)}else if(d>=0&&d<.12){dx=(1-eo(d/.12))*W*.5;bl=30*(1-eo(d/.12))}});
+  if(bl>0){ctx.filter=`blur(${bl.toFixed(1)}px)`;for(let i=-2;i<=2;i++){ctx.globalAlpha=.3;ctx.drawImage(OFF,dx+i*bl*1.5,0)}ctx.globalAlpha=1;ctx.filter='none'}else ctx.drawImage(OFF,0,0);
+  CUTFX.forEach(([c,k])=>{if(k==='neg')negFlash(T,c,.1);else whiteFlash(T,c,.15)});vintage(T)}
+</script></body></html>

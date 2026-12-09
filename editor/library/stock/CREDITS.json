@@ -421,5 +421,50 @@
   "author": "unknown",
   "file": "film-camera.jpg",
   "fetched": "2026-12-09"
+ },
+ "mit-dome": {
+  "title": "File:MIT, Great Dome.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/MIT%2C_Great_Dome.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MIT,_Great_Dome.jpg",
+  "licence": "CC BY 2.0",
+  "author": "R Boed",
+  "file": "mit-dome.jpg",
+  "fetched": "2026-12-09"
+ },
+ "brick-wall": {
+  "title": "File:Red brick wall texture.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Red_brick_wall_texture.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_brick_wall_texture.JPG",
+  "licence": "CC BY-SA 3.0",
+  "author": "M0tty",
+  "file": "brick-wall.jpg",
+  "fetched": "2026-12-09"
+ },
+ "laser-lab": {
+  "title": "File:Laser Optics - Idaho National Laboratory.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Laser_Optics_-_Idaho_National_Laboratory.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Laser_Optics_-_Idaho_National_Laboratory.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Idaho National Laboratory",
+  "file": "laser-lab.jpg",
+  "fetched": "2026-12-09"
+ },
+ "camera-ae1": {
+  "title": "File:Canon AE-1 front with 50mm lens.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Canon_AE-1_front_with_50mm_lens.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Canon_AE-1_front_with_50mm_lens.jpg",
+  "licence": "CC BY-SA 3.0",
+  "author": "en:User:Cburnett",
+  "file": "camera-ae1.jpg",
+  "fetched": "2026-12-09"
+ },
+ "glass-bottle-2": {
+  "title": "File:A purple glass bottle.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/A_purple_glass_bottle.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_purple_glass_bottle.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Pixloom",
+  "file": "glass-bottle-2.jpg",
+  "fetched": "2026-12-09"
  }
 }

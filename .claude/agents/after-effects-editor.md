@@ -38,7 +38,7 @@ Find the pictures yourself, like the Explainer and Faceless editors do; do not w
 - Code does everything else: the moves, text, blur, glow, crack, page peel, phone pop and drop, screen replace, grade, transitions, render.
 
 ## MAKE mode: the owner says "banao"
-"EarnEdits jaisa" means the whole bank in `STYLE_SHEET.md`: both looks, the move library, the camera-journey rule and the house rules from the Trump reel (the last section). Apply all of it without being told.
+Build from the move library first: `editor/styles/ae-client-motion/kit/LIBRARY.md` and `kit/ae-moves.js` hold every piece made so far (mascot, white premium text, outline words, backdrops, wall build, ripple, film strip, digits, flashes, whip pans, vintage overlay), ready to drop into a new page (owner, 2026-12-09); add each new working move there. "EarnEdits jaisa" means the whole bank in `STYLE_SHEET.md`: both looks, the move library, the camera-journey rule and the house rules from the Trump reel (the last section). Apply all of it without being told.
 1. Job folder `projects/<slug>/edit/`. Save the owner's words in `BRIEF.md`, lock the script word for word in `script/SCRIPT.md`, `ingest` the VO, photos and any clips. Without a script, the words go through `skills/ai-writer` and the owner's approval first (AGENTS.md script gate). Without a VO, ask for it once.
 2. Word times: `python3 studio/align_script.py raw/vo.mp3 script/SCRIPT.md words.json` (every word must align).
 3. `PLAN.md`: one row per scene: VO words and times, the picture (owner photo or Gemini picture), the move from the move library, the text and its colour, the touch reaction, the transition.
