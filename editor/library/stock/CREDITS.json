@@ -412,5 +412,14 @@
   "author": "Reto Stöckli/NASA GSFC (land surface, shallow water, clouds); Robert Simmon (ocean color, compositing, 3D globes, animat",
   "file": "world-map.jpg",
   "fetched": "2026-12-09"
+ },
+ "film-camera": {
+  "title": "File:Pentax K1000.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Pentax_K1000.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pentax_K1000.jpg",
+  "licence": "CC BY-SA 2.5",
+  "author": "unknown",
+  "file": "film-camera.jpg",
+  "fetched": "2026-12-09"
  }
 }
