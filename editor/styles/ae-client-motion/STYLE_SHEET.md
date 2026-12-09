@@ -179,6 +179,79 @@ Rebuilt in code (`kit/practice-s2-opening.html`) and matched side by side with t
 - **Subtitle box:** Inter SemiBold ~46 px, white on rgba(38,38,40,.78), radius 10, at 0.755 H.
 - Sticker cutouts here have a red border (sample 2); a white border is also used. Match the border colour to the scene.
 
+# Look 3: 3D-camera mascot explainer, vintage neon (sample 3, 2026-12-09)
+A 31.5 s story in English VO about terahertz imaging ("a camera that could detect what was hiding behind a wall"); the creator's ad follows from 31.7 s and is not copied. The owner's brief: learn the camera movement, the 3D camera, how one simple camera is treated as a character, how a frame stays the same while things change inside it, the blinks and lights, the text and the colours, the vintage overlay, and how the creator thinks up sequences.
+
+## The owner's brief (2026-12-09, in their words, short)
+- On "a camera" the camera comes in at once, with eyes and legs on it. That is the creator's creativity, and the editor should treat any frame or angle in its own way like that.
+- On "without seeing" the camera zooms out and a wall comes; the wall closes, and the text comes on it nicely.
+- The colour combination and the way text comes are very good.
+- Einstein comes up from below with a big magnifying glass and looks through it; then the different backgrounds, each one treated, photos treated, and the text theme stays the same.
+- A vintage overlay sits on the whole video, from the sides and the top.
+- On "unlike ordinary cameras" the text is only a stroke, not filled, with a star and the camera on top of it.
+- On "it used EM waves" the camera changes as the camera is talked about: feet standing, feet lying, eyes on it.
+- On "could pass through certain materials": clothes on a rack and the text on the white board above them.
+- On the same long white curtain, things change with a photo-click animation: first a box, then a tub, then a duck (the owner saw "a coat" and "a peacock"). Then it changes into a house wall with wires coming out, then text on the wall, and suddenly the theme changes into a washroom that blinks with a blue outline.
+- Learn how, staying in the same frame, another thing is brought in, blinked, lit, and how the text animates and things change in the same place.
+- The man holding the camera: in the same camera view the frame slides left-right and the money (gold) comes.
+- Then the white board with the camera standing on it, its feet on a stand, and the text.
+- Then luggage going into a machine, and when the text comes the background blurs and the text comes on top.
+- 3D camera and all camera movements must be learned.
+
+## Measured
+- 480x864 at 30 fps, 41.8 s (story 0–31.5 s). Shots: 12 scenes in 31.5 s, about 2.6 s each, but inside a scene the frame keeps changing (objects swap, lights blink, the camera moves), so something new happens about every 0.8 s.
+- **Text:** one look for the whole reel. Heavy rounded display caps (closest free fonts: Titan One or Lilita One), khaki or olive fill **#c0c078**, a neon lime outline and glow **#d8ec60**, a 3D extrusion in dark olive below-right, and a soft cast shadow. On a lit wall or curtain the same text sits **on the surface** like painted or embossed letters, lit by the room. Some lines lie flat on the floor in perspective (sample 0.6 s).
+- **Text entrance:** letters build in a dissolve, crumble or scatter (about 0.25 s a word), word by word on the VO; lines stack; the line before stays. When text comes over a photo, the background blurs a little under it.
+- **Outline-only word:** the key word in huge white stroke-only caps behind the subject (ORDINARY behind the camera on a starburst).
+- **Colours:** dark, desaturated, warm-grey photo worlds (city at dusk, brick alley, dark lab with green screens, gold vault, studio curtain, airport). Accents: neon lime text, the hot pink of the mascot's trousers and eyelids **#e8559a**, orange **#f39a3c** and pink **#e85aa8** starbursts, x-ray blue **#5fb8ff**, green EM waves **#6dff8a**.
+- **Vintage overlay on everything:** a heavy dark vignette from the top and the sides, film grain, a little dust, low contrast blacks, a slight flicker in brightness.
+- No subtitles in this sample; the 3D text carries the key words.
+
+## Timeline
+| Time (s) | VO | Picture | Move / text |
+|---|---|---|---|
+| 0.00–0.37 | "A camera" | Cloudy city skyline at dusk, a seafront railing | **Mascot drop:** the camera mascot (photo-real SLR with cartoon eyes, pink trousers, sneakers) falls in from the top with heavy motion blur and lands with a squash (0.37 s) |
+| 0.37–1.5 | "that could detect" | same | A CAMERA pops in above (neon 3D text); THAT COULD DETECT rises on the **floor in perspective** under its feet; the mascot blinks and settles |
+| 1.5–2.4 | "what was hiding" | **A brick wall builds up from the bottom** in front of the mascot, bricks stacking with a jagged edge, leaving a hole; the **camera dollies back** (zoom out) to show the wall in a dark alley |
+| 2.4–3.15 | "behind a wall" | The hole shrinks until only the eyes peek out; then the hole closes completely |
+| 3.15–5.0 | "without actually seeing through it" | The closed wall | WITHOUT builds on the wall, SEEING THROUGH IT below; the wall blurs slightly under the text |
+| 5.0–6.6 | "In the early 2000s" | Dark lab, green oscilloscope screens with "TERAHERTZ IMAGING" on a monitor | Slow push in; IN THE EARLY / 2000S build in; the text crumbles out as the next thing rises |
+| 6.6–10.5 | "researchers began exploring ... Terahertz Imaging" | **A big-head cartoon scientist rises from below the desk**, eyes wide, then lifts a huge magnifying glass to his eye; green EM waves swirl round him | **Continuous push-in** on his face for 4 s; TERAHERTZ IMAGING builds at the bottom on the word |
+| 10.5–12.15 | "Unlike ordinary cameras" | Dark studio, clothes rack faint behind | An **orange starburst with a plain camera** pops in the centre; UNLIKE above; **ORDINARY in huge white outline-only caps** behind the camera; CAMERAS below |
+| 12.15–14.15 | "it used electromagnetic waves" | same | **Whip spin**: the camera flips and swaps to the **mascot with eyes and feet lying sideways** on a **pink starburst**; IT USED above, EM WAVES below |
+| 14.15–14.3 | — | Flash | An overexposed white flash with inverted colours (green star) |
+| 14.3–16.4 | "that could pass through certain materials, such as clothing" | **A long white curtain in a studio, a clothes rack in front** | COULD PASS THROUGH CERTAIN MATERIALS builds on the curtain as printed 3D letters; the frame stays |
+| 16.4–18.5 | "cardboard, and plastic" | **Same frame:** the clothes vanish and a cardboard box sits on the floor; at 17.07 the room **blinks to an x-ray view** (dark, blue-lit, text turns blue-violet) and the box becomes a plastic tub; at 17.95 another blink and the tub becomes a rubber duck | Photo-click blink swap: each swap is a 1–2 frame dark blue flash, like a camera shutter or a scanner |
+| 18.5–18.6 | — | Blink to x-ray (the duck turns blue) | Cut on the blink |
+| 18.6–21.0 | "By detecting the waves reflected back" | **A living-room wall** with a landscape painting, a lamp and a plant | The painting **drops in tilted and settles**; **glowing electric wires crawl across the wall** like lightning (the hidden wiring revealed) |
+| 21.0–21.3 | "the system" | same wall | THE SYSTEM builds **on the wall** as dark embossed letters |
+| 21.3–21.5 | — | **Diagonal light-sweep wipe**: a bright glint band sweeps across, the room behind it turns into the x-ray washroom |
+| 21.5–23.0 | "could reveal hidden objects" | **A washroom in the dark: a toilet in a glowing blue neon outline that blinks** | The text stays on the wall in the same place and gets more lines (COULD REVEAL / HIDDEN OBJECTS); the blue outline flickers |
+| 23.0–24.3 | "But there was one limitation" | A cartoon thief (striped shirt, beanie, mask) holding a camera in a bank vault room | Slow push; green text BUT THERE WAS ONE LIMITATION builds behind him |
+| 24.3–24.8 | — | **The camera slides right; a dark vault-door edge passes in the foreground and wipes the frame**, revealing a corridor of shelves full of gold bars |
+| 24.8–26.7 | "It couldn't simply see through every wall" | Gold vault corridor | Slow dolly forward; the text builds word by word on the left shelves |
+| 26.8–28.5 | "What sounded like science fiction" | **White studio curtain; the mascot on a tripod**, its feet sticking out of the sides | LIKE / SCIENCE / FICTION build above it, letters assembling from scattered pieces |
+| 28.55–31.5 | "was actually a new way of detecting the invisible" | Airport security: an x-ray scanner with a conveyor; suitcases **ride into the machine** | Slow lateral drift; the background goes soft as A NEW WAY / OF DETECTING / THE INVISIBLE builds on the right |
+
+## Rules for look 3
+- **One object becomes the character of the whole reel.** The VO's hero thing (here a camera) gets eyes and legs and comes back in a new pose every time it is named: standing on sneakers, lying with its feet sideways on a starburst, on a tripod, peeking through a hole with only its eyes. In a new topic, pick the hero object of the script and do the same.
+- **Same frame, new thing.** Keep the background and the camera still and swap what is in the frame on the beat: an object vanishes and another appears with a 1–2 frame blink (x-ray blue or a shutter flash), the lighting changes, lights or wires appear, text is added in the same place. This gives a new picture every ~0.8 s without a cut.
+- **The camera always moves.** A drop-in with motion blur, a dolly back while a wall builds, a slow 4 s push on a face, a whip spin to swap a pose, a lateral slide where a dark foreground edge wipes to the next room, a slow dolly forward down a corridor, a lateral drift with the background going soft under the text.
+- **Text lives in the world:** on a wall, on a curtain, on the floor in perspective, behind the subject as an outline. Same font and colours for the whole reel.
+- **Transitions:** hard cut on the word, x-ray blink, white overexposed flash, diagonal light sweep, foreground-object wipe during a pan, crumble-out of text before the next layer rises.
+- **Vintage overlay on every frame:** a dark vignette heavy at the top and the sides, grain and a little flicker.
+
+## Practice 3 (2026-12-09): what rebuilding it in code taught
+Rebuilt 10.5–18.5 s (starburst camera, ORDINARY outline, whip spin to the pink mascot, negative flash, curtain with object swaps) in `kit/practice-s3-mascot.html`.
+- **Font:** the closest free font is **Bowlby One SC** with tight tracking (−0.04 × size). Titan One and Lilita One are too round and wide. The face is khaki, with a dark olive extrusion of 6–10 px down-right and a lime glow; without the extrusion and glow the text looks flat and is not this look.
+- **Text build:** each word appears from scattered pieces in about 0.25 s, not a slide. The outline-only key word sits behind the hero object and is about 2.5× the size of the neon words.
+- **The flash is a colour negative** (a difference blend for 2–3 frames), not a white flash: the pink starburst turns green for those frames.
+- **X-ray blink:** 1–2 frames of dark blue with the text tinted violet (#6c6cff), on every object swap.
+- **Hero-object eyes need a frontal photo** of the object; an angled photo makes the symmetric eyes look wrong. Eyes and legs are drawn in code (pink lid, lashes, blink every ~1.5 s, pink trousers and sneakers), which is allowed because the hero is an object, not a person.
+- **Backgrounds must be real pictures** (stock or Gemini): a code-drawn rack or curtain looks cheap next to the sample. Code supplies the moves, the text, the blinks, the starbursts and the overlay.
+- Layout: starbursts and outline words are centred, the neon words sit in the upper third, and the hero stands on the lower third.
+
+
 ## Move library
 | Move | Seen in | Duration | Values | Easing | Notes |
 |---|---|---|---|---|---|
@@ -213,11 +286,29 @@ Rebuilt in code (`kit/practice-s2-opening.html`) and matched side by side with t
 | Head lid gag | s2 35.3 | 0.5 s | the top of the head cutout lifts and tilts; a pile of coins shows inside | ease-out | "sitting on cash" style lines |
 | Rising hands + falling coins | s2 38.4 | 0.4 s, then bounce | hand cutouts rise from the bottom; coins fall with a bounce | gravity | questions about money |
 | Card slide-up | s2 40.0 | 0.3 s | a yellow card slides up over the scene with the closing question | ease-out | endings |
+| Mascot drop | s3 0.0 | 0.3 s | the hero object falls in from the top with vertical motion blur, small squash on landing | ease-in, bounce | the hero's first appearance |
+| Wall build + dolly back | s3 1.0 | ~1.5 s | bricks or panels build around the subject while the camera pulls back ~40 % | ease-out | then text on the wall |
+| Hole close | s3 2.4 | 0.4 s | the opening in the wall closes, leaving only the eyes peeking | ease-in | |
+| Text on a surface | s3 2.8, 19.5, 27.0 | 0.25 s per word | neon text in the wall's or floor's perspective, scatter build | ease-out | text lives in the world |
+| Rising character + push | s3 4.6 | 0.6 s rise, then ~4 % push | a character (scientist with a magnifier) rises from the bottom edge | ease-out | AI picture needed |
+| Starburst + outline word | s3 10.5 | 0.3 s | a rotating starburst behind the hero, a huge stroke-only word between them | ease-out | key words |
+| Whip spin pose swap | s3 12.1 | 0.2 s | a fast rotation blur, the hero comes out in a new pose and colour | ease-in-out | `kit/practice-s3-mascot.html` |
+| Negative flash | s3 14.1 | 2–3 frames | difference-blend colour inversion | hard | between beats |
+| Same-frame swap with x-ray blink | s3 14.5–18.5 | 1–2 frames per blink | the frame stays; the object changes on a dark-blue blink, the text turns violet | hard | a new thing every ~0.8 s |
+| Painting drop + wires | s3 19.0 | 0.3 s, then wires draw on | a framed picture drops onto the wall; electric wires draw along it | ease-out, line draw | |
+| Theme flip with blinking outline | s3 20.5 | blink 3–4 times in 0.6 s | the room changes theme (house → washroom); a blue neon outline blinks round the key object | hard | |
+| Diagonal light sweep | s3 22.0 | 0.3 s | a bright band crosses the frame corner to corner and reveals the next shot | linear | transition |
+| Foreground-edge wipe | s3 23.5 | 0.5 s | during a lateral slide a dark foreground edge (wall, door) passes the lens and the next room is behind it | ease-in-out | thief and gold scene |
+| Dolly down a corridor | s3 25.0 | ~1.5 s | slow push forward with the vanishing point fixed | linear | |
+| Background blur under text | s3 27.0 | 0.3 s | the scene blurs ~12 px and darkens; the text builds on top | ease-out | luggage scanner |
+| Vintage overlay | s3 all | whole reel | vignette heavy at the top and the sides, grain, a little brightness flicker | — | every frame |
 
 
 ## What code can and cannot rebuild
 - Can: every camera move, push, pan, zoom-out reveal, focus pull, blur, text animator, name tag, glow line draw, crack overlay, page peel, iris wipe, phone pop and drop, screen replace on a still or a slow-moving shot.
 - Needs an AI image/video generator: realistic people doing the action, hands touching or pulling, a person drawing with a pen, gaming and scrolling clips, natural head turns.
+- Can (s3): a hero object as a character with code-drawn eyes and legs, starbursts, neon and outline text in perspective, x-ray blinks, negative flashes, light sweeps, the vintage overlay.
+- Needs an AI picture (s3): cartoon or 3D-render scenes (the scientist with the magnifier, the thief with the gold, the scanner room), each new room for a theme flip, and a frontal photo of the hero object.
 - Hard: camera tracking on moving footage, rendered 3D models.
 
 

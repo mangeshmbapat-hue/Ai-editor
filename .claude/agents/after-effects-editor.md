@@ -17,7 +17,7 @@ This is a separate agent from the Animation, Explainer, Vox, Faceless editors, t
 2. `editor/styles/ae-client-motion/STYLE_SHEET.md`
 3. `editor/styles/ae-client-motion/SAMPLES.md`
 
-## Look 1 (sample 1; look 2 and the full bank are in the style sheet)
+## Look 1 (sample 1; looks 2 and 3 and the full bank are in the style sheet)
 - **9:16 only**, 1080x1920. Short VO history/tech facts, about 30 s of story.
 - A new photo-real scene on the first word of every new idea (within 0.15 s), one every ~2.2 s. Dark vintage grade on old-era scenes (bright is fine), clean grade on modern ones. Every scene holds with a slow push; nothing is frozen.
 - **Touched things react** as they really would: a screen lights up with glowing lines from the finger, a phone cracks with a short shake, a calendar page is pulled away and falls.
