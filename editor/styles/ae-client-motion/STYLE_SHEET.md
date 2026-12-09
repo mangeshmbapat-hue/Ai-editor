@@ -253,6 +253,7 @@ Rebuilt 10.5–18.5 s (starburst camera, ORDINARY outline, whip spin to the pink
 
 
 ## Move library
+Reusable code for all of these: `kit/ae-moves.js`, index `kit/LIBRARY.md`, example `kit/example-camera-reel.html`.
 | Move | Seen in | Duration | Values | Easing | Notes |
 |---|---|---|---|---|---|
 | Punch-out reveal | s1 0.0 | 0.4 s | scale 1.6 → 1.0 | strong ease-out | opening scene |
@@ -324,3 +325,4 @@ The owner corrected the first EarnEdits job and then praised it. These hold for 
 - The owner's show image (for example a TV show title card) goes inside the TV.
 - Each element lands on its VO word and holds steady to be read. Nothing rushes.
 - Before the final render, send a rough low-MB preview MP4 (540x960): no zip and no final.
+- Filled text is pure white in a premium font (Montserrat 800, `neon()` in the kit); only stroke-only outline words keep the sample font. No near-black backgrounds: lit, coloured backdrops. Wall builds go behind the subject with a smooth pull back. (Camera reel feedback, 2026-12-09.)
