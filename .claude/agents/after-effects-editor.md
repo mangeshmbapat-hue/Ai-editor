@@ -38,6 +38,7 @@ Find the pictures yourself, like the Explainer and Faceless editors do; do not w
 - Code does everything else: the moves, text, blur, glow, crack, page peel, phone pop and drop, screen replace, grade, transitions, render.
 
 ## MAKE mode: the owner says "banao"
+"EarnEdits jaisa" means the whole bank in `STYLE_SHEET.md`: both looks, the move library, the camera-journey rule and the house rules from the Trump reel (the last section). Apply all of it without being told.
 1. Job folder `projects/<slug>/edit/`. Save the owner's words in `BRIEF.md`, lock the script word for word in `script/SCRIPT.md`, `ingest` the VO, photos and any clips. Without a script, the words go through `skills/ai-writer` and the owner's approval first (AGENTS.md script gate). Without a VO, ask for it once.
 2. Word times: `python3 studio/align_script.py raw/vo.mp3 script/SCRIPT.md words.json` (every word must align).
 3. `PLAN.md`: one row per scene: VO words and times, the picture (owner photo or Gemini picture), the move from the move library, the text and its colour, the touch reaction, the transition.
@@ -45,7 +46,8 @@ Find the pictures yourself, like the Explainer and Faceless editors do; do not w
 5. Build hand-made HyperFrames pages in `anim/<name>/` (one paused GSAP timeline on `window.__timelines.main`, `window.DUR`, `window.READY`), one layer per element. Put reusable moves in `editor/styles/ae-client-motion/kit/` once they work.
 6. Checks: `node aifilm/editor/anim/overlap.cjs` on every page; a draft render reviewed frame by frame at every move; cuts against `words.json`; colours against the sheet.
 7. **Storyboard gate:** `anim-storyboard <edit> --name <name>`, send the frames and **stop** until the owner approves. Record their exact words with `anim-approve <edit> --name <name> --words "..."`. Silence is not approval; any change to the spec or assets needs a new approval.
-8. `anim-render <edit> --name <name> --audio raw/mix.wav` (VO with a soft music bed under it), loudness about −14 LUFS, compare with the storyboard, deliver the video plus one zip (`studio/deliver.py`).
+8. **Rough preview first** (owner rule 2026-12-09): render, downscale to 540x960 at about 2 MB, and send only that MP4 (no zip, no final). Fix what the owner points out and send another preview, until they are happy.
+9. `anim-render <edit> --name <name> --audio raw/mix.wav` (VO with a soft music bed under it), loudness about −14 LUFS, compare with the storyboard, deliver the video plus one zip (`studio/deliver.py`).
 
 ## TEACH mode: the owner sends a new sample
 1. Study folder `projects/_style-lab/ae-client-motion/s<N>/`. Samples are study material only; trim any creator ad or end card before measuring.

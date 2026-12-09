@@ -82,6 +82,8 @@ The owner's client wants reels edited like the creator **EarnEdits**, who makes 
 - **Focus pull:** when the camera reaches the detail, the rest is blurred and darkened (radar), or the whole frame blurs to become a text background (Johnson end).
 - **Screen replace:** footage tracked into a monitor or TV screen.
 
+- **Camera journey (owner rule 2026-12-09, the most missed thing in the Trump reel):** build related beats as one big 2.5D canvas and let the camera travel through it instead of cutting. Text fills the screen first; the camera zooms out from the text and lands on a photo; then it moves off the photo to the next thing (a plane, a screen, a map). Plan at least one such journey per 10 s of VO, and give every scene a camera move (push, pull, pan, focus pull). Too little camera movement reads as "not After Effects".
+
 ## 7. Effects
 - Motion blur on every fast move; a 1–2 frame defocus pulse on some hard cuts.
 - Phone crack overlay with a short shake.
@@ -217,3 +219,17 @@ Rebuilt in code (`kit/practice-s2-opening.html`) and matched side by side with t
 - Can: every camera move, push, pan, zoom-out reveal, focus pull, blur, text animator, name tag, glow line draw, crack overlay, page peel, iris wipe, phone pop and drop, screen replace on a still or a slow-moving shot.
 - Needs an AI image/video generator: realistic people doing the action, hands touching or pulling, a person drawing with a pen, gaming and scrolling clips, natural head turns.
 - Hard: camera tracking on moving footage, rendered 3D models.
+
+
+# House rules from the first client reel (Trump reel, 2026-12-09)
+The owner corrected the first EarnEdits job and then praised it. These hold for every EarnEdits job:
+- Spread every photo the owner gives across the reel, each one in a different treatment. Never repeat the same treatment, and never crop the person out of a given photo.
+- Nothing overlaps anything. No text or effect sits over a face, another text or a photo. When text would hit a face, move the photo up or make it bigger.
+- Every cutout stands on the frame edge or on a surface. Never let one float in the air.
+- Every background has something going on. Behind a TV personality: an aura (the person's big photo faded, turning studio beams, bokeh). Behind a plain colour: the person's photo faded in duotone. Behind a colour cutout: a big black-and-white photo. Never use a plain black background for years or questions; use a themed one (election navy with stars and stripes, a grey faded flag, Greek blue with drifting question marks).
+- Cash is the EarnEdits cash fan: many single B&W $100 bills on one pivot sweep in together, fill the frame, hold turning slowly, then a hard cut and one bill flies across. Money on a desk is single-note cutouts. Never use a pile photo.
+- Show viral or social moments on a real hand holding a phone. Notifications from WhatsApp, X, Instagram, YouTube, Facebook and Telegram pour in fast, each one saying the name, and a badge counts up.
+- "Worldwide" gets a real spinning Earth icon. A world-impact ending shows the whole world map: it grows from small, then red rays with arrowheads go out from the country, with pins and a few tags that never touch. The camera does not pan across the map.
+- The owner's show image (for example a TV show title card) goes inside the TV.
+- Each element lands on its VO word and holds steady to be read. Nothing rushes.
+- Before the final render, send a rough low-MB preview MP4 (540x960): no zip and no final.
