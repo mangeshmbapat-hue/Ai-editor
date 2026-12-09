@@ -105,6 +105,16 @@ Most of this look is photo-real AI pictures with only **slight movement**. The o
   - effects for the touched thing (glow, crack, page pull)
 
 
+## Practice 1 (2026-12-09): what rebuilding 20.9–30.7 s taught
+Rebuilt in code (`kit/practice-s1-end.html`, plates by `kit/make_plates.py`) and compared side by side with the sample, frame by frame, until the moves matched.
+- **Word-by-word text:** Archivo Black caps; each line fitted to ~0.92 of the frame width so the block is justified (big word = wide line). Each word slides in from the right by ~1.4× its font size, scales 0.75→1, ease-out 0.28 s, with a faint 3-copy trail as motion blur; it lands 0.03–0.05 s after its word.
+- **Blueprint grid:** a perspective plane (top width 0.82→0.72 of the bottom over 3 s), ~36 px cells at 1080 wide, every 4th line brighter, slow 8 % zoom with a slight turn, dark vignette.
+- **Phone pop over text:** the grid and text dim to grey (#969eb2) in 0.3 s; the phone (~0.32 W wide, at ~0.40 W, 0.52 H) scales in over 0.45 s with a small overshoot and blur, then drifts and turns from −14° to +12° over 1.25 s. Use **the same phone picture** as the next shot, so the cut reads as one move.
+- **Drop into the pocket:** three layers: pocket background (phone painted out), the phone, the pocket front (everything below the opening curve, as a matte). The phone scales 1.2→1, drops ~110 px and turns 6° in 0.3 s ease-out around a pivot on the pocket line, blurred at first, then a 7 px settle bounce.
+- **"Decades later" is one camera move over one picture**, not two shots: the text sits on the empty wall of the portrait. The camera starts 2× zoomed on the wall, with the man's shoulder just in the bottom-left corner. It creeps for 0.85 s, then pans down-left to the full picture in ~0.36 s, accelerating. The text rides along and ends small in the top right, then fades in 0.25 s.
+- **Blur to text:** the blur is fully on (~15 px at 1080, 8 % darker) ~0.3 s before the first word of the new line, so it starts ~0.35 s before that word.
+- **Iris:** a black circle grows from the centre in 0.25 s and reveals the next shot inside it.
+
 ## Move library
 | Move | Seen in | Duration | Values | Easing | Notes |
 |---|---|---|---|---|---|
@@ -119,9 +129,9 @@ Most of this look is photo-real AI pictures with only **slight movement**. The o
 | Zoom-out reveal | s1 17.4 | 0.6 s | sky → control room window | ease-out | text locked to the sky |
 | Push-in + focus pull | s1 19.2 | 0.8 s | push to the radar, rest blurred + darkened | ease-in-out | old text to 20 % ghost |
 | Pop-up → pocket drop | s1 22.8–23.7 | 0.9 s | scale-up pop, then a fall that continues across the cut | ease-in on the fall | match cut |
-| Pan swap | s1 26.0 | 0.5 s | text slides out top right, person in from left | ease-in-out | camera move |
+| Camera over one picture | s1 25.3–26.5 | 0.85 s creep + 0.36 s pan | start 2× on the wall with the text, end on the full picture; the text rides along | ease-out creep, accelerating pan | `kit/practice-s1-end.html` camDecades |
 | Blur to text | s1 29.0 | 0.3 s | whole frame blur ~20 px, text builds on top | ease-out | end of a line |
-| Iris wipe out | s1 30.3 | 0.3 s | circle closes to black | ease-in | end |
+| Iris reveal | s1 30.3 | 0.25 s | a circle grows from the centre showing the next shot | linear | end |
 | Screen replace | s1 30.4 (ad) | — | video tracked into a monitor screen | — | technique only |
 
 ## What code can and cannot rebuild

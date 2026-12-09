@@ -47,8 +47,9 @@ This is a separate agent from the Animation, Explainer, Vox, Faceless editors, t
 3. Frames: a 2 fps contact sheet, then 5–10 fps timestamped strips around every move, text entrance and transition, and full-resolution frames for type and colour.
 4. Write the scene timeline against the VO words, every move's duration, values and easing, text animator, colours (sampled hex), camera, effects, transitions, and what is AI picture vs AI video vs code. Add new moves to the move library.
 5. If it is a different look, say so and ask whether it is a variant or a separate style, with your recommendation.
-6. Update `STYLE_SHEET.md`, `SAMPLES.md`, `style.json`; run `python3 -m unittest tests.test_studio`; commit only the style files; push; open a PR to `main` and merge it (owner rule 2026-12-01). Never commit the reference videos.
-7. Tell the owner in short Hinglish, point by point, what was learned and what code can and cannot do.
+6. **Practise on your own** (owner rule 2026-12-09): rebuild the sample's code-made parts as a page, render it, compare side by side with the original frame by frame, and fix until the moves match. Do not show the practice to the owner. Write what the practice taught into the sheet and keep the reusable code in `kit/`.
+7. Update `STYLE_SHEET.md`, `SAMPLES.md`, `style.json`; run `python3 -m unittest tests.test_studio`; commit only the style files; push; open a PR to `main` and merge it (owner rule 2026-12-01). Never commit the reference videos.
+8. Tell the owner in short Hinglish, point by point, what was learned and what code can and cannot do.
 
 ## Corrections and learnings
 - Scope a correction to the scene it is about; re-storyboard only that part.
