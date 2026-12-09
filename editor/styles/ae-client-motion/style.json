@@ -1,5 +1,33 @@
 {
   "slug": "ae-client-motion",
-  "measured": false,
-  "note": "Created 2026-12-09; no owner samples yet."
+  "measured": true,
+  "looks": {
+    "1": "AI-realistic history short (s1)"
+  },
+  "targets_9x16": {
+    "aspect": "9:16",
+    "scene_seconds": 2.2,
+    "cut_to_word_s": 0.15,
+    "word_in_s": 0.25,
+    "push_percent": 4,
+    "palette": [
+      "#7d5147",
+      "#bf937e",
+      "#2e3a40",
+      "#315fa1",
+      "#2d8acc"
+    ],
+    "accents": {
+      "text": "#f4f9ff",
+      "key": "#f0a91e",
+      "name_tag": "#e4252f",
+      "touch_glow": "#4ff08a"
+    },
+    "loudness_lufs": -14.08,
+    "speech_wps": 2.76
+  },
+  "needs": [
+    "AI image + image-to-video generator for realistic people, hands and actions"
+  ],
+  "note": "From sample 1 (2026-12-09)."
 }
