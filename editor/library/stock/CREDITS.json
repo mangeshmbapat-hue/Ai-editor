@@ -358,5 +358,50 @@
   "author": "Flying Logos",
   "file": "dollar-bundle.png",
   "fetched": "2026-12-09"
+ },
+ "clipboard": {
+  "title": "File:Wood-clipboard.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Wood-clipboard.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wood-clipboard.jpg",
+  "licence": "Public domain",
+  "author": "Evan-amos",
+  "file": "clipboard.jpg",
+  "fetched": "2026-12-09"
+ },
+ "wood-desk": {
+  "title": "File:Weatherworn top of wooden table.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Weatherworn_top_of_wooden_table.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Weatherworn_top_of_wooden_table.jpg",
+  "licence": "CC0",
+  "author": "W.carter",
+  "file": "wood-desk.jpg",
+  "fetched": "2026-12-09"
+ },
+ "grid-paper": {
+  "title": "File:Graph paper notepad (4562203394).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Graph_paper_notepad_%284562203394%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Graph_paper_notepad_(4562203394).jpg",
+  "licence": "CC BY 2.0",
+  "author": "Calsidyrose",
+  "file": "grid-paper.jpg",
+  "fetched": "2026-12-09"
+ },
+ "postage-stamp": {
+  "title": "File:Romania-postage-stamp-track 3320537119 o (45563918644).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Romania-postage-stamp-track_3320537119_o_%2845563918644%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Romania-postage-stamp-track_3320537119_o_(45563918644).jpg",
+  "licence": "Public domain",
+  "author": "Elusive Muse",
+  "file": "postage-stamp.jpg",
+  "fetched": "2026-12-09"
+ },
+ "headphones": {
+  "title": "File:SONY MDR-CD900ST.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/SONY_MDR-CD900ST.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SONY_MDR-CD900ST.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Quercus acuta",
+  "file": "headphones.jpg",
+  "fetched": "2026-12-09"
  }
 }
