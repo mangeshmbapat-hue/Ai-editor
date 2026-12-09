@@ -27,7 +27,10 @@
     "speech_wps": 2.76
   },
   "needs": [
-    "AI image + image-to-video generator for realistic people, hands and actions"
+    "New-pose pictures made by the owner in Gemini from the editor's prompts; the editor adds slight movement in code"
   ],
-  "note": "From sample 1 (2026-12-09)."
+  "note": "From sample 1 (2026-12-09).",
+  "aspects": [
+    "9:16"
+  ]
 }

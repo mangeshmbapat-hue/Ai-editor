@@ -95,7 +95,15 @@ Sample 1 is 40.8 s. The story is 0–30.3 s. From 30.4 s it is the creator's own
 - VO-driven, every visual on its word. Music and SFX: a soft bed under the VO; individual SFX *not measured yet* (the owner did not mention them).
 
 ## AI-made scenes
-Most of this look is **photo-real AI imagery and short AI video clips** made for each line: a person doing the action, a realistic hand touching, peeling or holding, a portrait with a tiny head turn. The owner wants the editor to make these from a plain photo or from the script, without being sent action shots. This needs an AI image + image-to-video generator, which this studio does not have connected yet (2026-12-09). Until one is connected, MAKE can only use the owner's or the client's images and clips, and can only fake small moves in code (head tilt by a slow 2D warp on a cutout, page peel without a hand).
+Most of this look is photo-real AI pictures with only **slight movement**. The owner does not ask for full AI video clips (2026-12-09). The studio has no image-generation API; the owner uses Gemini.
+- **The owner's photos:** the owner sends plain photos (for example, a front photo of a person). A front photo can be used as it is.
+- **New pose or action** (the person touching a computer, drawing with a pen, holding a phone): the editor cannot paint a new photo-real picture itself. It writes one exact Gemini prompt per scene (photo to attach, pose, action, setting, era, light, 9:16). The owner makes the picture in Gemini and sends it back. Never present a code composite as a generated photo.
+- **Slight movement in code**, on every picture:
+  - head only: a feathered head mask rotated 2–3° around the neck and back, with a tiny lift, over the whole scene
+  - hand: a hand layer slides in or moves a little
+  - slow push of 3–5 %
+  - effects for the touched thing (glow, crack, page pull)
+- Tested 2026-12-09: a 4 s head-only move on a sample frame, no visible seam at 3°.
 
 ## Move library
 | Move | Seen in | Duration | Values | Easing | Notes |
