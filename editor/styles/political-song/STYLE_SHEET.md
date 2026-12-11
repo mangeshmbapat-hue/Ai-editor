@@ -2,7 +2,11 @@
 
 Status: **learned**. The Measured section is from FFmpeg. Every other section is the Political Song Editor's observation from the frames of the owner's sample 1 (79 s, 9:16), measured at 2 fps and 10 fps plus full-resolution key frames, on 2026-12-10. Beat and onset numbers are from librosa on the sample's audio.
 
-## Measured
+**Two looks.** This sheet holds two separate looks; never mix them in one video.
+- **Look A: vintage B&W rap** (sample 1, 9:16): every section from "Measured" to "Do / don't" below.
+- **Look B: red pop-poster** (sample 2, 16:9, 2026-12-11): the section "Look B" near the end. **The owner's next song is made exactly in Look B** (owner, 2026-12-11). After that, use the look the owner names; if the owner names none, ask.
+
+## Measured (Look A, sample 1)
 
 - Source: 79.0s, 720x1280, 30.0 fps, aspect 9:16
 - Shots: 107 · shot length mean 0.74s, median 0.3s, range 0.07–9.2s
@@ -170,11 +174,200 @@ Film grain, dust, scratches, red-orange light leaks, halftone screens, duotones,
 1. Never make a fake face, fake lip-sync or AI picture of Modi or any real person. Use only the footage and photos the owner gives (owner rule, 2026-12-10).
 2. Never put text over the face.
 3. Never put the sample's own clips, logos or creator handles into a video.
-4. Never use a second display font or a script font.
+4. Look A only: never use a second display font or a script font. (Look B uses several fonts; see its section.)
 5. Never let a verse line go by too fast to read (hold it at least 1.2 s).
 
+## Look B: red pop-poster (sample 2, 2026-12-11)
+
+Learned from the owner's sample 2 ("Modi kahi nahi jayega bro", 122.1 s, 1280×720, 25 fps). The owner's 2 fps contact sheets of the whole video were read, plus 10 fps strips of every text move and transition, 25 fps strips of the face freeze and the spin, and full-resolution key frames with sampled hex colours. Tempo and cut sync come from librosa. The owner's words: "jisme ek ek frame dekhna tum kese beats par katta hua h ... exactly mujhe is video ki tarah hi chahiye." **Make the next song exactly like this.** The owner will send a mix of clips and photos.
+
+### Measured (FFmpeg + librosa)
+- 168 shots · mean 0.73 s, median 0.30 s, range 0.08–7.32 s · 13.68 cuts per 10 s · 134 shots under 1 s, 3 over 4 s.
+- Cuts per 10 s window: 4 12 17 25 5 11 21 5 17 23 16 11 0. The pattern is slow on the intro and the text-poster holds, fast on the verse runs (21–25), and calm (5) where a long line must be read.
+- **Tempo 99 BPM (one beat = 0.60 s).** Of 167 cuts, 89 land within 60 ms of an audio onset (a kick, snare or syllable) and 51 within 80 ms of the beat grid. Rule: cut on the hit or the syllable.
+- Palette: #0A0707 (19 %), #BC3319 (18 %), #402F2D (17 %), #BA998D (16 %), #E5DDDA (15 %), #72696A (15 %). Luma 101, saturation 0.34, warmth 42.9: much warmer and more saturated than Look A.
+- Loudness of the delivered master: −8.35 LUFS, true peak +1.5 dBTP, LRA 2.6. Keep the owner's song as it is.
+- **Letterbox on every frame:** black bars about 42 px top and bottom at 1280×720 (the picture is about 1280×636).
+
+### Layer stack (bottom to top)
+1. **Ground**, one of:
+   - **Poster red #BF2500** (#C32813 in places), with a soft darker vignette at the edges and fine grain. This is the main world.
+   - **Studio white**, light grey #EAEAEA with a soft grey vignette. Used for the "Dilli se", ink, map and heart sections.
+   - Peach #FDD0A9 (the headline section).
+   - **Red grid paper** #AE261C with thin, slightly wavy white grid lines at about 30 % (the outro).
+   - Black #0C0706 for the opponent's dark world and one-frame flashes.
+2. **Background picture**, one of:
+   - The same running clip tinted red (multiply) and darkened about 40 %.
+   - A **bigger, faded copy of the same running clip** at 25–35 % opacity, scaled to about 130 % and offset (the "Dilli se" shot).
+   - The **big face**: an extreme close-up of Modi's eyes, red-multiplied at about 60 %, behind a polaroid.
+3. **Main picture**: a cutout rotoscoped from a running clip, a full-frame clip, a polaroid or white-bordered card, or a video window.
+4. **Echo copies**: 2–3 flat-coloured copies of the cutout behind it (see P3).
+5. **Text.** It often sits *between* layers 2 and 3, so the person walks or stands in front of the letters.
+6. **Props and stickers**: gold horns, 3D speaker woofers, an ornate gold mirror frame, a 3D red heart, an India map with a waving-flag texture, a magazine page, polaroid frames, torn red and white paper.
+7. **HUD sprinkles** on most frames: 2–4 small white **×** and **+** marks (8–14 px) and tiny dashed "barcode" ticks (|||||||) that blink or jump on beats, plus thin white curved motion lines that sweep across the red.
+8. **The orange MODI stamp**, the running brand motif. A small grunge-stamped orange word **MODI** (#E96B00 to #F5771A, condensed, distressed) pops on and off on every beat at random edges and corners, rotated 0° or 90°, 1–4 on screen at once. It appears on almost every red frame.
+9. **Top layer**: film grain, the occasional VHS line-glitch frame, and the letterbox bars.
+
+### Structure (sample 2, 122 s)
+| Time | Section | Ground | Picture | Text |
+|---|---|---|---|---|
+| 0.00–0.12 | Thumbnail flash | poster art | the video's cover (3 frames) | cover title |
+| 0.12–5.9 | **Intro on the horns** | red #BF2500 | two fans of gold **tutari horns** rise from the bottom corners (0.35–0.9 s, mirrored left and right), each over a fan of 5 tilted white-bordered photo cards playing video (cabinet group → building with guards → marching soldiers, the content swapping on the beat) | **BRO** stack: an outline stack that scrolls up, one line solid white (1.8–3.3 s); then **BEAT** in distressed white grunge caps, shaking, with small **BADHA** under it (4.3–5.9 s); MODI stamps popping |
+| 5.9–6.0 | Glitch | | datamosh slice-glitch out of BEAT | |
+| 6.0–9.9 | **"Dilli se" speaker** | studio white | cutout of Modi at the mics from a running clip, edges feathered into white; a **bigger faded copy of the same clip** behind at about 30 % | an orange brush stroke swipes across and leaves **Dilli se** (red #FE0001 heavy condensed, letters jittering in); **aayi aawaz** (small orange letters falling in along a slant); **ZARA** (orange grunge, top); thin red hand-drawn ellipse lines orbiting the words; music-note doodles; red paint drops; **two 3D red-and-black speaker woofers** spin in and pulse on the beat; **SPEAKER CHADHA** in red, circled by a red ellipse |
+| 9.9–12.3 | **Chorus card** | white flash, then torn red paper | a torn red sheet peels across with a paper curl; underneath, crumpled grey-blue poster paper #AAB4BB plus red #C71712 and white torn paper; the Modi waving cutout (red-tinted jacket) appears out of a red-white smoke burst, then **yellow and red echo copies** trail behind his raised arm | **Modi kahi nahi / jayega bro**: white heavy geometric sans, lowercase, right-aligned, on the red |
+| 12.3–13.3 | Opponent hook | dark crowd video | | **TUMSE YEH SHOR** types in with RGB glitch, then a **5-copy repeat stack** with the video showing through the letters |
+| 13.3–15.0 | Opponent face | black | B&W cutout of the opponent's face, slow push | **TUMSE … SHOR NA** behind his head; **DAB PAYEGA BRO** double-outline under it |
+| 15.0–16.8 | Opponent mic | dark B&W | | **JITNA BHI ZOR** outline-only, colour changing every beat (blue, orange, purple, yellow, RGB); it shrinks to the left with a red label **LAGAYEGA BRO**; a hand pushes in an **ornate gold mirror** with a B&W Devanagari poster "झूठ की गूंज" |
+| 17.2–20.0 | **Naam wahi phir** run | clips | 6 shots under fixed text (opponent → Modi in colour → **face freeze**: B&W, then colour → silhouette on peach → close-up with held frames and 1-frame shakes → walk) | **NAAM WAHI PHIR** white grunge caps + **GOONJ JAYEGA BRO** red condensed with a white outline, letters glitching in |
+| 20.0–22.0 | Torn paper wipe, chorus card again | | same chorus card as 9.9 | same |
+| 22.0–24.5 | **Har din naya kuch** | red | **triptych**: the middle panel in true colour, the side panels red-multiplied copies or other clips; tricolour smoke behind; 6 Modi shots swap on the beat | **HAR DIN NAYA KUCH / KAR DIKHAYEGA BRO** white condensed caps; once as a red outline copy; it exits as a vertical letter scatter (H, O, R falling) |
+| 25.0–26.6 | Opponent question | B&W stage | | a white paint blob grows into a speech bubble; **Tum bas sawal** types inside; a neon-green highlighter stroke underlines it with tiny **uthate raho** |
+| 26.6–28.5 | **Woh apna jawab** | dark | double-exposure dissolve into dark hoodie shots; the background goes to black around the cutout | **WOH APNA JAWAB** white heavy italic, in with RGB split (a cyan-green copy and a red copy), then clean; held while shots change under it |
+| 28.5–29.3 | **Banayega bro** | clip | 3 Modi shots | **BANAYEGA BRO** outline stack of 5 behind Modi's head |
+| 29.3–30.9 | **Ink splash** | studio white | red watercolour ink blots bloom and spread; grey ink blots reveal a B&W photo inside a cream polaroid; red ink floods into a red ground | **CHAI KI DUKAN / DILLI KA SAFAR** yellow #F9E51B with a black outline, RGB glitch in; big white **SE** between them |
+| 30.9–32.4 | Polaroid | red | a **video plays inside the tilted polaroid** (shots cut inside the frame on the beat) | same |
+| 32.4–33.0 | **Spin to full** | | a tilted rectangle of an extreme eye close-up rotates about 20° and scales until it fills the frame, then goes red and dark | |
+| 33.0–34.6 | Big face behind | red-multiplied eyes behind | the polaroid with Modi in front | **AANKHON MEIN SAPNA** RGB type-on → a motion-blurred wall of repeats → it settles; **IRAADON MEIN ASAR** white with a red outline under it |
+| 34.6–35.1 | Flash | teal grunge | a giant cyan outline **SOUND START** passes; a cyan chevron wipe; **negative-inverted** full frame | |
+| 35.1–37.7 | **Tumne lagaye the** | clip, then black | close-ups | small white heavy sans that changes container on every beat: a white bar → a 5-copy stack on a red box → a halftone red dot grid → alone → a red bar; **raahon mein taale** the same, ending on black |
+| 37.7–38.5 | **Usne** | red | | two columns of **Usne** repeats rolling down |
+| 38.6–41.6 | Raaste nikaale | red | a centred video window, then a white flash and a **collage of 1 big + 2 small video windows** of the crowd | **RAASTE NIKAALE** small, repeated in columns (a wall) |
+| 40.0–41.8 | **Subah se raat** | the same running clip tinted red and darker | **Modi cut out of the running clip in true colour**, walking through the text | **SUBAH SE RAAT / WOH / KAAM PE LAGA** behind him; the fill colour cycles every 2–4 frames (white, cyan, green, purple, yellow, red), then locks white; **WOH** outline only |
+| 41.8–47.0 | Opponent verse | red curtain / B&W | opponent cutout with a **pink echo copy** behind | **TUMHARA POORA DIN** letters drop in with RGB, **DIN** yellow swings in rotated; **NAAM PE LAGA** filled with the video, then an outline stack; **HAR EK DEBATE MEIN USKA HI ZIKR** white with black highlight blocks |
+| 47.0–49.5 | Tumhe khud | grey B&W | | huge yellow **BRO** in outline repeats behind; a white torn-tape strip tears in with black grunge **TUMHE KHUD**, **SE ZYADA**, a red pin dot, a red ellipse and a yellow sticky tag **uski fikr** |
+| 49.5–60.0 | **Second verse = first verse again** | | the chorus card, TUMSE, JITNA BHI ZOR, NAAM WAHI PHIR repeat **exactly** (same layouts, new clips in places) | |
+| 60.0–62.0 | Fast run | colour clips | 7 shots in 2 s, whip and light-leak cuts | |
+| 62.0–65.2 | **Jayega bro!** | red-tinted clip | **two mirrored cutouts** of Modi in uniform at left and right, flat cyan and lime blocks behind them | **jayega bro!** chunky yellow letters with a purple 3D extrusion and a black outline, bouncing in one by one; a giant yellow **!** first |
+| 65.2–65.4 | Burn | | the cutouts blow out to cream silhouettes (overexposure burn) | |
+| 65.4–69.0 | Hero walk | full colour | flag walk on the bridge, held 2.6 s with no text, then G20 shots | none (breathing room) |
+| 69.0–71.0 | **MEME** | red | | white heavy **MEME** slams in from about 200 % with motion blur, then blasts off over the next clip; **TREND** teal letters behind the people |
+| 73.4–75.9 | **Headline** | peach | a magazine page "Undoing 6 Decades in 6 Years" glitches in; a **B&W cutout from a running clip** of Modi talking stands in front; tilted photo cards slide in at the top right | **Tumhari bhi** white + **headline** yellow heavy with RGB split + **bhi naam** behind |
+| 76.0–79.0 | Woh aage ki soche | red | torn white-bordered video cards slide in left and right | **WOH AAGE KI SOCHE,** white distressed condensed, with a white block wiping through it; **tum wahi makaam** small white under it |
+| 79.0–82.0 | **India map** | studio white | a torn paper edge wipes; an India map with a waving tricolour texture; thin black orbit lines | **Desh ke liye** red, jitter type-on; **HAI SAPNE BADE** black label, letters jittering in |
+| 81.0–83.3 | Mushkil ho raasta | red | the map in the middle, Modi cutouts in saffron turbans at both sides | **MUSHKIL HO RAASTA / PHIR BHI CHALE** white condensed with a red outline copy |
+| 83.5–86.3 | **Dil ki baat** | studio white | a 3D glossy red heart swings in from the left | **Apni toh / seedhi si / dil ki baat** orange #FC6106 rounded heavy sans, letters spaced out then pulling together |
+| 86.3–89.0 | **Khul ke hai saath** | B&W clip | **selective colour**: B&W walk, Modi in colour | **MODI KE SAATH HAI, / KHUL KE HAI SAATH** behind him, colour-cycling (orange, pink, blue, teal), one beat alone on black, then white |
+| 89.0–92.7 | **Kaun hai bro? → Modi hai bro!** | red | Modi cutout at the right | **Kaun hai bro?** white heavy sans with a dark shadow; then a 3-line stack **Modi hai bro!** in yellow / white / orange, with **hai** in italic, glitching in |
+| 92.7–94.2 | Josh abhi high | dark red-tinted clip | Modi cutout with a soft white glow; B&W crowd with Modi in colour | **JOSH ABHI HIGH HAI BRO!** repeat lines behind him |
+| 94.2–96.0 | **Baat suno,** | red | | huge white condensed **Baat suno,** (about 90 % of the width) slams in; tiny **yeh yaad rakho** bouncing under it |
+| 96.0–100.8 | **Picture abhi toh baaki hai bro** | red, flashing to black on the beat | | **PICTURE ABHI TOH** white wide caps typing in + a 3-line stack **BAAKI HAI BRO!** in white caps with a crackle pattern inside the letters; the ground flips red ↔ black on beats |
+| 100.8–104.8 | Chorus card, then Har din naya kuch on bare red | | | |
+| 105.0–110.0 | Third verse repeat | | JITNA BHI ZOR, NAAM WAHI PHIR | |
+| 110.0–121.6 | **Outro** | red grid paper | a vertical 9:16 window in the middle third with side panels of red-multiplied copies; panels slide sideways; the window widens; the same crowd clip repeats 3× side by side; white flash; MODI stamps | none |
+
+**Structure rules (Look B)**
+- Open on the red ground with a prop build (horns and card fans), and use the outline repeat stack and a grunge word as the first text. The first real lyric scene follows at about 6 s on a **white** ground for contrast.
+- **The chorus has one signature card** (torn red paper, crumpled blue-grey poster, a cutout with colour echoes, white lowercase heavy sans) and it **comes back the same each time** (10 s, 21 s, 49.5 s, 101 s), always entered by a white flash or a torn-paper peel. This is the opposite of Look A.
+- Verse 2 and verse 3 **reuse the verse 1 layouts** for repeated lyric lines (TUMSE…, JITNA BHI ZOR, NAAM WAHI PHIR), with new clips where the owner has them.
+- The opponent's lines go to the **dark / B&W** world with outline or glitch text. Modi's lines go to the **red** or **white** world with colour cutouts and bright text.
+- Every 15–20 s, one "poster" moment of pure type on bare red (BEAT, MEME, Baat suno, Kaun hai bro, Baaki hai bro) gives the eye a rest, and one hero clip is held 2–3 s without text.
+
+### Photo and video treatments (Look B)
+Use a different one each time a picture appears; the owner's photos and clips are mixed.
+- **P1 Cutout from a running clip**: rotoscope the person from the moving clip and keep the clip running. Behind the person goes their own clip tinted red (multiply) and darkened (40.0 s), or desaturated to B&W (86.3 s), or bare red, or black.
+- **P2 Faded big copy behind**: the cutout, plus the same running clip behind at 25–35 % opacity, scaled to about 130 % and offset towards the empty side, on studio white (6.0 s).
+- **P3 Colour echo copies** (the owner's "1 sticker 2-3 times behind itself in colour"): 2–3 flat-colour silhouettes of the same cutout (yellow #E3D04C, red #D02A2A, light pink or teal) behind it, offset 20–60 px up and towards the motion, each lagging the movement by 2–4 frames so the raised arm leaves a colour trail. They appear 0.3 s after the cutout lands (11.2–12.1 s). For the opponent, use one pink echo at about 50 % (42 s).
+- **P4 Face freeze in a running clip**: let the clip run, freeze on the face for about 0.25 s in **B&W**, then snap the *same frozen frame* back to colour and let it run on (19.0–19.3 s). In close-ups, hold frames for 2 frames, then add a 1-frame shake (19.6–20.0 s). Code moves only the whole frame; never warp a face.
+- **P5 Video inside a photo**: a cream polaroid (thick bottom border, 4–6° tilt, soft shadow) with a clip playing inside it that cuts on the beat while the frame stays (30.9–34.6 s).
+- **P6 Spin to full**: a tilted rectangle holding an extreme close-up rotates about 20° and scales from about 40 % to fill the frame in 0.3–0.4 s (ease-in-out). It then becomes the red-multiplied big face in the background (32.4–33.0 s).
+- **P7 Big face in the background**: an extreme close-up of the eyes or face, red multiply about 60 %, behind a polaroid or cutout and the text (33–34.6 s).
+- **P8 Red triptych**: three vertical panels; the centre in true colour, the sides red-multiplied copies or other clips, with thin white curved lines across (22–24.5 s). The outro uses the same idea on red grid paper with a 9:16 centre window.
+- **P9 Card fans with horns**: 5 white-bordered photo cards fanned like playing cards (each rotated about 8° more), with 5 gold horns fanned above them, mirrored left and right, rising from the bottom on the first beats (0.35–0.9 s).
+- **P10 Ink splash reveal**: red watercolour ink blots bloom and spread on studio white; grey ink blots reveal a B&W photo inside a polaroid; then red ink floods the frame into the red ground (29.3–30.9 s).
+- **P11 Negative flash**: a colour-inverted, teal-tinted frame for 0.4 s, entered by a cyan chevron wipe (34.6 s).
+- **P12 Glow burn**: the cutouts blow out to cream silhouettes over 3–4 frames, then cut (65.2 s).
+- **P13 Selective colour**: everything B&W except Modi (86.3 s, 93.2 s).
+- **P14 Window collage**: 1 big + 2 small white-edged video windows on red (39.5 s). The same clip repeated 3× side by side (outro).
+- **P15 Mirrored twin cutouts**: the same cutout at left and right (one flipped), with flat cyan and lime rectangles behind (62–65 s).
+- **P16 Props**: an ornate gold mirror frame pushed in by a hand, holding a B&W poster; a magazine page with a talking cutout in front; an India map with a waving-flag texture and orbit lines; a glossy 3D red heart; 3D speaker woofers pulsing on the beat; gold horns. Build props as cutout PNGs; the owner's photos fill the frames.
+- **P17 Opponent world**: B&W or red-tinted clips on black, an outline or glitch title, and the opponent's face cut out in front of the title.
+
+### Typography (Look B)
+Look B uses **several display fonts**: one family per line and at most two families in one frame. Free stand-ins (OFL) are given; replace them only if the owner licenses the originals.
+| Role | Look | Free stand-in |
+|---|---|---|
+| Chorus | white heavy geometric sans, lowercase with capital M, tight tracking, right-aligned in 2 lines | **Poppins ExtraBold** / Montserrat ExtraBold |
+| Verse caps lines (HAR DIN, NAAM WAHI PHIR, TUMSE, CHAI KI DUKAN, AANKHON, WOH AAGE KI SOCHE, JOSH, Baat suno) | heavy condensed caps | **Anton** or Bebas Neue (Oswald Bold for the cleaner lines) |
+| Grunge words (BEAT, ZARA, WOH AAGE, the MODI stamp) | distressed condensed | Anton + a grunge alpha mask |
+| WOH APNA JAWAB | heavy italic geometric sans | **Montserrat Black Italic** |
+| Kaun hai bro? / Modi hai bro! | heavy rounded sans; "hai" in italic | Montserrat Black + Black Italic |
+| jayega bro! | chunky retro display with a 3D extrusion | **Bowlby One** or Lilita One |
+| Apni toh seedhi si dil ki baat, aayi aawaz | rounded friendly heavy | **Fredoka Bold** or Baloo 2 ExtraBold |
+| PICTURE ABHI TOH, BRO outline, Tumne lagaye the | wide geometric caps | Montserrat ExtraBold |
+| BAAKI HAI BRO! | condensed caps with a crackle/floral pattern inside the letters | Bebas Neue + a pattern fill |
+
+**Sizes at 1280×720:** poster words (BEAT, MEME, Baat suno) are 70–90 % of the frame width. Chorus lines have a cap height of about 60 px. Verse lines have a cap height of 40–55 px. Small under-lines (yeh yaad rakho, uthate raho, aayi aawaz) are 14–22 px. Text sits in the middle band (y 35–65 %) or the upper third, never over a face; when a person stands in front, the letters pass behind the person.
+
+**Colour (sampled hex):** white #FFFFFF (most); red #FE0001 (Dilli se, Desh ke liye); yellow #F9E51B / #FFE006 (CHAI KI DUKAN, headline, jayega bro, Modi hai bro line 1, DIN); orange #FC6106 / #F5771A (Apni toh, aayi aawaz, ZARA, Modi hai bro line 3); MODI stamp orange #E96B00; purple extrusion about #5B2A86 (jayega bro); neon-green highlighter about #B6F21E; teal and cyan about #2FB8C4 (SOUND START, TREND, the negative flash); black on white labels. Colour-cycling lines step through white → cyan → green → purple → yellow → red → orange → pink.
+
+**Stroke (the owner's "text stroke m 4 5 bar"):**
+- **Repeat stack**: the same line copied 4–6 times in a vertical stack at about 1.1× line height. One copy is solid white; the others are **outline only** (2–3 px white or coloured stroke), filled with the video, or faded. The stack scrolls up, or blinks in copy by copy on the beat, then collapses to one line. Seen with BRO, TUMSE YEH SHOR NA, BANAYEGA BRO, AANKHON MEIN SAPNA, Tumne lagaye the, NAAM PE LAGA, Usne, RAASTE NIKAALE, BAAKI HAI BRO and Modi hai bro!.
+- **Outline-only words**: JITNA BHI ZOR, WOH, DAB PAYEGA BRO (a double outline), the background BRO.
+- **Outlined fills**: a yellow fill with a black outline; white with a red outline (IRAADON MEIN ASAR, MUSHKIL…); red with a white outline (GOONJ JAYEGA BRO).
+
+**Text animations (each lands on its sung word, 0–2 frames early):**
+1. **Jitter type-on**: letters appear one by one, each overshooting in scale and baseline and settling in 3 frames (Dilli se, Desh ke liye, HAI SAPNE BADE).
+2. **RGB glitch type-on**: each letter arrives with a cyan/red/yellow channel split for 2–4 frames, then turns white (TUMSE, NAAM WAHI PHIR, AANKHON, TUMHARA).
+3. **Repeat stack** (above).
+4. **Colour cycle**: the fill or the outline changes colour every 2–4 frames for about 1 s, then locks (JITNA BHI ZOR, SUBAH SE RAAT, KHUL KE HAI SAATH).
+5. **Behind the cutout**: the line sits between the background clip and the person.
+6. **Slam zoom**: from about 200 % with heavy blur to 100 % in 3–4 frames, then a 1–2 frame shake (MEME, BEAT, Baat suno).
+7. **Letter drop and bounce** with rotation, chunky and extruded (jayega bro!; DIN swinging in on a pivot).
+8. **Grunge shake**: ±4 px and ±2° every frame while it is held (BEAT).
+9. **Brush reveal**: an orange brush stroke swipes across in 0.2 s and leaves the word behind.
+10. **Torn tape label**: a white torn-paper strip tears in carrying black grunge text, with a yellow sticky tag, a red pin dot and a red hand-drawn ellipse.
+11. **Paint-blob bubble**: a white paint blob grows (0.3 s), the text types inside, and a neon-green highlighter stroke draws under it.
+12. **Container swap**: the same small line jumps every beat between a white bar, a red bar, a red square, a halftone red dot grid and bare (Tumne lagaye the / raahon mein taale).
+13. **Letter scatter exit**: the letters fall out of the line into a vertical column and drop away.
+14. **Small under-line bounce**: tiny words under a big line pop in one by one at different heights, then align.
+15. **Fixed text, moving picture**: the line holds while 3–6 shots cut under it on the beat.
+16. **Spaced to tight**: letters start widely tracked and pull together (Apni toh seedhi si).
+- Text leaves on a hard cut, a glitch, a torn-paper peel or a letter scatter; it never fades slowly.
+
+### Transitions (Look B)
+Hard cuts on the beat most of the time, plus:
+- Datamosh / slice glitch (BEAT → Dilli; debate → grey)
+- a white flash of 1–3 frames (into each chorus card and into the collage)
+- a **torn red paper peel** with a paper curl (into and out of the chorus)
+- a whip pan with motion blur
+- **spin to full** (P6)
+- a letter scatter
+- an ink bloom
+- an overexposure burn
+- a cyan chevron wipe
+- a torn paper edge wipe (into the map)
+- a light-leak double exposure (once, 27 s)
+- the outro panel slides
+
+### Colour (Look B)
+- **Red is the world.** Poster red #BF2500 dominates. Modi clips stay in natural colour, warm and contrasty; side panels and background clips are red-multiplied.
+- The white world (#EAEAEA) is for "message" scenes (Dilli se, ink, map, heart).
+- The dark / B&W world is for the opponent.
+- Accents: yellow, orange, saffron, neon green, cyan; there are many text colours, but each frame has at most 3.
+- Grain is on every frame, but lighter than Look A; there are no vintage light leaks in Look B.
+
+### Do / don't (Look B)
+**Do**
+1. Keep the letterbox bars, the MODI stamps, the × / + HUD marks and the grain on every frame.
+2. Rotoscope the person out of the running clip and put the lyric behind them.
+3. Bring the chorus back on the same red torn-paper card each time, with the colour echoes behind the cutout.
+4. Use repeat stacks and outline text on the hooks, and RGB glitch type-ons on the verse lines.
+5. Hold one hero clip without text every 15–20 s.
+
+**Don't**
+1. Never make a fake face, lip-sync or AI picture of a real person; only the owner's clips and photos (owner rule, 2026-12-10).
+2. Never put text over a face; pass it behind the person instead.
+3. Never use more than 2 fonts or 3 text colours in one frame.
+4. Never mix Look A's vintage B&W treatments into a Look B video.
+5. Never put the sample's own clips, cover art or handles into a video.
+
+### Build notes (Look B)
+- Rotoscoping: `studio/soft_cutout.py` per frame of each clip (or a matte from the clip if it fails), exported as a PNG sequence with alpha, so the page renderer can seek it.
+- Props (horns, speakers, heart, mirror, map, polaroid, torn paper) go in `editor/styles/political-song/kit/look-b/` once built; none are built yet. Source each one from a free-licence image or draw it in code, and credit it in the kit.
+
 ## Not seen yet (ask for a sample)
-- Devanagari (Hindi) lyrics in this style: the font, size and stroke.
-- 16:9 layout (the owner wants both sizes on request).
-- A grid or wall of many faces.
-- Whether whooshes or hits are added on top of the song.
+- Devanagari (Hindi) **lyrics** in either look: the font, size and stroke. (Sample 2 shows Devanagari only inside a prop poster and a background sign.)
+- Look B in 9:16. (Look A has only been seen in 9:16, Look B only in 16:9.)
+- A grid or wall of many faces. (Sample 2 shows at most 3 windows, 3 repeated panels or 2 mirrored cutouts.)
+- Whether whooshes or hits are added on top of the song (neither sample's mix can be told apart from the song).

@@ -132,5 +132,209 @@
       "silences_over_0_7s": []
     },
     "speech": null
+  },
+  "looks": {
+    "A": {
+      "name": "vintage B&W rap",
+      "sample": 1,
+      "targets": {
+        "aspect": "9:16",
+        "average_shot_seconds": 0.74,
+        "median_shot_seconds": 0.3,
+        "cuts_per_10s": 13.42,
+        "first_cut_seconds": 0.067,
+        "grade_preset": "teal-orange",
+        "palette": [
+          "#070505",
+          "#2a201e",
+          "#8c6f60",
+          "#e9e4df",
+          "#5c3b37",
+          "#bea592"
+        ],
+        "loudness_lufs": -12.99
+      }
+    },
+    "B": {
+      "name": "red pop-poster",
+      "sample": 2,
+      "default_for_next_song": true,
+      "targets": {
+        "aspect": "16:9",
+        "average_shot_seconds": 0.73,
+        "median_shot_seconds": 0.3,
+        "cuts_per_10s": 13.68,
+        "first_cut_seconds": 0.12,
+        "tempo_bpm": 99.4,
+        "cuts_on_onset_60ms": "89/167",
+        "cuts_on_beat_80ms": "51/167",
+        "grade_preset": "warm-film",
+        "palette": [
+          "#0a0707",
+          "#bc3319",
+          "#402f2d",
+          "#ba998d",
+          "#e5ddda",
+          "#72696a"
+        ],
+        "loudness_lufs": -8.35,
+        "letterbox_px_at_720": 42,
+        "grounds": {
+          "poster_red": "#BF2500",
+          "studio_white": "#EAEAEA",
+          "peach": "#FDD0A9",
+          "grid_red": "#AE261C",
+          "black": "#0C0706"
+        },
+        "text_colours": {
+          "white": "#FFFFFF",
+          "red": "#FE0001",
+          "yellow": "#F9E51B",
+          "orange": "#FC6106",
+          "modi_stamp": "#E96B00",
+          "purple_extrude": "#5B2A86",
+          "neon_green": "#B6F21E",
+          "cyan": "#2FB8C4"
+        },
+        "echo_colours": [
+          "#E3D04C",
+          "#D02A2A"
+        ]
+      },
+      "analysis": {
+        "name": "s2",
+        "analyzed": "2026-12-11T13:07:15.150695+00:00",
+        "source": {
+          "duration": 122.060862,
+          "width": 1280,
+          "height": 720,
+          "fps": 25.0,
+          "has_audio": true
+        },
+        "aspect": "16:9",
+        "scene_threshold": 0.25,
+        "pace": {
+          "shots": 168,
+          "shot_seconds": {
+            "mean": 0.73,
+            "median": 0.3,
+            "min": 0.08,
+            "max": 7.32
+          },
+          "cuts_per_10s": 13.68,
+          "first_cut_seconds": 0.12,
+          "fast_shots_under_1s": 134,
+          "long_shots_over_4s": 3,
+          "curve_per_10s": [
+            {
+              "from": 0.0,
+              "cuts": 4
+            },
+            {
+              "from": 10.0,
+              "cuts": 12
+            },
+            {
+              "from": 20.0,
+              "cuts": 17
+            },
+            {
+              "from": 30.0,
+              "cuts": 25
+            },
+            {
+              "from": 40.0,
+              "cuts": 5
+            },
+            {
+              "from": 50.0,
+              "cuts": 11
+            },
+            {
+              "from": 60.0,
+              "cuts": 21
+            },
+            {
+              "from": 70.0,
+              "cuts": 5
+            },
+            {
+              "from": 80.0,
+              "cuts": 17
+            },
+            {
+              "from": 90.0,
+              "cuts": 23
+            },
+            {
+              "from": 100.0,
+              "cuts": 16
+            },
+            {
+              "from": 110.0,
+              "cuts": 11
+            },
+            {
+              "from": 120.0,
+              "cuts": 0
+            }
+          ]
+        },
+        "colour": {
+          "palette": [
+            {
+              "hex": "#0a0707",
+              "share": 0.191
+            },
+            {
+              "hex": "#bc3319",
+              "share": 0.177
+            },
+            {
+              "hex": "#402f2d",
+              "share": 0.172
+            },
+            {
+              "hex": "#ba998d",
+              "share": 0.161
+            },
+            {
+              "hex": "#e5ddda",
+              "share": 0.15
+            },
+            {
+              "hex": "#72696a",
+              "share": 0.149
+            }
+          ],
+          "luma": {
+            "mean": 100.99,
+            "median": 96.6,
+            "min": 3.1,
+            "max": 208.2
+          },
+          "saturation": {
+            "mean": 0.34,
+            "median": 0.3,
+            "min": 0.0,
+            "max": 0.91
+          },
+          "warmth_r_minus_b": {
+            "mean": 42.9,
+            "median": 23.6,
+            "min": -36.5,
+            "max": 168.5
+          }
+        },
+        "audio": {
+          "loudness": {
+            "lufs": -8.35,
+            "true_peak": 1.5,
+            "lra": 2.6
+          },
+          "silences_over_0_7s": []
+        }
+      }
+    }
   }
 }
