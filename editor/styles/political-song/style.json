@@ -1,0 +1,136 @@
+{
+  "slug": "political-song",
+  "measured": true,
+  "targets": {
+    "aspect": "9:16",
+    "average_shot_seconds": 0.74,
+    "median_shot_seconds": 0.3,
+    "cuts_per_10s": 13.42,
+    "first_cut_seconds": 0.067,
+    "grade_preset": "teal-orange",
+    "palette": [
+      "#070505",
+      "#2a201e",
+      "#8c6f60",
+      "#e9e4df",
+      "#5c3b37",
+      "#bea592"
+    ],
+    "loudness_lufs": -12.99
+  },
+  "analysis": {
+    "name": "Modi rap edit",
+    "analyzed": "2026-12-10T13:39:54.771377+00:00",
+    "source": {
+      "duration": 78.981179,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "has_audio": true
+    },
+    "aspect": "9:16",
+    "scene_threshold": 0.25,
+    "pace": {
+      "shots": 107,
+      "shot_seconds": {
+        "mean": 0.74,
+        "median": 0.3,
+        "min": 0.07,
+        "max": 9.2
+      },
+      "cuts_per_10s": 13.42,
+      "first_cut_seconds": 0.067,
+      "fast_shots_under_1s": 80,
+      "long_shots_over_4s": 1,
+      "curve_per_10s": [
+        {
+          "from": 0.0,
+          "cuts": 3
+        },
+        {
+          "from": 10.0,
+          "cuts": 13
+        },
+        {
+          "from": 20.0,
+          "cuts": 18
+        },
+        {
+          "from": 30.0,
+          "cuts": 8
+        },
+        {
+          "from": 40.0,
+          "cuts": 5
+        },
+        {
+          "from": 50.0,
+          "cuts": 9
+        },
+        {
+          "from": 60.0,
+          "cuts": 13
+        },
+        {
+          "from": 70.0,
+          "cuts": 37
+        }
+      ]
+    },
+    "colour": {
+      "palette": [
+        {
+          "hex": "#070505",
+          "share": 0.23
+        },
+        {
+          "hex": "#2a201e",
+          "share": 0.174
+        },
+        {
+          "hex": "#8c6f60",
+          "share": 0.165
+        },
+        {
+          "hex": "#e9e4df",
+          "share": 0.157
+        },
+        {
+          "hex": "#5c3b37",
+          "share": 0.156
+        },
+        {
+          "hex": "#bea592",
+          "share": 0.119
+        }
+      ],
+      "luma": {
+        "mean": 93.9,
+        "median": 91.0,
+        "min": 9.7,
+        "max": 238.3
+      },
+      "saturation": {
+        "mean": 0.23,
+        "median": 0.16,
+        "min": 0.0,
+        "max": 0.95
+      },
+      "warmth_r_minus_b": {
+        "mean": 22.65,
+        "median": 8.2,
+        "min": -19.8,
+        "max": 162.7
+      }
+    },
+    "audio": {
+      "loudness": {
+        "lufs": -12.99,
+        "true_peak": 0.04,
+        "lra": 4.6
+      },
+      "silences_over_0_7s": []
+    },
+    "speech": null
+  }
+}
