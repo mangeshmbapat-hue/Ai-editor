@@ -7,6 +7,7 @@ Study folders live in `projects/_style-lab/icici-direct/s<N>/`. The client sampl
 | 0 | 2026-12-07 | banner | still | "Trade in Commodity Options" banner | Brand colours: orange gradient ground, white text and icons, dark red `#932C21` boxes |
 | ref | 2026-12-07 | 9:16 | 180 s | Jio Platforms IPO (our own build, approved v2) | Owner's motion and layout corrections; see `STYLE_SHEET.md` |
 | 1 | 2026-12-14 | 9:16 (720x1280) | 53 s (body 40 s) | "Understanding Commodity Expiry: End of Settlement (EOS)" (client video, Spanish dub VO, English text) | White cards with crimson `#BE2728` headers and maroon text, flat `#EB791B` ground with drifting bokeh rings, header bar with edge hairlines, building infographic scenes (calendar, step flow, progress-track cards, red-headed table), fade-and-rise and slide-in entrances on the word, hard cuts, the label-rise wipe, light-leak flash, logo + SEBI line on every frame, CTA end card and disclaimer. See `STYLE_SHEET.md` "Client sample s1" |
+| 2 | 2026-12-14 | 9:16 (720x1280) | 37 s (body 29 s) | "Your watchlist, customised to your preferences" (client video, Bengali dub VO, English text) | Desktop-monitor UI scene (rise-in, title popping out of the screen into a red box, zoom inside the screen, cursor toggles/drag/Apply, tagline rising on a white screen), pop-over-blur opening (ticker cards fly in and keep ticking, headline letters appear in random order, background blurs to ≈6 px and washes lighter while still moving), Mulish Black uppercase headlines, white INTRODUCING label with hairline, logo-to-centre move, glitch text swap, light-leak flash, disclaimer. See `STYLE_SHEET.md` "Client sample s2" |
 
 ## Answered by sample 1 (2026-12-14)
 - Backgrounds: flat orange `#EB791B`, darker top band, slow-drifting bokeh rings; the title card uses a deeper red-orange gradient with a 3D product render.
@@ -14,10 +15,17 @@ Study folders live in `projects/_style-lab/icici-direct/s<N>/`. The client sampl
 - Animation and transitions: slide-in, fade-and-rise, pop, grow-from-left, left-to-right fills, staggered stacks; hard cuts, label-rise wipe, light-leak flash.
 - Intro/outro: 3D title card, CTA end card with subscribe bar, disclaimer card.
 
+## Answered by sample 2 (2026-12-14)
+- Systems/UI: the client's web trading platform on a front-on desktop monitor; the device rises in, the screen content zooms, scrolls and is clicked by a cursor (toggles, drag to reorder, Apply), live-ticking numbers, row hover action bar.
+- Text: Mulish Black uppercase headlines, letter-by-letter random reveal, blur-and-rise fade-in, glitch swap, text rising inside the screen; crimson text on white surfaces.
+- Opening animation: ticker cards fly in with a stagger, then the pop-over-blur hook.
+- Pop-over-blur: background keeps animating, blurs (≈6 px at 1080) and washes 15-20 % lighter while the front element sits sharp.
+- Logo animation: the logo pill moves from top-left to the centre and grows (the title card itself is still static).
+
 ## Still not seen yet (waiting for the owner's samples)
-- How they show systems: app screens, trading terminals, order flows (s1 had none)
-- How their graphs draw on: bar, line, candle charts and counters (s1 had only tracks, flows and a table)
+- How their graphs draw on: bar, line, candle charts and counters (s1 had tracks, flows and a table; s2 only sparklines and ticking numbers)
+- A mobile app screen (phone mockup) and order/trade flows (s2 showed only the web platform)
 - People, photos and real places in their videos
-- A logo animation or an animated title card (s1's title card is static)
+- An animated title card (s1 and s2 title cards are static)
 - Risk or warning scenes, numbers-heavy scenes
-- A 16:9 sample, a Hindi or English VO sample (s1 was a Spanish dub)
+- A 16:9 sample, a Hindi or English VO sample (s1 was a Spanish dub, s2 a Bengali dub)

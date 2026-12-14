@@ -128,3 +128,94 @@ Shot lengths 1.1 / 7.9 / 9.0 / 9.7 / 11.3 / 6.6 / 6.5 s: very few cuts (0.75 per
 6. **Ground.** The client's ground is flat `#EB791B` with a darker top band and drifting bokeh rings, not our deeper bottom gradient. Both are orange; add theirs as a ground variant.
 7. **Transitions.** The client uses hard cuts, the label-rise wipe and a light-leak flash, no circle wipes. Not a conflict ("aese bhi rkhna"): add them beside our red circle wipe, still never covering readable text.
 8. **Logo.** Their logo is on every frame; our rule is the ICICI Direct logo only from a file the owner supplies. Ask the owner for the logo file before using it.
+
+## Client sample s2: "Your watchlist, customised to your preferences" (taught 2026-12-14)
+
+Owner, 2026-12-14 (Hindi, translated): "See how the LAPTOP is used and how the TEXT comes in: the text FONT, COLOUR, ANIMATION; the animation at the START; and how, when one thing comes out/pops forward, they BLUR the slide behind it while the animation behind keeps running. Note all of it and put it in our skill." Use the laptop (computer) scenes, the text style and the pop-over-blur from this sample in ICICI Direct videos, alongside our own creativity. Study folder `projects/_style-lab/icici-direct/s2/` (not committed): 30 fps frames `f30/`, sheets `sheets/` (`o30_*.png` opening and transitions, `ui5_a/b.png` screen UI, `pop_blur_steps.png`, `type_crops.png`), key frames `key/`, transcript `tr/`.
+The sample is 9:16, 720x1280, 30 fps, 37.3 s: title card 0-2.03, body 2.03-30.9, CTA 25.4-30.9, light-leak flash 30.70-31.55, disclaimer 31.0-37.3. The VO is a Bengali dub (Whisper transcribes it as `hi` in Devanagari) while every on-screen word is English; word times below are against the dub (±0.3 s). Pixel sizes are measured at 720 wide, then ×1.5 for 1080 in brackets. The "laptop" the owner names is a desktop monitor (iMac-style); the recipe works for a laptop too.
+
+### Measured facts
+**Scenes and cuts** (`analyze-style` threshold 0.2 finds cuts at 2.03 and 6.23 only; 0.54 cuts per 10 s)
+| # | Time | Scene | Ends with |
+|---|---|---|---|
+| 1 | 0-2.03 | Static title card: "Customise / **Your Watchlist** / on ICICI Direct" over a front-on monitor showing the watchlist settings panel with the cursor on Apply; ground gradient with faint candlestick chart lines at the edges | hard cut |
+| 2 | 2.03-6.23 | Opening hook: 8 stock ticker cards fly in, then the headline "TIRED OF COMPLEX WATCHLISTS?" comes forward while the cards behind blur, wash lighter and keep tumbling (**pop-over-blur**) | hard cut |
+| 3 | 6.23-25.07 | Product scene: white "INTRODUCING" label + hairline (on the cut), monitor rises in; title on the screen pops out of the monitor into a red box; the screen then demos the web platform (table, zoom into settings, toggles, drag, Apply, zoom out); "NEVER MISS A MARKET MOVE AGAIN!" rises onto the screen | fade to orange (25.07-25.53) |
+| 4 | 25.2-27.85 | Logo moves from top-left to centre; "APPLY THE FILTERS & TRACK YOUR STOCKS YOUR WAY!" | glitch text swap (27.83-28.10) |
+| 5 | 28.10-30.9 | "TRY THE NEW / **ICICI DIRECT WEBSITE** / NOW!" under the centred logo | light-leak flash (30.70-31.55) |
+| 6 | 31.0-37.3 | "DISCLAIMER" + full legal text, white on orange, read by the VO | end |
+
+**Colours** (PIL on full-res frames)
+| Role | Hex | Where |
+|---|---|---|
+| Body ground | flat `#EB7A1C`; dark top band `#CF4A22` at y=10 fading to `#E37019` by y≈150 | scenes 2-6 |
+| Bokeh spheres | large soft shaded orange balls (highlights ≈`#F08A3A`), top-right and bottom-left, drifting slowly (corner difference 2-5/255 over 2 s) | every body frame |
+| Title-card ground | `#ED8026` (top) → `#E6732A` → `#D95E2D` (mid) → `#CE4A30` → `#C23735` (bottom), faint lighter candlestick bars and arcs at the edges | title only |
+| Title highlight bar | `#9B3530` (≈ our `#932C21`), white text | title only |
+| Crimson carriers | red title box `#BD2929`; INTRODUCING label border `#AB1F28`; hairline `#971B00`-`#AC3400` (2 px) | scene 3 |
+| Crimson text | headline `#B12A31`; "NEVER MISS…" `#B12A33` on white; "ICICI DIRECT WEBSITE" `#C13225` directly on orange | scenes 2, 3, 5 |
+| White label | `#FFFDFA` with `#AB1F28` 2-3 px border | INTRODUCING |
+| Ticker cards | white `#FFFFFF`-`#F7FAF3`, letter disc and price `#B12A31`, orange change chip `#EA7A1D`, sparklines orange/maroon | scene 2 |
+| Monitor | bezel `#0A0809`, silver chin `#DFDFDF` with a soft vertical gradient, stand `#99989B`, soft contact shadow | scenes 1, 3 |
+| Screen UI | white table, brand-red top bar `#B9312A`, orange toggles/Apply button `#EB7A1C`, green/red figures | scenes 1, 3 |
+
+**Type**: one geometric sans, most likely **Mulish** (spurless G, round C/O, flat-topped A; alternative Nunito Sans). Title card: "Customise" and "on ICICI Direct" Mulish Regular/Medium sentence case, cap height ≈30 px (45); "Your Watchlist" Mulish ExtraBold ≈34 px (51) white on a `#9B3530` highlight bar 440×101 (660×152) with radius ≈8. Headlines are **Black/ExtraBold uppercase**, 2-3 short lines, centred, tight leading (≈1.0), ≈77 % of frame width: "TIRED OF COMPLEX / WATCHLISTS?" cap height ≈36 (54); "WATCHLIST" ≈60 (90) over "CUSTOMISATION" ≈40 (60) in the red box (two sizes, same weight); "APPLY THE FILTERS / & / TRACK YOUR STOCKS / YOUR WAY!" ≈34 (51) white; "INTRODUCING" ExtraBold ≈30 (45) crimson in the white label. "DISCLAIMER" Regular ≈40 (60). Disclaimer body and footer Regular ≈13 px (20). No outlines; a very soft shadow only on the red box and labels.
+
+**Persistent elements**: ICICI Direct logo top-left in its red pill with a soft glow (on the title card larger, ≈300×55); bottom-left footer from 2.03 to the end of the body: "Disclaimer: The securities are quoted as an example and not as a recommendation. / Name of stock broker as registered with SEBI: ICICI Securities Limited / SEBI Registration number: INZ000183631" (3 lines, white); on the disclaimer card only the last two lines.
+
+**Opening (frame by frame, 30 fps)**
+| Time | What happens | VO |
+|---|---|---|
+| 0-2.03 | Static title card (frame difference ≈0); no VO and no music until 1.6 (−91 dB) | VO starts 1.70 |
+| 2.03 | Hard cut to the plain body ground, logo + footer already there | "संख्यार" 2.42 (numbers) |
+| 2.07-2.80 | 8 ticker cards (NIFTY 50, SENSEX, RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK, SBIN) slide in from the right edge, top card first, ≈0.07 s stagger, strong horizontal motion blur, ease-out; lower cards land a little more to the right (a diagonal staircase) and stay out of focus longer (depth of field) | "भीड़े" 2.88 (crowd) |
+| 2.40-6.2 | Card prices and % chips **tick** to new values every few frames (24,807.33 → 24,797.31 → 24,792.33) | |
+| 2.97-3.70 | Headline letters appear **one at a time in random order** (each ≈2 frames fade/pop, no movement), complete at 3.70 | "क्लान्त" 3.24 (tired) |
+| 3.07-3.20 | Background blurs: Gaussian σ 0 → ≈2.5 px (720) in 0.13 s, reaching σ ≈3.5-4 px (≈6 px at 1080, CSS `blur(6px)`) by 4.0 | |
+| 3.1-6.2 | Behind the sharp headline the cards keep moving: they multiply, tilt to about −15° and stream diagonally in depth (3D tumble), a ghost price-table texture appears in the ground, and the scene washes ≈15-20 % lighter (orange `#E8791C` → `#E77F47`); no darkening | "शेयरेर गतिविधि मिस" 4.22-5.34 |
+| 3.70-6.23 | Headline holds 2.5 s, static, then a hard cut | |
+
+**Pop-over-blur (the owner's "blur the slide behind")**: the front element (here the headline) never moves or scales; it is the background that changes: blur from 0 to `blur(4px)` in 0.13 s, then to `blur(6px)` over the next ≈0.8 s (1080 values), plus a white wash of 15-20 %, while the background animation keeps running underneath at full speed. Nothing darkens. The front text is crimson `#B12A31` on that lightened blur, without a box. The blur does not release: the scene leaves on a hard cut after a 2.5 s hold.
+
+**Laptop / monitor scene (scenes 1 and 3)**
+- The device: a front-on, flat (2D, no perspective tilt) silver desktop monitor, black bezel, thick silver chin, short stand and base with a soft oval contact shadow. Width ≈580 px of 720 (870 of 1080, 81 %), screen ≈575×275 (862×412), placed in the lower middle (screen top at y≈515 of 1280, 40 %).
+- Entrance: on the 6.23 cut the monitor rises from below the frame (screen top at y≈664 at 6.30) with a long ease-out (expo): y 664 → 541 (6.9) → 505 (7.4) → 489 (7.9) → 486 (8.1), ≈1.8 s, no scale and no rotation. The "INTRODUCING" label and its hairline are on screen from the first frame of the cut.
+- Screen title → red box: at 6.23 the screen shows only "WATCHLIST / CUSTOMISATION" in crimson on white. At 8.97-9.40 the title slides up out of the screen (clipped by the bezel) while a crimson `#BD2929` box with the same words in white rises out from behind the top of the monitor and settles above it (≈455×115, 683×173 at 1080), ease-out, 0.43 s; the screen meanwhile switches to the watchlist table. VO "customisation" 8.82.
+- Screen content: the client's own web platform (red top bar with logo, NIFTY/BANK NIFTY chips, search; tabs; a dense table of symbols with LTP, % change, bid/offer, high/low, volume; green and red figures).
+- UI animation inside the screen (the monitor stays still; only the screen content moves):
+  - 10.0-10.4 and 22.0-23.0: hovering a row shows a small action bar (green B, red S, chart icons) on that row.
+  - 11.4-11.8: **zoom inside the screen** ≈1.6× towards the right side, on "filter" 11.44, onto the "Watchlist" column-settings panel (list of columns with orange toggles, Reset and orange Apply buttons).
+  - 13.8-15.6: a white arrow cursor moves to toggles and clicks them; each toggle flips orange → grey in ≈0.1 s; the table columns update. VO lists columns (LTP, % change, Open, High, Low, Volume) 14.1-18.2.
+  - 16.2-16.8 and 20.6-21.2: cursor clicks Apply (button flashes); table values refresh.
+  - 18.4-19.8: drag to reorder: the cursor drags the "High" row from the bottom to the top of the list; rows shift to make room.
+  - 21.2-21.8: zoom back out to the full table, on "एक नज़रे देखुन" (see at a glance) 21.78.
+  - Table numbers keep ticking throughout.
+- 23.0-23.4: the screen goes white and "NEVER MISS A / MARKET MOVE / AGAIN!" (crimson Black caps, ≈28 px cap at 720) rises from the bottom of the screen, clipped by the bezel, ease-out 0.4 s; holds 1.7 s. VO "बाज़ारेर कोनो गतिविधि" 22.60, "मिस" 24.32.
+- Exit 25.07-25.53: the whole scene (labels, box, monitor) fades to the orange in 0.45 s, the screen going pink first; at the same time the logo pill moves from top-left to the centre and scales ≈1.6× (25.2-25.9, ease-out).
+
+**Text animation, rest of the film**
+- Scene 4 text: fades in from blurred and transparent to sharp while rising ≈15 px (25.5-26.0, 0.5 s); holds 1.9 s.
+- Glitch swap 27.83-28.10 (0.27 s): RGB-split fringes (cyan/yellow) and horizontal slice displacement; old and new text interleave in slices, then the new text is clean. VO "ICICI Direct-er नतुन website" 28.64: the new text lands 0.5 s before its words.
+- Light-leak flash 30.70-31.55: a warm yellow-white burn grows from the left to near white at 30.93 (mean RGB 254,253,201), the disclaimer card is already underneath as it clears (same as s1).
+
+**Timing against the VO**: every new element lands on or up to 0.5 s before its spoken phrase; holds run 1.7-2.5 s for headlines and 14 s for the UI demo; nothing leaves before the scene ends. VO pace ≈2.8 words/s (Bengali dub). The cuts land on the start of a VO phrase.
+
+**Audio**: title card silent; then music bed under the VO (−19.7 dB mean over the demo), integrated −16.7 LUFS, true peak −0.0 dBTP, LRA 2.1 LU. The VO reads the risk line on the disclaimer.
+
+**Graphs**: none; only sparklines on ticker cards and live-ticking numbers.
+
+### Observations (how to use it)
+- **Laptop UI scene recipe.** A clean front-on device (laptop or monitor) in the lower 55 % of a 9:16 frame, white label with hairline above it, rises in with a 1.8 s expo ease-out on a hard cut. The product name starts *on the screen*, then pops out of the top of the device into a crimson box above it as the screen switches to the UI. Then animate only the screen: hover bar on a row, zoom inside the screen onto the feature on its word, cursor clicks that flip toggles, drag to reorder, Apply, zoom out on "at a glance", and finish with a white screen whose tagline rises from the bottom edge. Build the UI ourselves in HTML (our own generic, brand-coloured watchlist/order screens) unless the owner supplies real ICICI Direct screenshots.
+- **Pop-over-blur recipe.** Background layer (live animation: cards, tickers, charts) runs continuously; on the word, the front element appears and the background layer gets `filter: blur()` 0 → 4 px in 0.13 s, then 6 px over 0.8 s (1080), plus a 15-20 % white wash, no darkening, no stop of its animation. Hold the front element ≥2 s; leave on a hard cut or, in our films, a blur-out then cut. Use it for hooks and questions ("Tired of…?") and for any callout that must be read over a busy scene.
+- **Letter-random reveal** for hook questions: letters appear one at a time in random order over ≈0.7 s.
+- **Ticker cards**: white rounded cards with a letter disc, name, exchange, sparkline, price and a change chip; fly in from the right with a 0.07 s stagger and keep ticking.
+- **Text kit**: Mulish (Black for headlines, Regular for supporting lines), uppercase 2-3-line stacks, one key word or phrase on a red bar or in a red box, white label with crimson border for kickers ("INTRODUCING").
+- **Ending**: logo moves to centre → benefit line → glitch swap → CTA line → light-leak flash → disclaimer card read by the VO (s1 and s2 agree).
+
+### Where s2 differs from the owner's rules (pending the owner's answer; owner rules stay the default until then)
+1. **Crimson text.** The client sets text crimson on the whitened blur ("TIRED OF…"), on the white screen ("NEVER MISS…") and once directly on the orange ("ICICI DIRECT WEBSITE"). The owner's rule is all text white. Recommendation: crimson text only on white surfaces (screens, cards, labels) and on a pop-over-blur backdrop washed light enough to read; on the orange ground text stays white, and the key phrase goes on a red bar instead of turning crimson.
+2. **Glitch swap superimposes two texts** for 0.27 s, against "never two texts superimposed". Recommendation: glitch the old text out fully, then glitch the new one in (no shared frame), ≈0.15 s each.
+3. **Client UI and stock names.** Their screens are the real ICICI Direct platform and the cards name real stocks. Recommendation: rebuild a generic UI ourselves in brand colours (no copied screenshots) unless the owner supplies screenshots for the client's own video; stock names and prices only as examples, always with the footer line "The securities are quoted as an example and not as a recommendation".
+4. **Device colours.** The monitor is silver/black, the UI white with green/red figures. Recommendation: allowed as a realistic object (like the natural colours of photos); every box *we* add around it stays red.
+5. **Static holds.** The monitor and labels do not float. Keep the owner's float rule but move the whole device group together (screen, cursor and all) so the cursor never drifts off its target.
+6. **Logo.** Logo on every frame and the logo-to-centre move need the owner's logo file (still not supplied).

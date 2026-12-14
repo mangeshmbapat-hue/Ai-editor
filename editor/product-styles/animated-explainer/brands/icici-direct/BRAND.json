@@ -72,5 +72,49 @@
     "progress_dot": "#BC353A",
     "header_hairline": "#DB630F",
     "table_rule": "#EBCDAA"
+  },
+  "client_sample_s2": {
+    "source": "client video 'Your watchlist, customised to your preferences', sampled with PIL 2026-12-14",
+    "status": "added colours only; owner 2026-12-07 rules stay the default until the owner answers the conflicts listed in STYLE_SHEET.md",
+    "ground_flat": "#EB7A1C",
+    "ground_top_band": [
+      "#CF4A22",
+      "#E37019"
+    ],
+    "title_card_gradient": [
+      "#ED8026",
+      "#E6732A",
+      "#D95E2D",
+      "#CE4A30",
+      "#C23735"
+    ],
+    "title_highlight_bar": "#9B3530",
+    "red_title_box": "#BD2929",
+    "label_white": "#FFFDFA",
+    "label_border": "#AB1F28",
+    "hairline": "#971B00",
+    "headline_crimson": "#B12A31",
+    "cta_crimson": "#C13225",
+    "change_chip_orange": "#EA7A1D",
+    "screen_top_bar": "#B9312A",
+    "ui_toggle_orange": "#EB7A1C",
+    "monitor": {
+      "bezel": "#0A0809",
+      "chin": "#DFDFDF",
+      "stand": "#99989B"
+    },
+    "font": "Mulish (likely; alternative Nunito Sans): Black/ExtraBold uppercase headlines, Regular supporting lines",
+    "pop_over_blur": {
+      "blur_px_1080": [
+        4,
+        6
+      ],
+      "ramp_s": [
+        0.13,
+        0.8
+      ],
+      "white_wash": "15-20 %",
+      "darken": "none"
+    }
   }
 }
