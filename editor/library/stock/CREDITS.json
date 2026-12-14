@@ -466,5 +466,41 @@
   "author": "Pixloom",
   "file": "glass-bottle-2.jpg",
   "fetched": "2026-12-09"
+ },
+ "cell-tower": {
+  "title": "File:Cell Tower Ciudad del Carmen2020.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Cell_Tower_Ciudad_del_Carmen2020.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cell_Tower_Ciudad_del_Carmen2020.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "Cvmontuy",
+  "file": "cell-tower.jpg",
+  "fetched": "2026-12-07"
+ },
+ "sim-card": {
+  "title": "File:Formats de cartes SIM.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Formats_de_cartes_SIM.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Formats_de_cartes_SIM.jpg",
+  "licence": "CC BY-SA 3.0",
+  "author": "Bidouille82",
+  "file": "sim-card.jpg",
+  "fetched": "2026-12-07"
+ },
+ "calculator": {
+  "title": "File:Citizen SLD-100NR calculator.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Citizen_SLD-100NR_calculator.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Citizen_SLD-100NR_calculator.jpg",
+  "licence": "CC BY-SA 4.0",
+  "author": "LoMit",
+  "file": "calculator.jpg",
+  "fetched": "2026-12-07"
+ },
+ "city-mumbai": {
+  "title": "File:Mumbai Skyline at Night.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Mumbai_Skyline_at_Night.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mumbai_Skyline_at_Night.jpg",
+  "licence": "CC BY-SA 3.0",
+  "author": "Cididity Hat",
+  "file": "city-mumbai.jpg",
+  "fetched": "2026-12-07"
  }
 }

@@ -2,7 +2,7 @@
 /* Animation Editor QC (owner rule 2026-11-13): no text may sit on an image at any moment.
  *   node overlap.cjs <page.html> --size 1920x1080 [--step 0.25]
  * Seeks the timeline every `step` seconds and reports every visible text box (.hl word spans, .chip, .tag, .nlabel)
- * that overlaps a visible image box (img, .badge, .phone, .node, svg drawings except full-frame ones) by more than
+ * (or another visible text box: never two texts superimposed, owner rule 2026-12-07) that overlaps a visible image box (img, .badge, .phone, .node, svg drawings except full-frame ones) by more than
  * 4 % of the text's area. Exit code 1 when anything overlaps. */
 'use strict';
 const { chromium } = require('playwright');
@@ -28,11 +28,16 @@ const [W, H] = opt.size.split('x').map(Number);
         for (const im of imgs) { if (im.contains(tx) || tx.contains(im)) continue; const c = box(im);
           const ix = Math.max(0, Math.min(a.right, c.right) - Math.max(a.left, c.left)), iy = Math.max(0, Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top));
           if (ix * iy > A * 0.04) out.push(tx.textContent.trim().slice(0, 30) + '  ON  ' + (im.getAttribute('src') || im.className.baseVal || im.className || im.tagName).toString().slice(0, 40)); } }
+      // owner rule 2026-12-07: never two texts superimposed (an incoming slide over the outgoing one)
+      for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) { const p = texts[i], q = texts[j];
+        if (p.contains(q) || q.contains(p) || p.parentElement === q.parentElement) continue; const a = box(p), c = box(q); const A = Math.min(a.width * a.height, c.width * c.height); if (!A) continue;
+        const ix = Math.max(0, Math.min(a.right, c.right) - Math.max(a.left, c.left)), iy = Math.max(0, Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top));
+        if (ix * iy > A * 0.04) out.push(p.textContent.trim().slice(0, 30) + '  ON TEXT  ' + q.textContent.trim().slice(0, 30)); }
       return out; }, [t, W, H]);
     r.forEach(k => { (hits[k] = hits[k] || []).push(+t.toFixed(2)); });
   }
   const keys = Object.keys(hits);
   keys.forEach(k => console.log(k.padEnd(80), hits[k][0] + '-' + hits[k][hits[k].length - 1] + ' s'));
-  console.log(keys.length ? keys.length + ' overlaps' : 'no text overlaps an image');
+  console.log(keys.length ? keys.length + ' overlaps' : 'no text overlaps an image or another text');
   await b.close(); process.exit(keys.length ? 1 : 0);
 })();
