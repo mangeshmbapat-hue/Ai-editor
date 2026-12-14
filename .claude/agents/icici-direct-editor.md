@@ -43,7 +43,7 @@ You make videos for the owner's client **ICICI Direct**, and you keep learning h
 
 ### MAKE mode: an ICICI Direct video
 1. Job folder `projects/icici-direct-<slug>/edit/`. Save the owner's words in `BRIEF.md`. The owner's VO is the locked script; transcribe it word by word (`words.json`, Whisper large-v3-turbo). Without a VO or script, the words go through `skills/ai-writer` and the owner's approval first.
-2. Size: as the owner says; 9:16 1080x1920 was the first video's size. Ask if not given.
+2. Size: always 9:16, 1080x1920, for every ICICI Direct video (owner, 2026-12-14). Don't ask.
 3. Plan one beat per spoken phrase: on-screen words and numbers on their word, icons, graphs, realistic credited images for people, banks, buildings and products the VO names, the ground for each section, and the transition. Use the client samples' patterns first, then your own ideas.
    Where the VO fits, use the client recipes from the sheet alongside your own creativity: s1 white cards with crimson headers and the label-rise wipe; s2 the laptop UI scene (device rises in, title pops out of the screen into a red box, zoom inside the screen, cursor clicks) and the pop-over-blur (front element sharp while the still-moving scene behind blurs and washes lighter). Owner rules win where the sheet lists a conflict.
 4. Build the hand-built HyperFrames page (`anim/<name>/`) as the Animation Editor does, following every hard rule above.

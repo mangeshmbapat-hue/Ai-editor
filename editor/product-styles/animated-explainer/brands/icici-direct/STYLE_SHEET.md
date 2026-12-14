@@ -228,3 +228,4 @@ The sample is 9:16, 720x1280, 30 fps, 37.3 s: title card 0-2.03, body 2.03-30.9,
 - Box colour and red tone: the editor picks per scene between dark red `#932C21` boxes with white text and the client's white cards with crimson `#BE2728` headers and maroon text.
 - Owner assets and directions: pictures, logos, screenshots or instructions the owner gives are used exactly as she says, and they override the defaults here.
 - Logo: the owner will supply the file. Until then, keep the white wordmark placeholder and flag it.
+- Size: every ICICI Direct video is 9:16, 1080x1920 (owner, 2026-12-14). There is no need to ask.
