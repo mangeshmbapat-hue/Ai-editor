@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- Practice 1 (2026-12-09): code rebuild of sample 1, 20.9-30.7 s. Reusable moves: wordsLine (word-by-word slide), grid (perspective blueprint), phone (code bezel + real lock-screen texture), scenePocket (drop behind a pocket-front matte), camDecades (camera pan over one picture with the text on its wall), blur-to-text, iris. Needs assets.js with the plates (not committed; built by make_plates.py from owner pictures). Render: node studio/render_canvas.cjs <page> <out.mp4> --size 1080x1920 --audio vo.wav -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:AB;src:url(ArchivoBlack-Regular.ttf)}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><script src="assets.js"></script><canvas width="1080" height="1920"></canvas>
+<script>
+// Practice 1: rebuild of sample 1, 20.9-30.7 s (grid text, phone pop, pocket drop, pan swap, blur-to-text, iris).
+// Times below are sample times; page time t = T - T0.
+const W=1080,H=1920,T0=20.9;
+const IMG={};window.READY=false;
+const names=['portrait','pocket_full','pocket_bg','pocket_front','phone_cut','screen'];
+let left=names.length;
+names.forEach(n=>{const i=new Image();i.onload=()=>{if(--left===0)document.fonts.load('100px AB').then(()=>window.READY=true)};i.src=window.ASSETS[n];IMG[n]=i});
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lerp=(a,b,k)=>a+(b-a)*k;
+
+function fitSize(ctx,txt,width){ctx.font='100px AB';return 100*width/ctx.measureText(txt).width}
+// one line of words; each word slides in from the right on its time with a short motion trail
+function wordsLine(ctx,T,words,cy,width,color,opts={}){
+  const txt=words.map(w=>w[0]).join(' ');const fs=opts.size||fitSize(ctx,txt,width);
+  ctx.font=fs+'px AB';ctx.textBaseline='middle';
+  const total=ctx.measureText(txt).width, sp=ctx.measureText(' ').width;
+  let x=(W-total)/2;
+  for(const [w,t0] of words){
+    const ww=ctx.measureText(w).width, k=eo((T-t0)/0.28);
+    if(T>=t0){
+      const dx=(1-k)*fs*1.4;
+      // motion trail: faint copies behind the moving word
+      for(let g=3;g>=0;g--){
+        const gx=dx+g*(1-k)*fs*0.18;
+        ctx.globalAlpha=(g?0.18:1)*cl((T-t0)/0.12)*(opts.alpha??1);
+        const sc=lerp(0.75,1,k);ctx.save();ctx.translate(x+gx,cy);ctx.scale(sc,sc);
+        ctx.fillStyle=color;ctx.fillText(w,0,0);ctx.restore();
+      }
+      ctx.globalAlpha=1;
+    }
+    x+=ww+sp;
+  }
+  return fs;
+}
+function grid(ctx,T,dim){
+  const u=cl((T-20.9)/3), conv=lerp(0.82,0.72,u), rot=lerp(0,-0.03,u), zoom=lerp(1.0,1.08,u);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f4f9c');g.addColorStop(.6,'#3e64b9');g.addColorStop(1,'#33549f');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(rot);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
+  const top=-300,bot=H+300,cx=W/2;
+  const P=(x,y)=>{const f=(y-top)/(bot-top);const s=lerp(conv,1,f);return [cx+(x-cx)*s,y]};
+  const yOf=i=>{const f=i/40;return top+(bot-top)*Math.pow(f,1.12)};
+  for(let i=-14;i<=44;i++){const x=i*36-120;const major=(i%4===0);
+    ctx.strokeStyle=major?'rgba(205,220,255,.6)':'rgba(180,200,255,.24)';ctx.lineWidth=major?2.4:1.1;
+    const a1=P(x,top),a2=P(x,bot);ctx.beginPath();ctx.moveTo(...a1);ctx.lineTo(...a2);ctx.stroke();}
+  for(let i=0;i<=40;i++){const y=yOf(i);const major=(i%4===0);
+    ctx.strokeStyle=major?'rgba(205,220,255,.6)':'rgba(180,200,255,.24)';ctx.lineWidth=major?2.4:1.1;
+    const a1=P(-700,y),a2=P(W+700,y);ctx.beginPath();ctx.moveTo(...a1);ctx.lineTo(...a2);ctx.stroke();}
+  ctx.restore();
+  const v=ctx.createRadialGradient(W/2,H*.5,H*.18,W/2,H*.5,H*.72);v.addColorStop(0,'rgba(0,0,25,0)');v.addColorStop(1,'rgba(0,0,25,.5)');
+  ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  if(dim>0){ctx.fillStyle=`rgba(10,16,36,${0.55*dim})`;ctx.fillRect(0,0,W,H);}
+}
+// a phone drawn in code (lock screen 9:41), centred at 0,0, width w
+function phone(ctx,w){
+  const h=w*2.05,r=w*0.16,b=w*0.035;
+  const rr=(x,y,a,c,d)=>{ctx.beginPath();ctx.roundRect(x,y,a,c,d)};
+  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=w*.14;ctx.shadowOffsetY=w*.06;
+  rr(-w/2,-h/2,w,h,r);ctx.fillStyle='#202229';ctx.fill();ctx.shadowColor='transparent';
+  rr(-w/2+1.5,-h/2+1.5,w-3,h-3,r);ctx.strokeStyle='#9ba0ab';ctx.lineWidth=3;ctx.stroke();
+  rr(-w/2+b,-h/2+b,w-2*b,h-2*b,r*.86);ctx.save();ctx.clip();
+  const sw=w-2*b, sh=sw*IMG.screen.height/IMG.screen.width, top=-h/2+b;
+  const g=ctx.createLinearGradient(0,top+sh-2,0,h/2);g.addColorStop(0,'rgb(60,55,172)');g.addColorStop(1,'#08071f');
+  ctx.fillStyle=g;ctx.fillRect(-w,top+sh-2,2*w,h);
+  ctx.drawImage(IMG.screen,-sw/2,top,sw,sh);
+  ctx.fillStyle='rgba(255,255,255,.18)';                       // torch and camera buttons
+  for(const sx of [-1,1]){ctx.beginPath();ctx.arc(sx*sw*0.3,h/2-b-w*0.16,w*0.065,0,7);ctx.fill();}
+  ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillRect(-w*0.17,h/2-b-w*0.05,w*0.34,w*0.012);
+  ctx.restore();
+}
+// the phone's place in the pocket plate (1080 px space)
+const POCKET={x:225*2.25,y:487*2.25-12,w:280*2.25,rot:15.5*Math.PI/180};
+
+function sceneGrid(ctx,T){
+  const dim=eo((T-22.40)/0.3);
+  grid(ctx,T,dim);
+  const col=dim>0?`rgb(${lerp(250,150,dim)|0},${lerp(250,158,dim)|0},${lerp(255,178,dim)|0})`:'#f8fbff';
+  const fw=W*0.92;
+  wordsLine(ctx,T,[['AT',20.93],['THE',20.99],['TIME',21.10]],H*0.40,fw,col);
+  wordsLine(ctx,T,[['NOBODY',21.72]],H*0.475,fw,col);
+  wordsLine(ctx,T,[['IMAGINED',22.00]],H*0.55,fw*0.97,col);
+  if(T>=22.40){ // phone pops up and floats
+    const k=(T-22.40), s=k<0.45?eo(k/0.45)*1.06-0.06*eo((k-0.3)/0.15):1;
+    const sc=cl(s,0,1.06);
+    ctx.save();ctx.translate(W*0.40+W*0.05*eio(k/1.2),H*0.52+H*0.035*eio(k/1.2));
+    ctx.rotate((-14+26*eio(k/1.25))*Math.PI/180);ctx.scale(sc,sc);
+    if(k<0.25){ctx.filter=`blur(${(1-k/0.25)*8}px)`}
+    phone(ctx,W*0.32);ctx.filter='none';ctx.restore();
+  }
+}
+function scenePocket(ctx,T){
+  const k=eo((T-23.70)/0.30);
+  const settle=T>24.0?Math.sin(cl((T-24.0)/0.22)*Math.PI)*7:0;
+  const push=1+0.03*cl((T-23.7)/1.6);
+  ctx.save();ctx.translate(W/2,H/2+settle);ctx.scale(push,push);ctx.translate(-W/2,-H/2);
+  ctx.drawImage(IMG.pocket_bg,0,0,W,H);
+  const px=200*2.25,py=612*2.25-12;            // pivot on the pocket opening
+  ctx.save();ctx.translate(px,py+lerp(-110,0,k));ctx.rotate(lerp(-6,0,k)*Math.PI/180);const s=lerp(1.2,1,k);ctx.scale(s,s);
+  if(k<0.85)ctx.filter=`blur(${(0.85-k)*12}px)`;
+  ctx.drawImage(IMG.phone_cut,-px,-py,W,H);ctx.filter='none';ctx.restore();
+  ctx.drawImage(IMG.pocket_front,0,0,W,H);
+  ctx.restore();
+}
+function wall(ctx){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#c6ccd6');g.addColorStop(1,'#e3e6eb');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+// "Decades later" is written on the wall of the portrait picture: the camera starts zoomed in on the empty wall
+// (the man's arm just in the bottom-left corner), creeps, then pans down-left to the full picture; the text rides along.
+const CAM0={x:0.745*W,y:0.255*H,s:2.0};
+function camDecades(T){
+  const creep=eo((T-25.27)/0.85), pq=cl((T-26.15)/0.36), pan=pq*pq*(2.2-1.2*pq);
+  const s0=lerp(CAM0.s,1.86,creep);
+  return {x:lerp(CAM0.x,W/2,pan),y:lerp(CAM0.y,H/2,pan),s:lerp(s0,1,pan)};
+}
+function sceneDecades(ctx,T){
+  const c=camDecades(T);
+  ctx.save();ctx.translate(W/2,H/2);ctx.scale(c.s,c.s);ctx.translate(-c.x,-c.y);
+  ctx.drawImage(IMG.portrait,0,0,W,H);
+  ctx.translate(CAM0.x,CAM0.y);ctx.scale(1/CAM0.s,1/CAM0.s);ctx.translate(-W/2,-H*0.5);
+  ctx.shadowColor='rgba(40,45,60,.55)';ctx.shadowBlur=10;ctx.shadowOffsetY=5;
+  wordsLine(ctx,T,[['DECADES',25.30]],H*0.47,W*0.80,'#ffffff');
+  wordsLine(ctx,T,[['LATER',25.68]],H*0.555,W*0.80,'#ffffff');
+  ctx.restore();ctx.shadowColor='transparent';
+}
+function scenePortrait(ctx,T){
+  const push=1+0.06*eo((T-26.45)/3.6);
+  const b=eo((T-27.55)/0.3);
+  ctx.save();ctx.translate(W*0.4,H*0.35);ctx.scale(push,push);ctx.translate(-W*0.4,-H*0.35);
+  if(b>0)ctx.filter=`blur(${b*15}px)`;
+  ctx.drawImage(IMG.portrait,-40,-40,W+80,H+80);ctx.filter='none';ctx.restore();
+  if(b>0){ctx.fillStyle=`rgba(0,0,0,${0.08*b})`;ctx.fillRect(0,0,W,H);}
+  const gh=1-cl((T-26.45)/0.25);if(gh>0){ctx.save();ctx.globalAlpha=gh;ctx.translate(CAM0.x,CAM0.y);ctx.scale(1/CAM0.s,1/CAM0.s);ctx.translate(-W/2,-H*0.5);ctx.shadowColor='rgba(40,45,60,.45)';ctx.shadowBlur=14;
+    wordsLine(ctx,99,[['DECADES',0]],H*0.47,W*0.80,'#ffffff');wordsLine(ctx,99,[['LATER',0]],H*0.555,W*0.80,'#ffffff');ctx.restore();ctx.globalAlpha=1;}
+  ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=20;ctx.shadowOffsetY=5;
+  wordsLine(ctx,T,[['MOST',27.90],['IMPORTANT',28.14],['FEATURES',28.66],['OF',29.04]],H*0.43,W*0.86,'#ffffff');
+  wordsLine(ctx,T,[['MODERN',29.36]],H*0.488,W*0.78,'#ffffff');
+  wordsLine(ctx,T,[['SMARTPHONES',29.62]],H*0.545,W*0.80,'#ffffff');
+  ctx.shadowColor='transparent';
+}
+window.FILM={DUR:9.8,init(){},render(ctx,t){
+  const T=t+T0;ctx.clearRect(0,0,W,H);ctx.filter='none';ctx.globalAlpha=1;
+  if(T<23.70)sceneGrid(ctx,T);
+  else if(T<25.27)scenePocket(ctx,T);
+  else if(T<26.45)sceneDecades(ctx,T);
+  else scenePortrait(ctx,T);
+  // iris wipe to black
+  const ir=cl((T-30.31)/0.25);
+  if(ir>0){ctx.fillStyle='#000';ctx.beginPath();ctx.arc(W/2,H/2,Math.hypot(W,H)/2*ir,0,Math.PI*2);ctx.fill();}
+}};
+</script></body></html>
