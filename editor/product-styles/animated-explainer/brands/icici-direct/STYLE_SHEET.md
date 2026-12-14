@@ -219,3 +219,12 @@ The sample is 9:16, 720x1280, 30 fps, 37.3 s: title card 0-2.03, body 2.03-30.9,
 4. **Device colours.** The monitor is silver/black, the UI white with green/red figures. Recommendation: allowed as a realistic object (like the natural colours of photos); every box *we* add around it stays red.
 5. **Static holds.** The monitor and labels do not float. Keep the owner's float rule but move the whole device group together (screen, cursor and all) so the cursor never drifts off its target.
 6. **Logo.** Logo on every frame and the logo-to-centre move need the owner's logo file (still not supplied).
+
+## Owner decisions after samples 1 and 2 (2026-12-14, newest wins)
+- The editor now makes ICICI Direct videos from three references: our own approved Jio IPO reel, client sample s1 and client sample s2. Use their recipes where the VO fits, together with our own creativity.
+- Graphs: use the chart work already learned and approved in the Jio IPO reel (3D bars on the baseline, counters, tags, icons). There is no client graph sample yet, and none is needed.
+- Red text: both are allowed. Red text can sit on the orange ground or on white surfaces. Choose whichever reads best in the scene; white on orange stays the default.
+- Glitch swap: allowed, timed at the editor's judgment. Readability still comes first: no reader-facing text is left superimposed on another.
+- Box colour and red tone: the editor picks per scene between dark red `#932C21` boxes with white text and the client's white cards with crimson `#BE2728` headers and maroon text.
+- Owner assets and directions: pictures, logos, screenshots or instructions the owner gives are used exactly as she says, and they override the defaults here.
+- Logo: the owner will supply the file. Until then, keep the white wordmark placeholder and flag it.
