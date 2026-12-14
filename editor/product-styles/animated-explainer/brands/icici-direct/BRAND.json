@@ -37,5 +37,40 @@
     "dark or white full-screen grounds",
     "random accent colours"
   ],
-  "aspect": "set per video; the first ICICI Direct video (2026-12-07) is 9:16, 1080x1920 (owner update). Layouts are written in fractions of the frame."
+  "aspect": "set per video; the first ICICI Direct video (2026-12-07) is 9:16, 1080x1920 (owner update). Layouts are written in fractions of the frame.",
+  "client_sample_s1": {
+    "source": "client video 'Understanding Commodity Expiry: End of Settlement (EOS)', sampled with PIL 2026-12-14",
+    "status": "added colours only; owner 2026-12-07 rules stay the default until the owner answers the conflicts listed in STYLE_SHEET.md",
+    "ground_flat": "#EB791B",
+    "ground_top_band": "#DF6619",
+    "ground_bokeh": "#EF8636",
+    "title_card_gradient": [
+      "#E46419",
+      "#DD5C1A",
+      "#BE380F",
+      "#B52625"
+    ],
+    "title_highlight_bar": "#8C241A",
+    "crimson_carrier": "#BE2728",
+    "white_card": "#FFFFFF",
+    "white_card_warm": "#FFF8F3",
+    "empty_track": "#FAE3D1",
+    "text_on_white": {
+      "maroon": "#8A0F17",
+      "header_maroon": "#AF2329",
+      "dark_body": "#46060F",
+      "grey_body": "#353432",
+      "amber_value": "#C07022"
+    },
+    "key_date_disc": "#EE7C1A",
+    "orange_icon_disc": "#F49845",
+    "progress_gradient": [
+      "#EBAF7B",
+      "#DE7D1F",
+      "#A52F1C"
+    ],
+    "progress_dot": "#BC353A",
+    "header_hairline": "#DB630F",
+    "table_rule": "#EBCDAA"
+  }
 }
