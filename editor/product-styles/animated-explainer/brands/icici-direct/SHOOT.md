@@ -282,4 +282,10 @@ SHOOT animations use the shoot sample's orange kit: boxes `#ED6324` with a white
   - A process is animated (sheet → traces draw on → finished green PCB), not cut out of the owner's image.
   - Cut-out presenter over a ground: framed low so the frame ends around his chest; no legs or sofa.
   - Counter and name boxes are premium (dark red `#932C21` or styled orange, depth and glow). Graphs use the Jio reel's red 3D style (gradient bars on the baseline, icons, counters, glow), never white candle bars.
-
+- **Owner final corrections to the Ratnaveer storyboard v2 (2026-12-15, these win over the v1 list):**
+  - BG overlay lines show only the ICICI ground, fully opaque, in the darker burnt orange (about #E2703B at the top to #B44E26 at the bottom). The presenter is never visible behind it at any opacity, so it wipes in and out rather than fading; his audio continues. This replaces the 80 % overlay.
+  - An odometer counter in a box gets a progress bar that fills in step with the digits and snaps full on the final value.
+  - Use gold coin stacks, centred, and no real coin photos.
+  - Callouts point straight at the layer or part with arrows or leader lines, never boxed labels parked around the frame.
+  - Process animations and list pictures must look real: brushed copper, etched traces, a solder-mask PCB with silkscreen, vias and pads; a realistic smartphone (no logo) and a realistic airliner.
+  - A number the owner made final stays on screen even if the audio says something else.
