@@ -29,3 +29,13 @@ Study folders live in `projects/_style-lab/icici-direct/s<N>/`. The client sampl
 - An animated title card (s1 and s2 title cards are static)
 - Risk or warning scenes, numbers-heavy scenes
 - A 16:9 sample, a Hindi or English VO sample (s1 was a Spanish dub, s2 a Bengali dub)
+
+## Shoot format
+The SHOOT format (presenter footage + animation + subtitles) is kept apart from the animation format above. Rules: `SHOOT.md`. Study folders: `projects/_style-lab/icici-direct/shoot-s<N>/` (not committed).
+
+| # | Date | Aspect | Length | Topic | What it taught |
+|---|---|---|---|---|---|
+| shoot-1 | 2026-12-15 | 9:16 (480x864 WhatsApp copy) | 99 s (body 88 s) | "Carraro India" stock idea (client shoot, English presenter VO) | Subtitles: 2-3-word chunks in `#B45C32` Mulish Bold on a white strip, hard swap ≈ 0.1 s after the word, at 70 % H full / on the split line split; emphasis pills `#E86D19`. 50/50 split with the presenter pushed down 0.27 H by a linear, juddering ≈ 0.65 s slide (the owner wants ours smooth). FULL / SPLIT / ANIM per line, white chart scenes with 3D orange cylinders, orange product cards with white borders, white and orange wipes, a light-leak between takes, a phone mockup rise. Logo, handle, footer and disclaimer card are excluded by the owner. See `SHOOT.md` |
+
+### Still not seen yet (shoot)
+- A full-resolution client master; a split ratio other than 50/50; charts inside a split; a 16:9 or location shoot; two presenters; a clearly audible music bed or SFX.
