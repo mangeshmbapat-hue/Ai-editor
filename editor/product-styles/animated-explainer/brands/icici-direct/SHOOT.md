@@ -241,6 +241,11 @@ Each script line gets one of these treatments, usually from the owner. Without o
   - `anim-render --audio` at −14 LUFS;
   - Chromium decodes H.264 MP4 and VP9 WebM.
 
+- **Presenter cutout (observed 2026-12-15, Ratnaveer job).** A person cutout behind which B-roll or a brand ground plays works in the page: a VP9-alpha WebM (`yuva420p`) of the cut-out stretch, declared in `spec.json` `footage`, laid over the plate with its own `data-start`. The renderer seeks it frame-exactly like the main clip.
+  - Model: `u2net_human_seg.onnx` (rembg release, downloadable from GitHub) on onnxruntime CPU, ≈ 0.3 s per 1080x1920 frame (276 frames ≈ 2 min). Per frame: model mask → reject edge-connected sofa-coloured pixels in the lower half (HSV s > 0.80, h 0.04-0.11, v > 0.5; same-colour shirt survives) → largest component → 3-frame temporal median → guided-filter edge at full res (`cv2.ximgproc`). Measured alpha change in the head region 0.3 % per frame (no flicker); clean hair and glasses edges. Thin sofa slivers can remain beside an elbow in some frames.
+  - Not usable here: MediaPipe (needs `libEGL.so.1`); BiRefNet-portrait (≈ 14 s per frame on 4 CPUs and an OOM kill).
+  - Wikimedia Commons answers HTTP 429 for long stretches after a burst of API searches; fetch stock photos early, one search at a time.
+
 **Still missing or manual**
 1. **Multi-take selection.** There is no SHOOT-specific tool to choose takes. Use an FFmpeg trim/concat recorded in `BRIEF.md`, or Mann's EDL with its own gate.
 2. **Page template.** There is no SHOOT page template or runtime yet. Each page is hand-built, reading `window.SUBS` and following step 7. The split move, the subtitle fades and the emphasis pills are written by hand in GSAP.
