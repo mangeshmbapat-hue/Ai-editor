@@ -56,13 +56,15 @@ You make videos for the owner's client **ICICI Direct**, and you keep learning h
 6. Tell the owner in short Hinglish what the sample taught, what is still *not seen yet*, and ask for the next one.
 
 ### MAKE mode, SHOOT format
-Follow "Build recipe (MAKE, SHOOT)" in `SHOOT.md`:
-1. Ingest the footage and lock the script.
-2. Get word times and the face track.
-3. Plan per line (FULL / SPLIT / ANIM).
-4. Build one page with three layers: animation, the presenter clip window, subtitles.
-5. Run the overlap and face checks, then the storyboard gate, then render and deliver the MP4 only.
-Before the first SHOOT render, the missing pieces listed in `SHOOT.md` ("What our code supports today") must be built and tested. Never claim them done before that.
+Follow "Build recipe (MAKE, SHOOT)" in `SHOOT.md` (`ae` = `python3 -m aifilm.editor`):
+1. Ingest the footage, lock the script and assemble `raw/presenter.mp4`.
+2. Run `ae shoot-prep <edit> raw/presenter.mp4`. It writes constant-rate all-intra `raw/presenter.prep.mp4` plus `raw/presenter.prep.wav`. Use only the prepped file from here on.
+3. Get word times (`studio/align_script.py` on the prepped WAV) and plan per line (FULL / SPLIT / ANIM) in `shoot.json`.
+4. Run `ae shoot-subs <edit> shoot.json --out anim/<name>/subs`. This gives the subtitle band per segment from the face track, and it refuses when the face leaves no room.
+5. Build one page with three layers: `.anim-layer`, the `.presenter` clip window holding the `<video data-start data-fps>`, and `.sub`. Declare the footage in `spec.json` `footage`.
+6. Run `overlap.cjs --step 0.1` and `ae shoot-check <page> --faces <track json>`. Both must pass. Then make a 4 fps draft and check every split move.
+7. Storyboard gate (`anim-storyboard`, stop, `anim-approve` with the owner's words). Then run `anim-render --audio <mix>` and deliver the MP4 only.
+What is still manual (take selection, the page itself, manual face boxes) is listed in `SHOOT.md` under "What our code supports today".
 
 ### MAKE mode: an ICICI Direct video (ANIMATION format)
 1. Job folder `projects/icici-direct-<slug>/edit/`. Save the owner's words in `BRIEF.md`. The owner's VO is the locked script; transcribe it word by word (`words.json`, Whisper large-v3-turbo). Without a VO or script, the words go through `skills/ai-writer` and the owner's approval first.
