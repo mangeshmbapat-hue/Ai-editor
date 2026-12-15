@@ -230,6 +230,15 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
   - Graphs follow the Jio reel's red style: 3D gradient bars on the baseline, icons, good value labels with counters, glow; never white "candle" bars with plain number boxes.
   Source (relayed by the coordinator): "overlay 80 %… real things REAL… zoom in and show it close… only the text the brief asks for… layers 2nd and PCB 3rd… build it as animation… move the cutout presenter down… she hates the white candle bars… preferred the earlier red graphs" (icici-direct)
 
+- 2026-12-15 · owner · ICICI Direct SHOOT, final corrections to the Ratnaveer storyboard v2 ("only these changes", newest wins):
+  - BG overlay: the presenter never shows through the background on overlay lines (hub, product shots, layers, process, lists). Use only the ICICI ground, fully opaque, in the darker burnt orange of the L4 layers slide (about #E2703B at the top to #B44E26 at the bottom). His audio carries on. He must not be visible at any opacity, so it is a wipe in and out, not a fade. This supersedes the 80 % and 30-40 % overlay rules.
+  - Counters: an odometer in a box also gets a progress line or bar that fills fast in step with the digits and snaps full on the final value.
+  - Money visuals: keep the gold coin stacks, centred. No real coin photos.
+  - Layer/part callouts point straight at the part with arrows or leader lines (e.g. "Glass Fibre + Epoxy" at the middle layer, "Copper Foil" at the top and bottom layers). Never labels in boxes parked around the image frame. Clean, readable and not overlapping.
+  - Process animations (copper sheet → traces → PCB) must look like the real thing: brushed copper with sheen, an etched-trace look, a green solder mask with silkscreen, vias, pads, depth and lighting.
+  - List-row pictures must look real: a realistic modern smartphone (no brand logo) and a realistic commercial airliner, never flat or toy-like drawings.
+  - The owner accepts a number on screen that differs from the audio when she has made it final (Net profit CAGR 70.4 while he says 45.8).
+
 ## Production
 - 2026-11-01 · owner · Music gets special attention at every stage: the music brief (hook motif, arc, sync points), a music sketch at the preview gate, recorded samples for lead instruments, every hit and drop checked against the cuts, no copied melodies. Source: "music wale part m specially dhyan rkho sb" (studio)
 - 2026-11-01 · owner · BGM, voice, SFX and foley must be top quality. Source: "make sure ki ... bgm or voice sfx foiley vo top quality ka ho" (ramayana)
