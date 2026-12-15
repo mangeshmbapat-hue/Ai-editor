@@ -261,3 +261,9 @@ SHOOT animations use the shoot sample's orange kit: boxes `#ED6324` with a white
 - A presenter shot in 16:9 or on location; two presenters; a green screen.
 - Charts inside the split (the sample's charts are all full-screen ANIM).
 - Music and SFX choices clearly audible under a presenter.
+
+## Owner directions (2026-12-15, newest wins)
+- **Footage comes final.** The owner sends the takes already chosen and trimmed. Don't cut or choose takes; use the footage as given.
+- **Front to side look:** the presenter sometimes talks to camera and sometimes looks to the side. Where he turns from the front look to the side look (a change of angle), put a transition there (for example a smooth punch-in or a soft wipe or flash, cut on his pause), never a jump. For side-look stretches where the face tracker loses him, place the subtitle by the last good face position for that angle, and check the frames by eye.
+- **The owner gives the treatment per line** (FULL / SPLIT / ANIM) and footage that fits it. Follow it exactly.
+- **Owner images:** treat them and bring them in with animation (cutout, parallax, push, layered reveal), or show them in the upper half of a SPLIT the way the sample does. Make it creative and premium, never the sample's plain basic full-bleed image slapped in the half. Ideas include a slow Ken Burns with depth, an image split into layers, a framed card with shadow over a blurred copy of itself, a mask reveal on the keyword, and callout tags on the image.
