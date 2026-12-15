@@ -167,6 +167,22 @@ def parser():
     p.add_argument("--name", default="promo")
     p.add_argument("--audio", help="music bed inside the edit, e.g. raw/bed.wav (levelled to -14 LUFS, stops 2.4 s before the end)")
     p.add_argument("--fps", type=int, default=30)
+    p = c.add_parser("shoot-prep", help="SHOOT format: phone footage -> constant-rate all-intra H.264 <stem>.prep.mp4 + <stem>.prep.wav")
+    p.add_argument("edit")
+    p.add_argument("footage", help="edit-relative source, e.g. raw/take1.mov")
+    p.add_argument("--fps", default="auto", help="auto (keep 24/25/30, halve 50/60, else 30) or a rate like 30")
+    p.add_argument("--gop", type=int, default=1, help="keyframe interval in frames (1 = all-intra, fastest exact seeks)")
+    p.add_argument("--crf", type=int, default=16)
+    p.add_argument("--out", help="edit-relative output path without extension (default raw/<stem>.prep)")
+    p = c.add_parser("shoot-subs", help="SHOOT format: subtitle band per segment from the face track -> <out>.json + <out>.js (window.SUBS)")
+    p.add_argument("edit")
+    p.add_argument("plan", help="edit-relative plan JSON: {footage, segments:[{start,end,mode}], split_line, split:{shift,scale}}")
+    p.add_argument("--out", required=True, help="edit-relative output without extension, e.g. anim/<name>/subs")
+    p = c.add_parser("shoot-check", help="SHOOT format: no visible subtitle on the tracked face or the animation (anim/subcheck.cjs)")
+    p.add_argument("page")
+    p.add_argument("--size", default="1080x1920")
+    p.add_argument("--faces", required=True, help="face track JSON from reframe.track (<edit>/analysis/*-faces-v*.json)")
+    p.add_argument("--step", type=float, default=0.1)
     return root
 
 
@@ -290,6 +306,16 @@ def main(argv=None):
                 result = AN.anim_approve(args.edit, args.name, args.words)
             else:
                 result = AN.anim_render(args.edit, args.name, args.audio, args.fps)
+        elif cmd.startswith("shoot-"):
+            from . import shoot as SH
+            if cmd == "shoot-prep":
+                result = SH.prep_footage(args.edit, args.footage, args.fps, args.gop, args.crf, args.out)
+            elif cmd == "shoot-subs":
+                result = SH.subtitle_plan(args.edit, args.plan, args.out)
+            else:
+                result = SH.subcheck(args.page, args.size, args.faces, args.step)
+                print(result["report"])
+                return 0 if result["ok"] else 1
         elif cmd == "mg-new":
             result = {"composition": T.mg_new(args.edit, args.name, args.resolution)}
         elif cmd == "mg-render":

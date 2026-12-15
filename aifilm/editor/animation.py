@@ -8,6 +8,7 @@ house motion runtime, aifilm/editor/anim/runtime.js) themed with one of the four
 the owner's approval of that exact spec and its assets is recorded with `anim-approve` (same gate as Mann)."""
 
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -142,7 +143,31 @@ def validate_custom(spec):
     sb = spec.get("storyboard")
     require(isinstance(sb, list) and sb and all(isinstance(r.get("t"), (int, float)) and r.get("what") for r in sb),
             "a composition needs a `storyboard` list of {t, what}")
+    fo = spec.get("footage", [])
+    require(isinstance(fo, list) and all(isinstance(f, str) and f for f in fo),
+            "`footage` is a list of edit-relative video paths, e.g. [\"raw/presenter.prep.mp4\"]")
     return float(spec["duration"])
+
+
+VIDEO_SRC = re.compile(r"<(?:video|source)\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"']", re.I)
+
+
+def footage_hashes(root, proj, spec):
+    """SHOOT footage: every <video>/<source> src in the composition must be declared in spec `footage` (edit-relative),
+    and each declared file is fingerprinted by its sha256 (cached by size + mtime, so big footage is hashed once and any
+    change to the file invalidates the approval). Footage stays in raw/, outside anim/<name>/."""
+    root = Path(root).resolve()
+    declared = {inside(root, f): f for f in spec.get("footage", [])}
+    page = proj / spec["composition"]
+    for src in VIDEO_SRC.findall(page.read_text(encoding="utf-8", errors="replace")):
+        require(not re.match(r"^[a-z][a-z0-9+.-]*:", src, re.I), "video src {} must be a relative file path".format(src))
+        target = (page.parent / src.split("#")[0].split("?")[0]).resolve()
+        require(target in declared, "video {} in {} is not declared in spec.json `footage`; list it so the approval covers it".format(src, page.name))
+    hashes = {}
+    for path, rel in sorted(declared.items(), key=lambda kv: kv[1]):
+        require(path.is_file(), "Footage {} is missing".format(rel))
+        hashes[rel] = E.hashed(root, rel)
+    return hashes
 
 
 def project_dir(edit_root, name):
@@ -158,6 +183,8 @@ def build(edit_root, name="promo"):
     if spec.get("composition"):
         W, H = ASPECTS[spec.get("aspect", "16:9")]
         require((proj / spec["composition"]).is_file(), "Composition {} is missing in {}".format(spec["composition"], proj))
+        if spec.get("footage") or VIDEO_SRC.search((proj / spec["composition"]).read_text(encoding="utf-8", errors="replace")):
+            footage_hashes(root, proj, spec)  # refuse undeclared or missing footage before any render
         vendor_gsap(proj)
         rows = [{"n": i + 1, "type": "beat", "start": r["t"], "dur": 0, "what": r["what"][:70]} for i, r in enumerate(spec["storyboard"])]
         return {"project": str(proj), "page": str(proj / spec["composition"]), "duration": round(total, 2), "size": "{}x{}".format(W, H), "scenes": rows}
@@ -208,11 +235,21 @@ def anim_fingerprint(edit_root, name):
     proj = project_dir(edit_root, name)
     spec = read_json(proj / "spec.json")
     if spec.get("composition"):
-        files = {str(p.relative_to(proj)): file_hash(p) for p in sorted(proj.rglob("*"))
+        root = Path(edit_root)
+        files = {str(p.relative_to(proj)): _hash(root, p) for p in sorted(proj.rglob("*"))
                  if p.is_file() and "storyboard" not in p.relative_to(proj).parts and p.name != "spec.json" and p.suffix != ".mp4"}
-        return fingerprint({"spec": spec, "files": files})
+        if not spec.get("footage") and not VIDEO_SRC.search((proj / spec["composition"]).read_text(encoding="utf-8", errors="replace")):
+            return fingerprint({"spec": spec, "files": files})  # unchanged for pages without footage
+        return fingerprint({"spec": spec, "files": files, "footage": footage_hashes(root, proj, spec)})
     files = {a: file_hash(proj / "assets" / a) for a in assets_of(spec)}
     return fingerprint({"spec": spec, "assets": files, "runtime": file_hash(HERE / "runtime.js"), "template": file_hash(HERE / "template.html")})
+
+
+def _hash(root, p):
+    """sha256 of a file; big files (footage, long WebM) through the size+mtime cache so they are hashed once."""
+    if p.stat().st_size < 8 * 1024 * 1024:
+        return file_hash(p)
+    return E.hashed(root, str(p.resolve().relative_to(Path(root).resolve())))
 
 
 def renderer(page, out, size, extra=()):

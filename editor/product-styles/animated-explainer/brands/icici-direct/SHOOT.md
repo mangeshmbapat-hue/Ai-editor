@@ -126,7 +126,8 @@ Client faults we do **not** copy: the subtitle sat on top of the Instagram handl
   - Scale goes 1.00 → 1.06 so he feels a touch closer.
   - The subtitle hands over from its FULL spot to the split line without crossing the face (see the subtitle rules).
 - **Smooth playback.**
-  - Render at the footage's real frame rate with no pulldown. 25 fps footage is conformed or resampled once, with frame blending if needed, never with repeated frames during the move.
+  - The split move itself is the page's CSS transform, computed fresh for every 30 fps output frame, so it is smooth whatever the footage rate. (The client's move stuttered because the push was baked into 25p footage inside a 30 fps file.)
+  - The footage is prepped once with `shoot-prep`: 24/25/30 fps (and 23.976/29.97) keep their own rate, 50/60 are halved, anything else goes to 30, always by whole frames. 25p footage therefore repeats every 5th frame of the presenter's own motion in a 30 fps render. This is the same as FFmpeg's fps filter and keeps lips exact. Frame blending and motion interpolation are not used, because a blended frame smears the mouth (decision 2026-12-15).
   - Optional 4-6 px vertical motion blur only while the move is fastest.
 - **Animation from behind.** The animation layer is already behind, at 1.04 scale, 0 % opacity and blurred by 8 px. From 35 % of the move it fades in, sharpens and settles to 1.00 as he settles. Its first element enters 0.1-0.2 s after the presenter settles, on its keyword.
 - **Edge.** A soft shadow of 24-40 px at 25 % black from the presenter panel up onto the animation, for depth (our addition; the client has a bare edge). No coloured line.
@@ -163,57 +164,96 @@ Each script line gets one of these treatments, usually from the owner. Without o
 - any product pictures or screenshots;
 - optional logo and footer text (only if she asks).
 
-**Steps:**
-1. Job folder `projects/icici-direct-<slug>/edit/`. Save the owner's words in `BRIEF.md`, then `python3 -m aifilm.editor ingest <edit> <footage...>`. Lock the script in `script/SCRIPT.md`.
-2. **Select and assemble the talk track.** Pick the takes and trim fluffs with `transcribe` (Whisper large-v3-turbo is cached on this machine) to get a single presenter clip `raw/presenter.mp4`. Its audio is the VO.
+**Steps** (`ae` = `python3 -m aifilm.editor`):
+1. Job folder `projects/icici-direct-<slug>/edit/`. Save the owner's words in `BRIEF.md`, then `ae ingest <edit> <footage...>`. Lock the script in `script/SCRIPT.md`.
+2. **Select and assemble the talk track.** Pick the takes and trim fluffs with `transcribe` (Whisper large-v3-turbo is cached on this machine) to get one presenter clip `raw/presenter.mp4`. Its audio is the VO.
    - A simple trim or concat runs with FFmpeg. A multi-take edit can use Mann's EDL (`validate` / `render`), which needs Mann's own approval gate, or a plain FFmpeg concat recorded in `BRIEF.md`.
-3. **Word times.** Use `python3 studio/align_script.py raw/presenter.wav script/SCRIPT.md words.json` against the locked script (offline), or `transcribe` → `words.json`.
-4. **Face track.**
+3. **Prep the footage.** Run `ae shoot-prep <edit> raw/presenter.mp4`. It writes:
+   - `raw/presenter.prep.mp4`: H.264 yuv420p at a constant rate (rate rule above), all-intra (`--gop 1`), AAC sound;
+   - `raw/presenter.prep.wav`: the 48 kHz sync sound for the mix;
+   - `raw/presenter.prep.json`: the rate choice and both durations. Check that the durations agree.
+   
+   The picture and the WAV share one zero, so lip-sync holds. Use only the prepped file from here on.
+4. **Word times.** Run `python3 studio/align_script.py raw/presenter.prep.wav script/SCRIPT.md words.json` against the locked script (offline), or `transcribe` → `words.json`.
+5. **Beat plan.** One row per line: mode, the animation and its keyword times, subtitle chunks (2-3 words), emphasis pills, the transitions. Write the modes to `shoot.json`:
 
    ```
-   python3 -c "from aifilm.editor import reframe; reframe.track('<edit>', 'raw/presenter.mp4')"
+   {"footage": "raw/presenter.prep.mp4", "split_line": 0.5, "split": {"shift": 0.27, "scale": 1.06},
+    "segments": [{"start": 0, "end": 1.7, "mode": "FULL"}, {"start": 1.7, "end": 5.8, "mode": "SPLIT"}, ...]}
    ```
 
-   This gives the face centre and size every 0.25 s (OpenCV Haar, cached in `<edit>/analysis/`). Turn it into the chin line and the FULL subtitle y per chunk.
-5. **Beat plan.** One row per line: mode, the animation and its keyword times, subtitle chunks (2-3 words), emphasis pills, the transitions. Show it with the storyboard.
-6. **Page** `anim/<name>/index.html`, built as the Animation Editor does: GSAP, one paused `window.__timelines.main`, `window.DUR`, `window.READY`.
-   - The presenter is a `<video>` (H.264 or VP9, muted, `preload="auto"`) inside the clip window, with the three layers above.
-   - All times come from `words.json`.
-7. **Checks.** `overlap.cjs` at 0.1 s, the face/subtitle check, a transition scan, and a 4 fps draft you look through yourself, checking every split move frame by frame for smoothness.
-8. **Storyboard gate.** Run `anim-storyboard <edit> --name <name>`, send the frames and **stop**. Record the owner's exact words with `anim-approve`. Any change needs a new approval.
-9. **Sound and render.**
-   - Make the mix: presenter audio from the footage, plus an optional soft bed 14-18 LU under (only if the owner wants one; the sample's bed is unconfirmed).
-   - `anim-render <edit> --name <name> --audio raw/mix.wav`, aiming for −14 LUFS and −1 dBTP.
+   Show the plan with the storyboard.
+6. **Subtitle bands from the face track.** Run `ae shoot-subs <edit> shoot.json --out anim/<name>/subs`.
+   - It runs `reframe.track()` (OpenCV Haar, every 0.25 s, cached in `analysis/`) and writes `subs.json` and `subs.js` (`window.SUBS`). The page loads `subs.js` with a `<script>` tag.
+   - Each segment gets its centre `y` / `y_px` / `top_px` / `bottom_px`:
+     - FULL: 0.74 H, or lower, so the strip top is ≥ 0.06 H under the chin (chin = face centre + 0.6 × face height). The strip never enters the bottom 12 % H.
+     - SPLIT: on the split line.
+     - ANIM: 0.76 H.
+   - Each mode change gets a `moves` entry: fade out over the first 0.15 s of the move, fade in over the last 0.2 s.
+   - It refuses with the reason when there is no room: a FULL chin too low, or the face on the line in SPLIT. Reframe or change the plan; never let the strip sit on the face.
+   - A segment where no face was tracked is noted; check it by eye or add a manual face box.
+7. **Page** `anim/<name>/index.html`, built as the Animation Editor does: GSAP, one paused `window.__timelines.main`, `window.DUR`, `window.READY`.
+   - The three layers, back to front:
+     - the animation layer `.anim-layer`;
+     - the presenter clip window `.presenter` (`overflow: hidden`, its box is the visible area), holding `<video src="../../raw/presenter.prep.mp4" data-start="0" data-fps="25" muted preload="auto">` with `object-fit: cover`;
+     - the subtitles `.sub`.
+   - Put the `<video>` `src` in the HTML, never set from JS, and list the file in `spec.json` `"footage": ["raw/presenter.prep.mp4"]`.
+   - The renderer seeks every `<video>` to the timeline time on every frame:
+     - `data-start` is the timeline time of the clip's in-point;
+     - `data-in` is the source time of that in-point;
+     - before `data-start` the in-point frame is held, after the end the last frame.
+   - Do not call `play()`; the sound comes from `--audio`.
+   - All times come from `words.json`; subtitle positions come from `subs.js`.
+8. **Checks.**
+   - `node aifilm/editor/anim/overlap.cjs <page> --size 1080x1920 --step 0.1`.
+   - `ae shoot-check <page> --size 1080x1920 --faces <edit>/analysis/<sha>-faces-v1.json`. It fails on any visible `.sub` that touches the tracked face (mapped through the video's real on-screen box and clipped to the presenter window) or covers more than 2 % of its area with animation content. Animation content means `[data-content]`, or `.box`/`.card`/`.chip`/`.tag`/`.chart`/`.hl`/`img`/`svg` inside `.anim-layer`; content under the presenter window counts as hidden.
+   - A transition scan.
+   - A 4 fps draft you look through yourself, checking every split move frame by frame for smoothness.
+9. **Storyboard gate.** Run `anim-storyboard <edit> --name <name>` (its stills are frame-synced too), send the frames and **stop**. Record the owner's exact words with `anim-approve`.
+   - The approval covers the page, `subs.js` and the footage's sha256. Any change to the footage, subtitles or page needs a new approval.
+   - `build` refuses a `<video>` whose file is not declared in `footage`.
+10. **Sound and render.**
+   - Make the mix: `raw/presenter.prep.wav`, plus an optional soft bed 14-18 LU under (only if the owner wants one; the sample's bed is unconfirmed).
+   - Run `anim-render <edit> --name <name> --audio raw/mix.wav`, aiming for −14 LUFS and −1 dBTP. `prepare_audio` fades the last 1 s and stops the sound `end_silence` s before the end, so set `"end_silence": 0` in `spec.json` and end the timeline ≥ 1 s after the presenter's last word, so it is never faded.
    - Compare with the storyboard and deliver the **MP4 only**.
 
-## What our code supports today (checked 2026-12-15)
-**Works now**
-- Transcription and word times: `transcribe` (Whisper large-v3-turbo and small are cached locally) and `studio/align_script.py`.
-- Face track: `reframe.track()` (OpenCV 4.10 Haar). On this sample it found a face in 64 % of the 0.25 s samples (the misses are mostly ANIM scenes).
-- The hand-built GSAP page pipeline, `anim-storyboard` / `anim-approve` / `anim-render` with the approval fingerprint, and `overlap.cjs`.
-- Audio: `anim-render --audio` muxes a WAV and brings it to −14 LUFS.
-- Video in the page's browser: the local Playwright Chromium decodes and seeks both H.264 MP4 and VP9 WebM in a `<video>` element. Tested 2026-12-15 on a 3 s clip of this sample: both loaded, and a seek took ≈ 55-57 ms.
-- Mann's FFmpeg engine: EDL cuts, simple zoom ramps, picture-in-picture inserts, full-frame overlays and ASS subtitles. It cannot animate a split push or a moving clip window.
+## What our code supports today (updated 2026-12-15, after the SHOOT tooling build)
+**Works now (tested with synthetic fixtures in `tests/test_shoot.py`)**
+- **Frame-exact footage in the renderer** (`aifilm/editor/anim/render.cjs`, used by `anim-render` and the `anim-storyboard` stills).
+  - Before each screenshot, every `<video>` is seeked to the timeline time (`data-start`, `data-in`). The renderer waits for `seeked` plus two composited frames, and videos are kept paused and muted.
+  - Tested with a clip whose frame number is burned in as stripes. Rendered frame N shows footage frame N in all 60 frames. 25p footage in a 30 fps render shows the correct (floor) frame every time, and also with long-GOP B-frame H.264. Stills seeked out of order are correct.
+  - Pages without `<video>` run the old path unchanged (test: a timeline-driven square lands on its pixel every frame).
+- **Render speed at 1080x1920** (measured 2026-12-15 with a busy synthetic all-intra clip): ≈ 136 ms per frame with full-frame footage, against ≈ 66 ms without video. A 90 s SHOOT video (2,700 frames) takes ≈ 6 min.
+- **Footage prep** (`shoot-prep`):
+  - HEVC, VFR, 25/50/60 fps phone footage becomes constant-rate all-intra H.264 plus a WAV.
+  - Test: a synthetic HEVC 25p source keeps 25 fps and 75 frames, all I-frames, with the same duration. The flash frame and the beep line up within one frame.
+- **Subtitle placement** (`shoot-subs`) from the face track, with refusal on conflicts. Tests cover FULL default, below-the-chin push, footer limit, the too-low-face conflict, the SPLIT face-on-line conflict and 16:9 sources under `cover`.
+- **Face/subtitle/content check in the page** (`shoot-check`, `anim/subcheck.cjs`). Tests: a strip on the face fails, the same strip on the chest passes, a strip on an animation box fails, and a box hidden under the presenter window does not count.
+- **Approval gate with footage.**
+  - Footage stays in `raw/` and is declared in `spec.json` `footage`; its sha256 is part of the fingerprint.
+  - Hashing is cached by size and mtime (Mann's `hashed`), so a 40 MB+ file is hashed once. Any change to the file invalidates the approval.
+  - An undeclared or missing `<video>` source is refused.
+  - Pages without footage keep exactly their old fingerprint, so earlier approvals stay valid.
+- Still true from before:
+  - transcription and word times (`transcribe`, `studio/align_script.py`);
+  - `reframe.track()` (OpenCV 4.10 Haar; it found a face in 64 % of shoot sample 1's samples, missing mostly the ANIM scenes);
+  - the GSAP page pipeline and `overlap.cjs`;
+  - `anim-render --audio` at −14 LUFS;
+  - Chromium decodes H.264 MP4 and VP9 WebM.
 
-**Missing (needs building before the first SHOOT render)**
-1. **Video frame sync in `aifilm/editor/anim/render.cjs`.** It seeks only the GSAP timeline and screenshots. It does not set the `<video>` time for each frame or wait for `seeked` and the decoded frame, so footage would play at the wrong frame or freeze. This needs a small per-frame hook, used by both the `--stills` storyboard and the full render: set `currentTime` from the timeline for every `video[data-start]`, then await `seeked`. Footage must be encoded with short GOPs or all-intra so seeks are frame-exact.
-2. **Render speed.** About 60 ms per seek plus a screenshot is fine (a 90 s video is ≈ 2,700 frames), but it is not measured at 1080x1920.
-3. **Face-aware subtitle placement and a face/subtitle overlap check.** The face track exists, but nothing turns it into subtitle y positions or tests subtitle vs face. `overlap.cjs` does not know about `<video>` content.
-4. **25 → 30 fps conform without judder.** Not wrapped in a tool. An FFmpeg `minterpolate`/`framerate` conform works but is untested here.
-5. **Fingerprint size.** `anim_fingerprint` hashes every file under `anim/<name>/`. Large footage there works but is slow. Referencing `raw/` footage by hash would be better.
-6. **Multi-take selection.** There is no SHOOT-specific tool to choose takes. Mann's EDL can do it but carries its own gate.
+**Still missing or manual**
+1. **Multi-take selection.** There is no SHOOT-specific tool to choose takes. Use an FFmpeg trim/concat recorded in `BRIEF.md`, or Mann's EDL with its own gate.
+2. **Page template.** There is no SHOOT page template or runtime yet. Each page is hand-built, reading `window.SUBS` and following step 7. The split move, the subtitle fades and the emphasis pills are written by hand in GSAP.
+3. **Manual face boxes.** Where Haar misses (side faces, ANIM-heavy stretches) there is no tool to add a face box. Edit the track JSON by hand only with a note in `BRIEF.md`, or check by eye.
+4. **Not yet run on real owner footage end to end.** The first real job should check render time and file size: all-intra 1080x1920 is ≈ 15-20 Mbit/s, about 200 MB for 90 s, kept in `raw/` and never committed.
 
 **Risks**
-- The owner's footage codec or frame rate (phone HEVC, 25 fps, VFR) needs a conform to constant 30 fps H.264 first.
-- Haar misses side faces. Use a manual face box per shot where the track is missing.
-- Lip-sync drift if the conform changes duration. Keep the audio from the same conformed file.
+- Haar misses side faces. See item 3.
+- The face box from Haar is approximate. The 0.06 H chin gap is the safety margin; `shoot-check` and a look at the draft are still required.
 - The subtitle colour `#B45C32` comes from thin strokes in a 480p WhatsApp copy. Confirm it with a full-resolution client file if one comes.
 
-## Open question for the owner
-- **Palette for SHOOT animations.**
-  - The client shoot uses orange boxes `#ED6324` with white borders, white chart scenes and deep-orange text.
-  - Our ANIMATION format uses dark red `#932C21` boxes, white text and the orange gradient.
-  - Recommendation: follow the shoot sample's palette inside SHOOT videos. It matches the presenter's orange set and the client's own shoot look, and every format-independent owner rule still applies. Until she answers, the sample palette is the default for SHOOT only.
+## Palette for SHOOT animations (owner decision, 2026-12-15)
+SHOOT animations use the shoot sample's orange kit: boxes `#ED6324` with a white border and white text, the white chart scenes with the orange 3D bars, and the orange table palette (all measured above). The dark red `#932C21` boxes stay in the ANIMATION format only. Every format-independent owner rule still applies. Owner: "जो शूट वाला होगा ना उसके में तुम ऑरेंज ही रखना, और जो दूसरा होगा उसके में, जो दूसरा प्लेन एनिमेशन वाला होगा उसमें रेड कर देना।"
 
 ## Not seen yet (SHOOT)
 - A full-resolution client master (exact subtitle orange and font weight).

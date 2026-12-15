@@ -12,6 +12,8 @@ Owner rule 2026-12-07: every ICICI Direct video uses these colours. Values sampl
 | Imagery | realistic soft cutouts (gold coins, money bags, buildings, people) | keep their natural colours; no text on any image |
 
 Wipes: a red `#932C21` circle wipe, orange ground underneath. One type family, bold geometric sans. Built on look A's structure (`../../STYLE_SHEET.md`), recoloured to this brand.
+
+Format note (owner, 2026-12-15): these dark red `#932C21` boxes are for the ANIMATION format. In the SHOOT format (presenter footage) boxes are orange `#ED6324` with a white border, per `SHOOT.md`.
 Aspect: set per video; the first ICICI Direct video (2026-12-07) is 9:16, 1080x1920.
 
 ## Motion (owner, 2026-12-07)

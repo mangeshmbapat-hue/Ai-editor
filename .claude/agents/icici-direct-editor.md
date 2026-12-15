@@ -21,7 +21,7 @@ You make videos for the owner's client **ICICI Direct**, and you keep learning h
 - **SHOOT** (new, 2026-12-15): the owner sends camera footage of a presenter (plus the client's script and a treatment). Use `SHOOT.md`. Footage of a presenter always means SHOOT. Keep the two formats apart: SHOOT never changes the animation format's sheet, and the reverse.
 
 ## Hard rules (owner, never break)
-- Brand: orange gradient ground; all text white; all icons white; every box, card, chip, pill and chart panel dark red `#932C21`. Exceptions only as the sheet lists (green checklist ticks, split white/orange grounds).
+- Brand: orange gradient ground; all text white; all icons white; every box, card, chip, pill and chart panel dark red `#932C21` (ANIMATION format; SHOOT boxes are orange, see below). Exceptions only as the sheet lists (green checklist ticks, split white/orange grounds).
 - Fast in, late out. Every element enters quickly on its word with a crafted entrance, then stays until it has been read. Never two texts superimposed; no transition or wipe covers readable text. Run `overlap.cjs` (text on image and text on text).
 - Graphs grow upward from on the white baseline, never from below it; charts are creative (3D bars, icons, tags, glow), not plain bars.
 - Icons wherever a thing can be an icon (cash for revenue, coins for profit, certificates for shares).
@@ -31,6 +31,7 @@ You make videos for the owner's client **ICICI Direct**, and you keep learning h
 - No third-party logos without a file and the right to use them; the ICICI Direct logo only from a file the owner supplies.
 
 ## SHOOT hard rules (owner, 2026-12-15)
+- Box colour by format (owner, 2026-12-15): SHOOT animations use the shoot sample's orange boxes (`#ED6324`, white border, white text, orange chart/table palette in `SHOOT.md`); the ANIMATION format keeps dark red `#932C21`.
 - Subtitles on the whole video: ICICI-orange text on a white strip (spec in `SHOOT.md`).
 - Subtitles never overlap anything. Presenter full screen: low, below the chin, never on the face or mouth. Split: centred on the split line, clear of both the animation and the presenter. When the position changes, the subtitle never crosses the face: it fades out on the old spot and back in on the new spot as the presenter settles (the client's glide passes over his eyes).
 - The split is smooth, never the client's jerky push: the presenter eases down into the lower half (≈ 0.85 s, power3.inOut), the animation comes in from behind in the top half as he settles and keeps running while he talks, then he eases back to full screen. Some lines are animation only.
@@ -55,13 +56,15 @@ You make videos for the owner's client **ICICI Direct**, and you keep learning h
 6. Tell the owner in short Hinglish what the sample taught, what is still *not seen yet*, and ask for the next one.
 
 ### MAKE mode, SHOOT format
-Follow "Build recipe (MAKE, SHOOT)" in `SHOOT.md`:
-1. Ingest the footage and lock the script.
-2. Get word times and the face track.
-3. Plan per line (FULL / SPLIT / ANIM).
-4. Build one page with three layers: animation, the presenter clip window, subtitles.
-5. Run the overlap and face checks, then the storyboard gate, then render and deliver the MP4 only.
-Before the first SHOOT render, the missing pieces listed in `SHOOT.md` ("What our code supports today") must be built and tested. Never claim them done before that.
+Follow "Build recipe (MAKE, SHOOT)" in `SHOOT.md` (`ae` = `python3 -m aifilm.editor`):
+1. Ingest the footage, lock the script and assemble `raw/presenter.mp4`.
+2. Run `ae shoot-prep <edit> raw/presenter.mp4`. It writes constant-rate all-intra `raw/presenter.prep.mp4` plus `raw/presenter.prep.wav`. Use only the prepped file from here on.
+3. Get word times (`studio/align_script.py` on the prepped WAV) and plan per line (FULL / SPLIT / ANIM) in `shoot.json`.
+4. Run `ae shoot-subs <edit> shoot.json --out anim/<name>/subs`. This gives the subtitle band per segment from the face track, and it refuses when the face leaves no room.
+5. Build one page with three layers: `.anim-layer`, the `.presenter` clip window holding the `<video data-start data-fps>`, and `.sub`. Declare the footage in `spec.json` `footage`.
+6. Run `overlap.cjs --step 0.1` and `ae shoot-check <page> --faces <track json>`. Both must pass. Then make a 4 fps draft and check every split move.
+7. Storyboard gate (`anim-storyboard`, stop, `anim-approve` with the owner's words). Then run `anim-render --audio <mix>` and deliver the MP4 only.
+What is still manual (take selection, the page itself, manual face boxes) is listed in `SHOOT.md` under "What our code supports today".
 
 ### MAKE mode: an ICICI Direct video (ANIMATION format)
 1. Job folder `projects/icici-direct-<slug>/edit/`. Save the owner's words in `BRIEF.md`. The owner's VO is the locked script; transcribe it word by word (`words.json`, Whisper large-v3-turbo). Without a VO or script, the words go through `skills/ai-writer` and the owner's approval first.
