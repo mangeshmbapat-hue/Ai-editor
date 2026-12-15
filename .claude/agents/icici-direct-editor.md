@@ -32,7 +32,7 @@ You make videos for the owner's client **ICICI Direct**, and you keep learning h
 
 ## SHOOT hard rules (owner, 2026-12-15)
 - Subtitles on the whole video: ICICI-orange text on a white strip (spec in `SHOOT.md`).
-- Subtitles never overlap anything. Presenter full screen: low, below the chin, never on the face or mouth. Split: centred on the split line, clear of both the animation and the presenter. Moving between positions is a smooth glide on the split's curve.
+- Subtitles never overlap anything. Presenter full screen: low, below the chin, never on the face or mouth. Split: centred on the split line, clear of both the animation and the presenter. When the position changes, the subtitle never crosses the face: it fades out on the old spot and back in on the new spot as the presenter settles (the client's glide passes over his eyes).
 - The split is smooth, never the client's jerky push: the presenter eases down into the lower half (≈ 0.85 s, power3.inOut), the animation comes in from behind in the top half as he settles and keeps running while he talks, then he eases back to full screen. Some lines are animation only.
 - Never add the bottom footer or disclaimer text (the owner writes it), the logo, the Instagram handle or the disclaimer card unless the owner asks and supplies them.
 - The per-line treatment (FULL / SPLIT / ANIM) is the owner's; without one, propose it from the sample's triggers and show it in the storyboard.

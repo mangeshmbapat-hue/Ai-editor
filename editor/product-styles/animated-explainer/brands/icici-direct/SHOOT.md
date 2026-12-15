@@ -39,7 +39,7 @@ Speech is 2.79 words/s and the loudness is −14.2 LUFS. 8 hard scene changes we
 | Position, presenter full | centre at **70.4 % H** (y ≈ 1352), centred horizontally. The face centre is at 0.40 H and the face box height is 0.19 H, so the chin is at ≈ 0.51 H; the subtitle sits ≈ 0.18 H below the chin, on his chest | stacked around 64-84 % H, over his chest and hands |
 | Position, split | centred **on the split line, 49.8 % H** (y ≈ 956). The strip straddles the edge by ≈ 36 px each side | not seen in split |
 | Position, animation-only | stays at 70.4 % H. On white grounds the strip disappears into the white; over the phone mockup (85-88 s) it covers the phone screen | — |
-| Moving between positions | animated, not cut: it travels with the split on the same linear move (≈ 0.6 s, 70 % → 50 % H going in, 50 % → 70 % H going out) | — |
+| Moving between positions | animated, not cut: it travels with the split on the same linear move (≈ 0.6 s, 70 % → 50 % H going in, 50 % → 70 % H going out). Because the presenter moves down while the strip moves up, the strip **passes over his eyes and face** mid-move (10.75-10.88 s, 30 fps sheet) | — |
 
 Client faults we do **not** copy: the subtitle sat on top of the Instagram handle (72 s), on the phone screen (85-88 s), and on his hands and gestures; the white strip became invisible on white grounds.
 
@@ -124,7 +124,7 @@ Client faults we do **not** copy: the subtitle sat on top of the Instagram handl
   - The presenter clip window's top edge goes from 0 to 50 % H.
   - The footage inside moves down by **0.27 H**, so the face centre goes from ≈ 0.40 H to ≈ 0.67 H, with its head top ≥ 3 % H below the line.
   - Scale goes 1.00 → 1.06 so he feels a touch closer.
-  - The subtitle travels from its FULL spot to the split line.
+  - The subtitle hands over from its FULL spot to the split line without crossing the face (see the subtitle rules).
 - **Smooth playback.**
   - Render at the footage's real frame rate with no pulldown. 25 fps footage is conformed or resampled once, with frame blending if needed, never with repeated frames during the move.
   - Optional 4-6 px vertical motion blur only while the move is fastest.
@@ -142,7 +142,10 @@ Client faults we do **not** copy: the subtitle sat on top of the Instagram handl
 - **FULL position.** Centre at 72-76 % H by default (y ≈ 1380-1460), and always ≥ 0.06 H below the chin from the face track (chin ≈ face centre + 0.6 × face box height). Keep clear of the owner's footer zone, the bottom 12 % H, so the strip never goes below 86 % H. If gestures or a prop come into that band, the subtitle stays put; the band belongs to the subtitle.
 - **SPLIT position.** Centred on the split line (50 % H). The animation keeps its content ≥ 5 % H above the line, and the presenter's head top is ≥ 3 % H below it. The strip then covers only empty ground and wall.
 - **ANIM-only position.** The animation's layout reserves the subtitle band (72-80 % H) empty. On a white ground, the strip gets a 2 px `#F1D9CC` border or a soft shadow so it still reads.
-- **Moves.** When the mode changes, the subtitle travels on the presenter's curve (0.85 s, `power3.inOut`), not as a jump. A chunk that changes mid-move swaps in place.
+- **Moves.** When the mode changes, the subtitle must not cross the face, which the client's straight glide does.
+  - Ours fades out on its old spot in the first 0.15 s of the move, then rises 12 px and fades in on its new spot over the last 0.2 s as the presenter settles.
+  - During the 0.5 s gap nothing is lost, because the next chunk swaps in on its word.
+  - A straight glide is allowed only if the face check passes every 0.1 s of the move.
 - **Checks.** `overlap.cjs` (text vs images and text vs text) plus a face check: no subtitle box may intersect the face box (from the face track) or any animation element at any 0.1 s step.
 
 ### Per-line treatment (what the owner sends)
