@@ -216,6 +216,20 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
 - 2026-12-15 · owner · ICICI Direct SHOOT, new treatment "BG overlay": the ICICI orange background comes OVER the presenter, slightly transparent, so he stays visible behind it at about 30-40 % while he keeps talking. The animations on it are white, realistic and premium. Other new treatments: cut the presenter out with B-roll behind him (over the shoulder), over-the-shoulder titles and counters behind him, and hiding the presenter (audio only) for a full graph. Subtitles stay on the whole video, over animations too, and never overlap anything.
 - 2026-12-15 · observed · ICICI Direct SHOOT (Ratnaveer): a presenter cutout for B-roll behind him works with `u2net_human_seg` on CPU (≈ 0.3 s/frame) plus sofa-colour rejection, a 3-frame temporal median and a guided-filter edge, rendered as a VP9-alpha WebM declared in `footage`. MediaPipe fails here (no libEGL) and BiRefNet is too slow. Fetch Commons photos at the start of a job: bursts of API searches get HTTP 429 for a long time. Details in `SHOOT.md`. (icici-direct)
 
+- 2026-12-15 · owner · ICICI Direct SHOOT, corrections to the Ratnaveer storyboard v1 (newest wins):
+  - BG overlay: the orange ground sits at 80 % opacity over the presenter, so he is only very faintly visible (about 10 %), on every overlay line.
+  - Real things are shown REAL: coins, notes, vehicles, phones, radar and planes are realistic renders or photos (as the Jio reel's gold coins and notes), never flat icons. The owner has asked for this many times.
+  - Images are animated properly: zoom in and show the material close with real motion (push-in along it, pan, parallax, detail reveal), never a pasted image with a slight drift.
+  - Show only the text the brief asks for: no extra boxes or labels (e.g. no extra "CCL" box under "Copper-Clad Laminate", no "(₹ crore)" in a title the owner wrote without it).
+  - Hub icons are good, specific icons; "5G" is written as text inside its circle (no tower or network icon).
+  - Counters are proper rolling-odometer counters in a styled box (digits scroll fast as the number climbs), with realistic coins/notes beside them, never a bare big number.
+  - Follow the owner's slide ORDER even where the VO names things in another order: hold the previous visual over the earlier mention and bring the owner's next slide on its own keyword (Ratnaveer: CCL close-up → layers → PCB).
+  - A process (copper sheet → pathways → PCB) is built as animation: the sheet comes in, the traces draw on over it, then it completes into a finished green PCB. Owner images are only a hint.
+  - Over-the-shoulder cutout: frame the presenter low, cut around the chest/shirt (no full legs or sofa, he must not look like he sits on top of everything).
+  - Counter boxes and name titles are premium (dark red `#932C21` or well-styled orange boxes, depth, glow, animated counters), never a plain box.
+  - Graphs follow the Jio reel's red style: 3D gradient bars on the baseline, icons, good value labels with counters, glow; never white "candle" bars with plain number boxes.
+  Source (relayed by the coordinator): "overlay 80 %… real things REAL… zoom in and show it close… only the text the brief asks for… layers 2nd and PCB 3rd… build it as animation… move the cutout presenter down… she hates the white candle bars… preferred the earlier red graphs" (icici-direct)
+
 ## Production
 - 2026-11-01 · owner · Music gets special attention at every stage: the music brief (hook motif, arc, sync points), a music sketch at the preview gate, recorded samples for lead instruments, every hit and drop checked against the cuts, no copied melodies. Source: "music wale part m specially dhyan rkho sb" (studio)
 - 2026-11-01 · owner · BGM, voice, SFX and foley must be top quality. Source: "make sure ki ... bgm or voice sfx foiley vo top quality ka ho" (ramayana)
