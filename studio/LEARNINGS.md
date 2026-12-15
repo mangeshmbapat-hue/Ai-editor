@@ -239,6 +239,11 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
   - List-row pictures must look real: a realistic modern smartphone (no brand logo) and a realistic commercial airliner, never flat or toy-like drawings.
   - The owner accepts a number on screen that differs from the audio when she has made it final (Net profit CAGR 70.4 while he says 45.8).
 
+- 2026-12-15 · owner · ICICI Direct SHOOT, fixes after the Ratnaveer preview render (newest wins):
+  - End fade: the presenter finishes his last line fully visible. The fade is short and late, starting about 0.25-0.3 s after his last word and ending on the last frame. The audio is never faded under his words (end_silence 0), and the last subtitle stays until the fade.
+  - Between a cut-out/ground section and the next slide, the presenter never pops back for a moment. Hold the section (cards, title, cut-out) until he finishes its line. Then hand over in one clean brand-panel wipe; the swap and any take jump cut happen under the panel. The FULL presenter returns only on the next line's first word ("As a result").
+  - CTA lines get small, elegant theme icons around his head (never on his face or the subtitle, no logos), each on its word: save on "Save", share/send on "share", people on "investor friends", bell on "follow", bulb on "insights". On a light wall: orange badges with a white ring and white icons. They animate in and hold with living motion.
+
 ## Production
 - 2026-11-01 · owner · Music gets special attention at every stage: the music brief (hook motif, arc, sync points), a music sketch at the preview gate, recorded samples for lead instruments, every hit and drop checked against the cuts, no copied melodies. Source: "music wale part m specially dhyan rkho sb" (studio)
 - 2026-11-01 · owner · BGM, voice, SFX and foley must be top quality. Source: "make sure ki ... bgm or voice sfx foiley vo top quality ka ho" (ramayana)

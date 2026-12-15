@@ -289,3 +289,7 @@ SHOOT animations use the shoot sample's orange kit: boxes `#ED6324` with a white
   - Callouts point straight at the layer or part with arrows or leader lines, never boxed labels parked around the frame.
   - Process animations and list pictures must look real: brushed copper, etched traces, a solder-mask PCB with silkscreen, vias and pads; a realistic smartphone (no logo) and a realistic airliner.
   - A number the owner made final stays on screen even if the audio says something else.
+- **Owner fixes after the Ratnaveer preview render (2026-12-15, these win):**
+  - The end fade is short and late: it starts about 0.25-0.3 s after the last spoken word and ends on the last frame. He finishes fully visible, the audio is never faded under words, and the last subtitle stays until the fade.
+  - There is no presenter flash between sections. Hold the section until its line ends, then use one brand-panel wipe that hides the swap and any take jump cut. FULL comes back on the next line's first word.
+  - CTA lines get small theme icons around his head, each on its word (save, share, people, bell for follow, bulb for insights). Use orange badges with a white ring and white icons on the light wall, never on the face or the subtitle, no logos, held with living motion.
