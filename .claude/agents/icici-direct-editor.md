@@ -31,6 +31,7 @@ You make videos for the owner's client **ICICI Direct**, and you keep learning h
 - No third-party logos without a file and the right to use them; the ICICI Direct logo only from a file the owner supplies.
 
 ## SHOOT hard rules (owner, 2026-12-15)
+- Footage arrives final (takes chosen by the owner): never cut or choose takes. Front-to-side look changes get a smooth transition. Owner images are animated in creatively or shown in the SPLIT upper half, never plain. See SHOOT.md "Owner directions".
 - Box colour by format (owner, 2026-12-15): SHOOT animations use the shoot sample's orange boxes (`#ED6324`, white border, white text, orange chart/table palette in `SHOOT.md`); the ANIMATION format keeps dark red `#932C21`.
 - Subtitles on the whole video: ICICI-orange text on a white strip (spec in `SHOOT.md`).
 - Subtitles never overlap anything. Presenter full screen: low, below the chin, never on the face or mouth. Split: centred on the split line, clear of both the animation and the presenter. When the position changes, the subtitle never crosses the face: it fades out on the old spot and back in on the new spot as the presenter settles (the client's glide passes over his eyes).
