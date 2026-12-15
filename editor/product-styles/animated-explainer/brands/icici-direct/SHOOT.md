@@ -209,11 +209,8 @@ Each script line gets one of these treatments, usually from the owner. Without o
 - Lip-sync drift if the conform changes duration. Keep the audio from the same conformed file.
 - The subtitle colour `#B45C32` comes from thin strokes in a 480p WhatsApp copy. Confirm it with a full-resolution client file if one comes.
 
-## Open question for the owner
-- **Palette for SHOOT animations.**
-  - The client shoot uses orange boxes `#ED6324` with white borders, white chart scenes and deep-orange text.
-  - Our ANIMATION format uses dark red `#932C21` boxes, white text and the orange gradient.
-  - Recommendation: follow the shoot sample's palette inside SHOOT videos. It matches the presenter's orange set and the client's own shoot look, and every format-independent owner rule still applies. Until she answers, the sample palette is the default for SHOOT only.
+## Palette for SHOOT animations (owner decision, 2026-12-15)
+SHOOT animations use the shoot sample's orange kit: boxes `#ED6324` with a white border and white text, the white chart scenes with the orange 3D bars, and the orange table palette (all measured above). The dark red `#932C21` boxes stay in the ANIMATION format only. Every format-independent owner rule still applies. Owner: "जो शूट वाला होगा ना उसके में तुम ऑरेंज ही रखना, और जो दूसरा होगा उसके में, जो दूसरा प्लेन एनिमेशन वाला होगा उसमें रेड कर देना।"
 
 ## Not seen yet (SHOOT)
 - A full-resolution client master (exact subtitle orange and font weight).
