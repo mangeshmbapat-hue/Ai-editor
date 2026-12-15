@@ -293,3 +293,10 @@ SHOOT animations use the shoot sample's orange kit: boxes `#ED6324` with a white
   - The end fade is short and late: it starts about 0.25-0.3 s after the last spoken word and ends on the last frame. He finishes fully visible, the audio is never faded under words, and the last subtitle stays until the fade.
   - There is no presenter flash between sections. Hold the section until its line ends, then use one brand-panel wipe that hides the swap and any take jump cut. FULL comes back on the next line's first word.
   - CTA lines get small theme icons around his head, each on its word (save, share, people, bell for follow, bulb for insights). Use orange badges with a white ring and white icons on the light wall, never on the face or the subtitle, no logos, held with living motion.
+- **Owner round-4 corrections (2026-12-15, these win):**
+  - Tech/CCL overlay grounds get a zoomed-in PCB trace pattern merged at about 10-20 % opacity, drifting slowly, with small light pulses along the traces. Keep it subtle.
+  - Slide-to-slide transitions are creative (peel or split into layers, a trace light-sweep wipe, a 3D flip or slice, a circuit mask), never a plain fade or zoom.
+  - Counter cards come in early and the view holds long enough to read.
+  - A name card appears on the spoken name.
+  - CTA: a neat row of orange button chips (icon + label: Save, Share, Follow) on the blank-wall side, each on its word. No icon ring around the head.
+  - On-screen numbers match the audio: the CAGR is 45.8, replacing 70.4.

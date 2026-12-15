@@ -244,6 +244,14 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
   - Between a cut-out/ground section and the next slide, the presenter never pops back for a moment. Hold the section (cards, title, cut-out) until he finishes its line. Then hand over in one clean brand-panel wipe; the swap and any take jump cut happen under the panel. The FULL presenter returns only on the next line's first word ("As a result").
   - CTA lines get small, elegant theme icons around his head (never on his face or the subtitle, no logos), each on its word: save on "Save", share/send on "share", people on "investor friends", bell on "follow", bulb on "insights". On a light wall: orange badges with a white ring and white icons. They animate in and hold with living motion.
 
+- 2026-12-15 · owner · ICICI Direct SHOOT, round-4 corrections to Ratnaveer (newest wins; she wants the preview MP4 straight after the fixes, with no storyboard sent):
+  - Tech/CCL overlay grounds carry a zoomed-in printed-circuit trace pattern merged into the ground at about 10-20 % opacity, like the tower photo in the Jio reel. It moves (slow drift or parallax) with small light pulses running along the traces, and stays subtle so text and images remain perfectly readable. Use it only on tech topics.
+  - Transitions between product slides are creative, never a plain fade or zoom (e.g. the CCL sheet splitting or peeling into its layers, a light sweep along a trace that wipes into the next slide, a 3D flip or slice, a circuit-line mask reveal). The circuit ground keeps running underneath.
+  - Counter cards come in early enough, and the whole view stays long enough for the client to read it before the wipe.
+  - A company-name card appears exactly on the spoken name, not after the sentence; the target price follows right after.
+  - CTA: use a neat vertical or horizontal row of button chips (Save, Share, Follow) on the blank-wall side, each popping in on its word, in theme (orange chip, white icon and label), clear of the face and subtitle. No ring of icons around the head.
+  - On-screen numbers match what the presenter says: the Ratnaveer CAGR became 45.8, as spoken. This supersedes the earlier "70.4 final" decision.
+
 ## Production
 - 2026-11-01 · owner · Music gets special attention at every stage: the music brief (hook motif, arc, sync points), a music sketch at the preview gate, recorded samples for lead instruments, every hit and drop checked against the cuts, no copied melodies. Source: "music wale part m specially dhyan rkho sb" (studio)
 - 2026-11-01 · owner · BGM, voice, SFX and foley must be top quality. Source: "make sure ki ... bgm or voice sfx foiley vo top quality ka ho" (ramayana)
