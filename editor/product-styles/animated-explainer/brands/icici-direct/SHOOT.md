@@ -272,3 +272,14 @@ SHOOT animations use the shoot sample's orange kit: boxes `#ED6324` with a white
 - **Front to side look:** the presenter sometimes talks to camera and sometimes looks to the side. Where he turns from the front look to the side look (a change of angle), put a transition there (for example a smooth punch-in or a soft wipe or flash, cut on his pause), never a jump. For side-look stretches where the face tracker loses him, place the subtitle by the last good face position for that angle, and check the frames by eye.
 - **The owner gives the treatment per line** (FULL / SPLIT / ANIM) and footage that fits it. Follow it exactly.
 - **Owner images:** treat them and bring them in with animation (cutout, parallax, push, layered reveal), or show them in the upper half of a SPLIT the way the sample does. Make it creative and premium, never the sample's plain basic full-bleed image slapped in the half. Ideas include a slow Ken Burns with depth, an image split into layers, a framed card with shadow over a blurred copy of itself, a mask reveal on the keyword, and callout tags on the image.
+- **Owner corrections to the Ratnaveer storyboard v1 (2026-12-15, these win):**
+  - BG overlay = ICICI orange at **80 %** over the presenter (he shows at ≈ 10 %), on every overlay line.
+  - Real objects (coins, notes, vehicles, phones, radar, planes) are realistic photos or renders, never flat icons. Hub icons are specific and good; "5G" is text in its circle.
+  - Owner images get real camera motion: a close push-in along the material, pan, parallax, detail reveal.
+  - Only the text the brief asks for; no extra boxes or labels.
+  - Counters: a styled box with a rolling odometer (digits scroll fast up to the value) and realistic coins/notes beside it.
+  - Keep the owner's slide order; hold the previous visual over an earlier mention in the VO and bring the next slide on its own keyword.
+  - A process is animated (sheet → traces draw on → finished green PCB), not cut out of the owner's image.
+  - Cut-out presenter over a ground: framed low so the frame ends around his chest; no legs or sofa.
+  - Counter and name boxes are premium (dark red `#932C21` or styled orange, depth and glow). Graphs use the Jio reel's red 3D style (gradient bars on the baseline, icons, counters, glow), never white candle bars.
+
