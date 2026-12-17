@@ -5,6 +5,7 @@ The owner's standing rules for the studio agents (social, researcher, writer, di
 Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (project)`. The kind is `owner` (the owner said it), `result` (real performance numbers) or `observed` (a check we ran).
 
 ## Global
+- 2026-12-17 · owner · Make every video the owner asks for in **9:16 (1080×1920)** by default, unless they name another size for that piece. Why: the owner works in vertical reels. Source: "9.16 M DO FORMAT SARI JO JO MANGU 9.16 DENA" (all)
 - 2026-11-01 · owner · The director/orchestrator never writes the script. A separate writer agent writes it, it is critiqued, and the owner approves it before any voice, music, picture or render work. Why: earlier scripts were weak. Source: "tumhari script bhut bekar hoti h ... ai writer agent se likhvao ... phle script approval le. fir kaam kre" (studio)
 - 2026-11-01 · owner · Work as a coordinated team: viral topics → research → script → style, format and duration → making. Agents coordinate through the project files, not in isolation. Source: "ye sab agent ek dusre se cordinate kreke hi kaam kre" (studio)
 - 2026-11-01 · owner · Record every piece of owner feedback in this file and apply it from then on (the `studio-learn` skill). Source: "jo jo chije batata jau usko update krte jao" (studio)
