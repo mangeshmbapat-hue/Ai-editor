@@ -300,3 +300,6 @@ SHOOT animations use the shoot sample's orange kit: boxes `#ED6324` with a white
   - A name card appears on the spoken name.
   - CTA: a neat row of orange button chips (icon + label: Save, Share, Follow) on the blank-wall side, each on its word. No icon ring around the head.
   - On-screen numbers match the audio: the CAGR is 45.8, replacing 70.4.
+
+### Client feedback (2026-12-21)
+- Text and graphs are 2D; all other designs stay 3D. Graphs are flat 2D bars or lines that grow from the baseline. Which text treatments count as 3D (bevelled red boxes, 3D flip-ins, rolling digits) is being confirmed with the owner.

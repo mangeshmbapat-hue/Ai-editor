@@ -251,6 +251,7 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
   - A company-name card appears exactly on the spoken name, not after the sentence; the target price follows right after.
   - CTA: use a neat vertical or horizontal row of button chips (Save, Share, Follow) on the blank-wall side, each popping in on its word, in theme (orange chip, white icon and label), clear of the face and subtitle. No ring of icons around the head.
   - On-screen numbers match what the presenter says: the Ratnaveer CAGR became 45.8, as spoken. This supersedes the earlier "70.4 final" decision.
+- 2026-12-21 · owner (client feedback) · ICICI Direct: text and graphs are 2D; every other design (objects, products, photos, PCB, coins, phone, plane, layer splits) stays 3D. Graphs become flat 2D bars or lines (no 3D caps or side faces; they still grow up from the baseline). What counts as "3D text" in our builds (the gradient/bevel red boxes, flip-in cards, rolling odometer digits) is being confirmed with the owner. Source: "jo text aur graph hain vo 2D design mein rahein aur baaki jo designs hain vo 3D mein hi rahein" (Ratnaveer client feedback)
 
 ## Production
 - 2026-11-01 · owner · Music gets special attention at every stage: the music brief (hook motif, arc, sync points), a music sketch at the preview gate, recorded samples for lead instruments, every hit and drop checked against the cuts, no copied melodies. Source: "music wale part m specially dhyan rkho sb" (studio)
