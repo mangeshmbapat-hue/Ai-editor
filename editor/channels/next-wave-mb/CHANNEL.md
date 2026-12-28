@@ -1,6 +1,15 @@
 # Next Wave MB: channel sheet
 
-The owner's own Instagram channel (brief 2026-12-28): daily reels in which she explains newspaper news on camera. She sends the recorded footage and says what kind of reel it is. We return the finished edit.
+The owner's own Instagram channel (brief 2026-12-28). We make two things for it:
+- **Reels:** daily, she explains newspaper news on camera. She sends the footage and says what kind of reel it is.
+- **Carousels:** 4 or 5 slides on one topic. She sends the topic and the colours. See "Carousels" below.
+
+## Approved look (owner, 2026-12-28)
+From the layout sample she picked the **explainer** and **food** frames as the style to keep:
+- Explainer: deep blue ground (`#101a4d`, `#17256b`), flat white and yellow drawings, a bold white and yellow headline, and a **row of buildings along the bottom**.
+- Food: the real picture inside a **square, rounded, white-bordered frame** on a warm ground, with its name in bold above it, never on the picture.
+
+Use this flat, bold look first. Other looks still come in when she names them.
 
 ## Fixed for every reel (owner)
 - **Size:** 9:16, 1080x1920. Never ask.
@@ -30,6 +39,21 @@ If she does not name a type, choose the one that fits and say which one with the
 - Instagram's own caption and buttons cover the bottom of a reel. Keep words, faces and key action between y 960 and y 1540, and left of x 960. Let the background run to the bottom edge.
 - Type: Baloo 2 ExtraBold for Hindi and Latin, Dela Gothic One (the logo's face) for big English words.
 - Music: an original or licensed bed 18 LU under her voice, ducked while she speaks. No sound effects.
+
+## Carousels
+**Owner's rules:** one topic, 4 or 5 slides. The person the topic is about appears as a picture, with related things and icons. Some words big and bold, some small. She gives the topic and the colours. Storyboard first.
+
+**Ours:** 1080x1350 (4:5). The approved look above, with her colours in the theme variables. Slide 1 is the hook with the person in a square frame, the middle slides give one idea each, and the last asks a question or gives the next step. The skyline runs on from slide to slide. The circle logo is top right on every slide, larger on the last.
+
+1. Make `projects/next-wave-<date>-<slug>/carousel/` and save her words in `BRIEF.md`.
+2. Research the topic. Every fact, number, name and quote on a slide needs a source in `FACTS.md`; leave out what cannot be confirmed.
+3. Write the slide words: at most about 6 big words and 2 short small lines per slide.
+4. The person's picture: hers first, then a free-licensed photo with credit. Never an invented face for a real person.
+5. Copy `carousel/` (keep its `../template/assets` paths working), replace the demo words and art, and run `node render.cjs index.html out --draft`.
+6. Send `storyboard.png` with the sources and **stop**. Her OK covers both the words and the pictures; save it word for word in `BRIEF.md`.
+7. After the OK, run `node render.cjs index.html out` and send the slide PNGs in order. Any change to the words needs her OK again.
+
+The five slides in `carousel/index.html` are demo content.
 
 ## Studio rules that apply
 - No subtitles unless she asks for that reel. Key words and numbers in the bottom half are fine.
