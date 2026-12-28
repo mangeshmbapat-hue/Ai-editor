@@ -45,6 +45,8 @@ If she does not name a type, choose the one that fits and say which one with the
 
 **Ours:** 1080x1350 (4:5). Bold white and accent type on a deep ground, square white frames, a real city photo along the bottom, with her colours in the theme variables. Slide 1 is the hook with the real photo of the person or thing, the middle slides give one idea each, and the last asks a question or gives the next step.  The circle logo is top right on every slide, larger on the last.
 
+**References she sent (2026-12-28), the kind of carousel she means:** https://www.instagram.com/p/Dgoj6UJEthD/ and https://www.instagram.com/p/DhaMg_EpTay/ . 4-5 pictures back to back on one subject. She names the font and the style for each carousel; follow them exactly. **Not studied yet:** Instagram was blocked in that session, so do not claim to know their look until the slides have been seen.
+
 1. Make `projects/next-wave-<date>-<slug>/carousel/` and save her words in `BRIEF.md`.
 2. Research the topic. Every fact, number, name and quote on a slide needs a source in `FACTS.md`; leave out what cannot be confirmed.
 3. Write the slide words: at most about 6 big words and 2 short small lines per slide.
