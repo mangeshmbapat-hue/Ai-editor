@@ -1,0 +1,13 @@
+{
+  "composition": "index.html",
+  "aspect": "9:16",
+  "duration": 12,
+  "end_silence": 0,
+  "footage": ["raw/presenter.prep.mp4"],
+  "storyboard": [
+    {"t": 2, "what": "DEMO story: cartoon"},
+    {"t": 5, "what": "DEMO explainer: finance"},
+    {"t": 8, "what": "DEMO vox: paper cutout"},
+    {"t": 11, "what": "DEMO food: real picture"}
+  ]
+}

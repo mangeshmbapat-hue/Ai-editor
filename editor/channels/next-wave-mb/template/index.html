@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<!-- Next Wave MB reel page. Copy this folder to projects/<slug>/edit/anim/<name>/, replace the demo scenes with the reel's own,
+     and set the footage path, its size and the face. The four scenes here are DEMO ART for the layout, not reel content. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="nextwave.js"></script>
+<style>
+@font-face { font-family: 'Baloo'; src: url(assets/baloo-2-devanagari-800-normal.woff2); unicode-range: U+0900-097F, U+200C-200D, U+20B9; }
+@font-face { font-family: 'Baloo'; src: url(assets/baloo-2-latin-800-normal.woff2); unicode-range: U+0000-00FF; }
+@font-face { font-family: 'Dela'; src: url(assets/dela-gothic-one-latin-400-normal.woff2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Baloo', sans-serif; }
+.presenter { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; overflow: hidden; background: #222; }
+.stage { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; overflow: hidden; }
+.scene { position: absolute; inset: 0; visibility: hidden; }
+.scene svg { position: absolute; inset: 0; width: 1080px; height: 960px; }
+.seam { position: absolute; left: 0; top: 955px; width: 1080px; height: 10px; background: #ffe500; }
+.logo { filter: drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
+.t { position: absolute; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="stage anim-layer">
+    <!-- 1 STORY: cartoon -->
+    <div class="scene" id="s1">
+      <svg viewBox="0 0 1080 960">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a4a"/><stop offset=".6" stop-color="#ffd27a"/></linearGradient></defs>
+        <rect width="1080" height="960" fill="url(#sky)"/><circle cx="560" cy="250" r="150" fill="#fff1b8"/>
+        <path d="M0 400Q180 270 380 380T760 350T1080 380V960H0Z" fill="#e58a4d"/><path d="M0 500Q260 410 540 490T1080 470V960H0Z" fill="#7fae4b"/><path d="M0 640Q300 580 600 630T1080 610V960H0Z" fill="#5c9440"/>
+        <g id="tree"><path d="M925 640C945 480 930 380 900 290L950 300C985 400 985 520 990 640Z" fill="#7a4a2b"/><g fill="#3f7d3a"><ellipse cx="920" cy="220" rx="190" ry="90"/><ellipse cx="840" cy="265" rx="120" ry="60"/><ellipse cx="1010" cy="280" rx="130" ry="66"/></g><ellipse cx="900" cy="195" rx="120" ry="45" fill="#569a4b"/></g>
+        <g id="lion" stroke="#4a2412" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+          <path id="tail" d="M195 590C90 580 80 470 130 430" fill="none" stroke-width="20" stroke="#e8a23d"/><circle cx="133" cy="422" r="28" fill="#8a4318"/>
+          <path d="M190 690C170 540 260 480 370 490C470 500 500 570 490 700Z" fill="#f0ae48"/>
+          <path d="M225 640v95h70v-80M400 655v80h72v-95" fill="#f0ae48"/>
+          <g id="lhead"><path d="M400 210C450 175 520 190 540 235C600 235 635 290 615 340C650 390 625 455 570 465C545 520 470 535 425 505C370 530 300 505 290 450C235 430 220 365 255 325C235 270 275 220 330 225C345 195 380 190 400 210Z" fill="#9a4b1b"/>
+          <circle cx="322" cy="272" r="30" fill="#f0ae48"/><circle cx="540" cy="272" r="30" fill="#f0ae48"/><ellipse cx="432" cy="365" rx="128" ry="122" fill="#f7bf5d"/>
+          <ellipse cx="385" cy="335" rx="25" ry="31" fill="#fff"/><ellipse cx="482" cy="335" rx="25" ry="31" fill="#fff"/><circle cx="393" cy="340" r="13" fill="#2b140a"/><circle cx="490" cy="340" r="13" fill="#2b140a"/>
+          <path d="M352 296q28 -20 54 -8M514 296q-28 -20 -54 -8" fill="none" stroke-width="10"/><ellipse cx="434" cy="418" rx="66" ry="48" fill="#ffe6b5"/><path d="M412 390h44l-22 25z" fill="#4a2412"/><path id="mouth" d="M402 428Q434 470 468 428Z" fill="#b3322c"/></g>
+        </g>
+        <g id="rabbit" stroke="#4b4a55" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M745 735C715 640 750 590 800 590C855 590 885 645 860 735Z" fill="#f3f1f5"/><ellipse cx="762" cy="430" rx="21" ry="72" fill="#f3f1f5" transform="rotate(-10 762 430)"/><ellipse cx="833" cy="430" rx="21" ry="72" fill="#f3f1f5" transform="rotate(12 833 430)"/><ellipse cx="763" cy="435" rx="9" ry="50" fill="#ffb3c1" stroke="none" transform="rotate(-10 763 435)"/><ellipse cx="832" cy="435" rx="9" ry="50" fill="#ffb3c1" stroke="none" transform="rotate(12 832 435)"/>
+          <circle cx="798" cy="538" r="70" fill="#f3f1f5"/><ellipse cx="772" cy="526" rx="14" ry="19" fill="#fff"/><ellipse cx="822" cy="526" rx="14" ry="19" fill="#fff"/><circle cx="768" cy="528" r="8" fill="#22202a"/><circle cx="818" cy="528" r="8" fill="#22202a"/><path d="M788 552h16l-8 9z" fill="#ff8fa3"/><path d="M780 572Q796 586 812 572" fill="none"/><path d="M750 650Q700 630 690 585" fill="none" stroke-width="22" stroke="#f3f1f5"/>
+        </g>
+      </svg>
+    </div>
+    <!-- 2 EXPLAINER: finance -->
+    <div class="scene" id="s2">
+      <svg viewBox="0 0 1080 960">
+        <rect width="1080" height="960" fill="#101a4d"/><circle cx="860" cy="120" r="420" fill="#17256b"/>
+        <g fill="#fff"><path d="M90 300L290 190L490 300V330H90Z"/><rect x="80" y="520" width="420" height="40"/><rect x="110" y="330" width="360" height="22" opacity=".8"/></g><g fill="#ffe500" id="pil"><rect x="130" y="360" width="46" height="155"/><rect x="218" y="360" width="46" height="155"/><rect x="306" y="360" width="46" height="155"/><rect x="394" y="360" width="46" height="155"/></g><circle cx="290" cy="265" r="26" fill="#101a4d"/>
+        <g fill="#1d2f85"><path d="M0 960V720h120v-70h110v110h90v-60h130v90h100v-130h120v80h90v-50h130v90h90v-60h100V960Z"/></g><g fill="#ffe500" opacity=".55"><path d="M150 690h22v26h-22zM185 690h22v26h-22zM350 740h22v26h-22zM400 740h22v26h-22zM575 700h22v26h-22zM620 700h22v26h-22zM800 730h22v26h-22zM845 730h22v26h-22z"/></g><path d="M560 560H960" stroke="#fff" stroke-width="6"/><g id="bars"><rect x="590" y="455" width="74" height="105" fill="#5f7bff"/><rect x="694" y="385" width="74" height="175" fill="#5f7bff"/><rect x="798" y="290" width="74" height="270" fill="#ffe500"/></g>
+        <path id="arr" d="M600 400Q730 350 850 205" fill="none" stroke="#ff4d5e" stroke-width="13" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/><path id="arh" d="M868 178l-50 28 38 26z" fill="#ff4d5e"/>
+      </svg>
+      <div class="t" style="left:80px;top:62px;font-size:76px;color:#fff">लोन महँगा <span style="color:#ffe500">क्यों?</span></div>
+    </div>
+    <!-- 3 VOX: paper cutout -->
+    <div class="scene" id="s3">
+      <svg viewBox="0 0 1080 960">
+        <defs><pattern id="gp" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#cdbf9d" stroke-width="2"/></pattern><filter id="ps"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-opacity=".35"/></filter><filter id="tr"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
+        <clipPath id="cc"><rect x="160" y="132" width="700" height="396"/></clipPath></defs>
+        <rect width="1080" height="960" fill="#efe4c8"/><rect width="1080" height="960" fill="url(#gp)"/>
+        <g id="swipe"><path d="M40 470C300 400 700 520 1050 420L1040 560C700 640 300 520 50 600Z" fill="#d8262c" filter="url(#tr)"/></g>
+        <g id="photo" transform="rotate(-2.5 510 330)"><g filter="url(#ps)"><rect x="140" y="112" width="740" height="436" fill="#fbf6e8" filter="url(#tr)"/></g><image href="assets/demo-court.jpg" x="160" y="132" width="700" height="396" preserveAspectRatio="xMidYMid slice" clip-path="url(#cc)" style="filter:grayscale(1) sepia(.25) contrast(1.15)"/></g>
+        <ellipse id="ring" cx="700" cy="262" rx="128" ry="112" fill="none" stroke="#d8262c" stroke-width="11" pathLength="1" stroke-dasharray="1" transform="rotate(-6 700 262)"/>
+      </svg>
+      <div class="t" id="tape" style="left:250px;top:560px;font-size:80px;color:#ffe500;background:#d8262c;padding:6px 42px 0;transform:rotate(-2deg)">कोर्ट का फैसला</div>
+    </div>
+    <!-- 4 FOOD: real picture -->
+    <div class="scene" id="s4">
+      <svg viewBox="0 0 1080 960"><rect width="1080" height="960" fill="#c8361d"/><circle cx="540" cy="480" r="470" fill="#db4a26"/></svg>
+      <div class="t" style="left:0;width:1080px;text-align:center;top:28px;font-size:88px;color:#fff">समोसा <span style="color:#ffe500">₹20</span></div>
+      <div style="position:absolute;left:190px;top:150px;width:700px;height:470px;border-radius:44px;overflow:hidden;border:10px solid #fff;box-shadow:0 18px 40px rgba(60,10,0,.45)"><img id="food" src="assets/demo-food.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 62%" alt=""></div>
+    </div>
+  </div>
+  <div class="presenter">
+    <video id="me" src="../../raw/presenter.prep.mp4" data-start="0" data-fps="30" muted preload="auto"></video>
+  </div>
+  <div class="seam"></div>
+  <img class="logo" id="logo" src="assets/logo.png" alt="Next Wave MB">
+</div>
+<script>
+  const place = NW.fit(document.getElementById('me'), { w: 1080, h: 1920 }, { x: 0.5, y: 0.36, h: 0.17 });  // from the face track
+  NW.logo(document.getElementById('logo'), place.face);
+  const tl = gsap.timeline({ paused: true }), D = 3;
+  ['s1', 's2', 's3', 's4'].forEach((id, i) => {
+    const t = i * D; tl.set('#' + id, { visibility: 'visible' }, t); if (i < 3) tl.set('#' + id, { visibility: 'hidden' }, t + D);
+  });
+  tl.from('#lion', { x: -420, duration: .7, ease: 'power3.out' }, 0).from('#rabbit', { x: 420, duration: .7, ease: 'back.out(1.3)' }, .4)
+    .to('#lhead', { rotation: 3, svgOrigin: '432 480', duration: .5, yoyo: true, repeat: 3, ease: 'sine.inOut' }, .8).to('#mouth', { scaleY: .35, svgOrigin: '434 428', duration: .16, yoyo: true, repeat: 11 }, .8)
+    .to('#rabbit', { y: -16, duration: .3, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 1.1);
+  tl.from('#bars rect', { scaleY: 0, transformOrigin: '50% 100%', stagger: .25, duration: .5, ease: 'power3.out' }, D + .3).fromTo('#arr', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .7 }, D + 1).from('#arh', { opacity: 0, duration: .1 }, D + 1.65).from('#pil rect', { scaleY: 0, transformOrigin: '50% 100%', stagger: .08, duration: .4 }, D);
+  tl.from('#photo', { y: 700, rotation: 8, duration: .6, ease: 'power3.out' }, 2 * D).from('#swipe', { scaleX: 0, transformOrigin: '0% 50%', duration: .5 }, 2 * D + .3).from('#tape', { scale: 0, duration: .4, ease: 'back.out(1.5)' }, 2 * D + .7).fromTo('#ring', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .6 }, 2 * D + 1.1);
+  tl.fromTo('#food', { scale: 1 }, { scale: 1.08, duration: D, ease: 'none' }, 3 * D);
+  tl.set({}, {}, 4 * D);
+  window.__timelines = { main: tl }; window.DUR = 4 * D;
+  Promise.all([...document.images].map(i => i.decode().catch(() => 0)).concat(document.fonts.load('800 40px Baloo', 'अA'))).then(() => { window.READY = true; });
+</script>
+</body>
+</html>
