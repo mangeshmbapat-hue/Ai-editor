@@ -41,9 +41,9 @@ If she does not name a type, choose the one that fits and say which one with the
 - Music: an original or licensed bed 18 LU under her voice, ducked while she speaks. No sound effects.
 
 ## Carousels
-**Owner's rules:** one topic, 4 or 5 slides. The person the topic is about appears as a picture, with related things and icons. Some words big and bold, some small. She gives the topic and the colours. Storyboard first.
+**Owner's rules:** one topic, 4 or 5 slides. The person the topic is about appears as a picture, with related things and icons. Some words big and bold, some small. She gives the topic and the colours. **Carousels are real** ("crousel real honge", 2026-12-28): real photos of the person, places and things, never drawn or cartoon art. Icons stay small and only support the photo. Storyboard first.
 
-**Ours:** 1080x1350 (4:5). The approved look above, with her colours in the theme variables. Slide 1 is the hook with the person in a square frame, the middle slides give one idea each, and the last asks a question or gives the next step. The skyline runs on from slide to slide. The circle logo is top right on every slide, larger on the last.
+**Ours:** 1080x1350 (4:5). Bold white and accent type on a deep ground, square white frames, a real city photo along the bottom, with her colours in the theme variables. Slide 1 is the hook with the real photo of the person or thing, the middle slides give one idea each, and the last asks a question or gives the next step.  The circle logo is top right on every slide, larger on the last.
 
 1. Make `projects/next-wave-<date>-<slug>/carousel/` and save her words in `BRIEF.md`.
 2. Research the topic. Every fact, number, name and quote on a slide needs a source in `FACTS.md`; leave out what cannot be confirmed.
@@ -53,7 +53,7 @@ If she does not name a type, choose the one that fits and say which one with the
 6. Send `storyboard.png` with the sources and **stop**. Her OK covers both the words and the pictures; save it word for word in `BRIEF.md`.
 7. After the OK, run `node render.cjs index.html out` and send the slide PNGs in order. Any change to the words needs her OK again.
 
-The five slides in `carousel/index.html` are demo content.
+The five slides in `carousel/index.html` are demo content. Their pictures come from `editor/library/stock/`: "Mumbai Skyline at Night.jpg" by Cididity Hat (CC BY-SA 3.0); "₹2000 Indian Rupee Banknote.jpg" by Ravi Dwivedi (CC BY-SA 4.0); "Coins of the Indian rupee.png" by ChiK (CC BY-SA 4.0); "Citizen SLD-100NR calculator.jpg" by LoMit (CC BY-SA 4.0).
 
 ## Studio rules that apply
 - No subtitles unless she asks for that reel. Key words and numbers in the bottom half are fine.
