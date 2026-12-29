@@ -97,6 +97,9 @@ The five slides in `carousel/index.html` are demo content. Their pictures come f
 10. Mix `raw/mix.wav` (her voice plus the bed), then `ae anim-render <edit> --name reel --audio raw/mix.wav`. Check lip-sync, loudness (-14 LUFS, -1 dBTP) and frames against the storyboard.
 11. Deliver the MP4 only. Add a row to the log.
 
+## Fixed for every reel (owner, 2026-12-29)
+The bear reel is the model. Without asking again: her video on top and the cartoon below, half and half; logo at the same size and place (104 px, 52 px from the top, 44 px from the side); Hindi subtitles in the same white-on-see-through-grey box; the presenter grade below; only the pauses at the start and end cut; first picture on screen from frame 0; fade to black at the end; storyboard first. The cartoon should get a little better each time.
+
 ## Presenter grade
 Her rule (2026-12-29): the presenter must look sharp, bright and rich in colour with deeper blacks, never washed out, over-exposed (she asked for the exposure down once), blurry or yellow. Crop and scale the footage once with ffmpeg to its exact 1080x960 size, so the page shows it 1:1. The chain she accepted for the first reel's phone footage (crop is for that framing):
 
@@ -110,4 +113,4 @@ crop=1215:1080:400:0,hqdn3d=1.2:1:4:4,scale=1080:960:flags=lanczos,format=gbrp,c
 ## Log
 | Date | Reel | Type and look | Her verdict |
 |---|---|---|---|
-| 2026-12-29 | Bear in the temple (65 s) | Cartoon story, her newspaper cutting, bear picture from her | Storyboard approved after five rounds; video sent, verdict pending |
+| 2026-12-29 | Bear in the temple (65 s) | Cartoon story, her newspaper cutting, bear picture from her | Storyboard approved after five rounds; accepted 2026-12-29 after two rounds of video corrections ("thk h") |
