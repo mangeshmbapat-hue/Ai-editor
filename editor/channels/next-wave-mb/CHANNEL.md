@@ -91,17 +91,17 @@ The five slides in `carousel/index.html` are demo content. Their pictures come f
 4. Take her face position from `reframe.track()` (median box). A sideways 16:9 recording is cropped around her.
 5. Copy `template/` to `anim/reel/`. Set the footage size, frame rate and face in `NW.fit`. If it returns `soft: true`, the zoom is above 1.25x: use a looser fit. Set the duration to the footage.
 6. Write the beat plan: time, her words, what the bottom half shows. Then replace the demo scenes and delete the `demo-*` pictures. Time everything from the word times.
-7. Check: `node aifilm/editor/anim/overlap.cjs <page> --size 1080x1920 --step 0.1`, and look at every storyboard frame yourself.
+7. The very first frame (t = 0) must already show the first picture, never an empty or black lower half: put a storyboard frame at 0. A place that appears twice (such as the temple with its murti) looks the same both times. Check: `node aifilm/editor/anim/overlap.cjs <page> --size 1080x1920 --step 0.1`, and look at every storyboard frame yourself.
 8. **Storyboard gate.** `ae anim-storyboard <edit> --name reel`, with a frame for every beat. Send low-resolution numbered frames (540x960) in an even grid, each with its time and her words. The logo is already on them so that she approves the exact picture. **Stop.**
 9. On her OK, `ae anim-approve` with her exact words. For a correction, change only that part and show that part again.
 10. Mix `raw/mix.wav` (her voice plus the bed), then `ae anim-render <edit> --name reel --audio raw/mix.wav`. Check lip-sync, loudness (-14 LUFS, -1 dBTP) and frames against the storyboard.
 11. Deliver the MP4 only. Add a row to the log.
 
 ## Presenter grade
-Her rule (2026-12-29): the presenter must look sharp, bright and rich in colour with deeper blacks, never washed out, blurry or yellow. Crop and scale the footage once with ffmpeg to its exact 1080x960 size, so the page shows it 1:1. The chain she accepted for the first reel's phone footage (crop is for that framing):
+Her rule (2026-12-29): the presenter must look sharp, bright and rich in colour with deeper blacks, never washed out, over-exposed (she asked for the exposure down once), blurry or yellow. Crop and scale the footage once with ffmpeg to its exact 1080x960 size, so the page shows it 1:1. The chain she accepted for the first reel's phone footage (crop is for that framing):
 
 ```
-crop=1215:1080:400:0,hqdn3d=1:0.8:2:2,scale=1080:960:flags=lanczos,format=gbrp,curves=master='0/0 0.06/0.022 0.25/0.235 0.5/0.55 0.75/0.815 0.92/0.95 1/0.995':blue='0/0 0.5/0.535 1/1':red='0/0 0.5/0.49 1/0.99',format=yuv444p,vibrance=intensity=0.16,eq=saturation=1.06,unsharp=13:13:0.25:3:3:0,unsharp=5:5:1.0:3:3:0
+crop=1215:1080:400:0,hqdn3d=1.2:1:4:4,scale=1080:960:flags=lanczos,format=gbrp,curves=master='0/0 0.06/0.02 0.25/0.215 0.5/0.49 0.75/0.735 0.92/0.885 1/0.95':blue='0/0 0.5/0.53 1/1':red='0/0 0.5/0.49 1/0.99',cas=0.55,format=yuv444p,vibrance=intensity=0.18,eq=saturation=1.08,unsharp=11:11:0.3:3:3:0,unsharp=5:5:0.8:3:3:0
 ```
 
 ## Template
