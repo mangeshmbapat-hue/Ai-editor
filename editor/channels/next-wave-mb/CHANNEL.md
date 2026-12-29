@@ -103,3 +103,4 @@ The five slides in `carousel/index.html` are demo content. Their pictures come f
 ## Log
 | Date | Reel | Type and look | Her verdict |
 |---|---|---|---|
+| 2026-12-29 | Bear in the temple (65 s) | Cartoon story, her newspaper cutting, bear picture from her | Storyboard approved after five rounds; video sent, verdict pending |
