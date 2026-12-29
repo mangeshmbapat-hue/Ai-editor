@@ -97,6 +97,13 @@ The five slides in `carousel/index.html` are demo content. Their pictures come f
 10. Mix `raw/mix.wav` (her voice plus the bed), then `ae anim-render <edit> --name reel --audio raw/mix.wav`. Check lip-sync, loudness (-14 LUFS, -1 dBTP) and frames against the storyboard.
 11. Deliver the MP4 only. Add a row to the log.
 
+## Presenter grade
+Her rule (2026-12-29): the presenter must look sharp, bright and rich in colour with deeper blacks, never washed out, blurry or yellow. Crop and scale the footage once with ffmpeg to its exact 1080x960 size, so the page shows it 1:1. The chain she accepted for the first reel's phone footage (crop is for that framing):
+
+```
+crop=1215:1080:400:0,hqdn3d=1:0.8:2:2,scale=1080:960:flags=lanczos,format=gbrp,curves=master='0/0 0.06/0.022 0.25/0.235 0.5/0.55 0.75/0.815 0.92/0.95 1/0.995':blue='0/0 0.5/0.535 1/1':red='0/0 0.5/0.49 1/0.99',format=yuv444p,vibrance=intensity=0.16,eq=saturation=1.06,unsharp=13:13:0.25:3:3:0,unsharp=5:5:1.0:3:3:0
+```
+
 ## Template
 `template/` runs on the same page pipeline as the other editors. Its four scenes (lion and rabbit, loan, court, samosa) are demo art for the layout, not reel content. The two demo pictures are from `editor/library/stock/`: "Supreme Court of India, inside buildings 02" by Pinakpani and "Samosa with Chutney" by Gaurav Dhwaj Khadka, both CC BY-SA 4.0 from Wikimedia Commons, resized. The fonts are under the OFL.
 
