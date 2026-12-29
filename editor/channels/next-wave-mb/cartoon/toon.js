@@ -2,8 +2,10 @@
 const INK='#2b160c';let _s=7;const rnd=()=>(_s=_s*16807%2147483647)/2147483647,rr=(a,b)=>a+rnd()*(b-a);
 const g=(x,y,s,h,c='',f=0)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})"><g class="${c}">${h}</g></g>`;
 const o=`stroke="${INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"`;
-/* the owner's own bear picture (assets/bhalu.png, licensed stock, kept in the job folder and never committed): faces left, feet at y 0 */
-const bear=()=>`<ellipse cx="10" cy="-4" rx="270" ry="18" fill="#000" opacity=".25"/><g class="bd"><image href="assets/bhalu.png" x="-300" y="-347" width="590" height="353"/></g>`;
+/* the owner's own bear picture, cut into its parts so that it can walk, sit and move its head: faces left, feet at y 0.
+   d = head angle: below 0 looks down, above 0 looks up */
+const bi=n=>`<image href="assets/b-${n}.png" width="1016" height="${n=='sit'?640:608}"/>`;
+const bear=(pose='walk',d=0)=>`<ellipse cx="${pose=='sit'?-60:10}" cy="-4" rx="${pose=='sit'?210:270}" ry="18" fill="#000" opacity=".25"/><g transform="translate(-300 -347) scale(.5807)"><g class="bd">${pose=='sit'?bi('sit'):`<g class="l2">${bi('fh')}</g><g class="l3">${bi('ff')}</g>${bi('trunk')}<g class="l4">${bi('nh')}</g><g class="l1">${bi('nf')}</g>`}<g transform="rotate(${d} 285 175)"><g class="hd">${bi('head')}</g></g></g></g>`;
 /* people: whole cartoon characters with a drawn face, facing right; feet at y 0, about 370 tall */
 const SK='#c98a5c',SKD='#a96c42',ob=`stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
 const limb=(d,c,w=26)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+10}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
