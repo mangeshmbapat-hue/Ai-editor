@@ -20,7 +20,7 @@ Use this flat, bold look first. Other looks still come in when she names them.
 - **Trim (owner, 2026-12-29):** start on the first spoken word and end when the presenter stops, cutting only the silent start and end. Leave everything between untouched. Finish with a fade to black.
 - **Picture and sound:** only a light colour correction, and none if the phone picture is already good. Light noise reduction on the voice if it needs it.
 - **Subtitles, when she asks:** every spoken word in Hindi, white, on a see-through grey rounded box with the room showing through it.
-- **Cartoon stories:** as realistic as possible, showing each thing the presenter says as he says it.
+- **Cartoon stories:** everything in the bottom half is drawn cartoon, in the flat, outlined look of the lion-and-rabbit frame in `template/` (2026-12-29). No photographs, no cut-out animals or people, no "painted" photos. Characters are whole and stand on the ground, never half a body in the air. No human faces: people are full silhouettes. Show exactly what the presenter says, as he says it; do not ask about it. Drawn bear, trees, places and silhouettes to reuse: `cartoon/toon.js`.
 - **Check the footage against her brief first.** On 2026-12-29 the brief described a tiger story but the uploaded clip told a bear-in-a-temple story.
 - **Order of work:** low-resolution storyboard first, then her OK, then the finished edit.
 
@@ -40,7 +40,7 @@ If she does not name a type, choose the one that fits and say which one with the
 
 ## Editor's choices (ours, change them when she says so)
 - A 10 px yellow line (`#ffe500`, the logo's colour) on the join between the halves.
-- Logo 104 px wide (she found 168 px much too big, 2026-12-29), top right, 44 px from the side and 116 px from the top. It goes to the top left only if her face would come under it (`NW.logo`).
+- Logo 104 px wide (she found 168 px much too big, 2026-12-29), top right, 44 px from the side and 52 px from the top (she asked for it higher, 2026-12-29). It goes to the top left only if her face would come under it (`NW.logo`).
 - Instagram's own caption and buttons cover the bottom of a reel. Keep words, faces and key action between y 960 and y 1540, and left of x 960. Let the background run to the bottom edge.
 - Type: Baloo 2 ExtraBold for Hindi and Latin, Dela Gothic One (the logo's face) for big English words.
 - Music: an original or licensed bed 18 LU under her voice, ducked while she speaks. No sound effects.

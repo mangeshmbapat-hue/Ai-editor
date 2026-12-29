@@ -16,7 +16,7 @@ window.NW = {
   },
   /* The logo sits top right; it moves to the top left only when the face would come under it. */
   logo(el, face) {
-    const D = 104, m = 44, top = 116, hit = cx => face && Math.abs(face.cx - cx) < face.h * 0.45 + D / 2 && face.cy - face.h * 0.7 < top + D;
+    const D = 104, m = 44, top = 52, hit = cx => face && Math.abs(face.cx - cx) < face.h * 0.45 + D / 2 && face.cy - face.h * 0.7 < top + D;
     const right = this.W - m - D / 2, left = m + D / 2, side = hit(right) && !hit(left) ? 'left' : 'right';
     Object.assign(el.style, { position: 'absolute', width: D + 'px', height: D + 'px', top: top + 'px', [side]: m + 'px' });
     return side;
