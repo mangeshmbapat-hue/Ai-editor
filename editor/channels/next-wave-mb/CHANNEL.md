@@ -40,6 +40,14 @@ If she does not name a type, choose the one that fits and say which one with the
 - Type: Baloo 2 ExtraBold for Hindi and Latin, Dela Gothic One (the logo's face) for big English words.
 - Music: an original or licensed bed 18 LU under her voice, ducked while she speaks. No sound effects.
 
+## Her background (owner, 2026-12-29)
+When her recording's background is poor, or is the same as in recent reels, it may be replaced with a good professional one.
+- Do it when she asks. Otherwise suggest it with the storyboard and show the same frame both ways; her OK decides.
+- Use a generic studio, office, bookshelf, newsroom or plain gradient, slightly blurred, matched to her light and colour. Never a named or recognisable place she was not in, and no channel's or company's logo.
+- Pictures come from free-licensed sources (stock library, Pexels, Pixabay, Commons), not Google image results, because those are usually copyrighted.
+- Cutout method: "Presenter cutout" in `editor/product-styles/animated-explainer/brands/icici-direct/SHOOT.md` (`u2net_human_seg`). Check hair, fingers and flicker on full-width frames. If the edge is not clean, keep her real background and blur or grade it instead.
+- Not yet tested on her footage.
+
 ## Carousels
 **Owner's rules:** one topic, 4 or 5 slides. The person the topic is about appears as a picture, with related things and icons. Some words big and bold, some small. She gives the topic and the colours. **Carousels are real** ("crousel real honge", 2026-12-28): real photos of the person, places and things, never drawn or cartoon art. Icons stay small and only support the photo. Storyboard first.
 
