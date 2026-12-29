@@ -16,7 +16,12 @@ Use this flat, bold look first. Other looks still come in when she names them.
 - **Top half:** her recorded camera video, for the whole reel.
 - **Bottom half:** visuals about what she is saying at that moment, for the whole reel, changing with her words.
 - **Logo:** the circle logo (`logo-circle.png`) in the top corner.
-- **Music:** a light bed that never covers her voice.
+- **Music:** a light bed that never covers the voice, unless she says no music for that reel (as on 2026-12-29).
+- **Trim (owner, 2026-12-29):** start on the first spoken word and end when the presenter stops, cutting only the silent start and end. Leave everything between untouched. Finish with a fade to black.
+- **Picture and sound:** only a light colour correction, and none if the phone picture is already good. Light noise reduction on the voice if it needs it.
+- **Subtitles, when she asks:** every spoken word in Hindi, white, on a see-through grey rounded box with the room showing through it.
+- **Cartoon stories:** as realistic as possible, showing each thing the presenter says as he says it.
+- **Check the footage against her brief first.** On 2026-12-29 the brief described a tiger story but the uploaded clip told a bear-in-a-temple story.
 - **Order of work:** low-resolution storyboard first, then her OK, then the finished edit.
 
 ## Reel types (she names the type; mix them over time)
@@ -35,14 +40,14 @@ If she does not name a type, choose the one that fits and say which one with the
 
 ## Editor's choices (ours, change them when she says so)
 - A 10 px yellow line (`#ffe500`, the logo's colour) on the join between the halves.
-- Logo 168 px wide, top right, 44 px from the side and 116 px from the top. It goes to the top left only if her face would come under it (`NW.logo`).
+- Logo 104 px wide (she found 168 px much too big, 2026-12-29), top right, 44 px from the side and 116 px from the top. It goes to the top left only if her face would come under it (`NW.logo`).
 - Instagram's own caption and buttons cover the bottom of a reel. Keep words, faces and key action between y 960 and y 1540, and left of x 960. Let the background run to the bottom edge.
 - Type: Baloo 2 ExtraBold for Hindi and Latin, Dela Gothic One (the logo's face) for big English words.
 - Music: an original or licensed bed 18 LU under her voice, ducked while she speaks. No sound effects.
 
 ## Her background (owner, 2026-12-29)
 When her recording's background is poor, or is the same as in recent reels, it may be replaced with a good professional one.
-- Do it when she asks. Otherwise suggest it with the storyboard and show the same frame both ways; her OK decides.
+- **Only when she says so for that reel** (owner, 2026-12-29). Never change it on your own.
 - Use a generic studio, office, bookshelf, newsroom or plain gradient, slightly blurred, matched to her light and colour. Never a named or recognisable place she was not in, and no channel's or company's logo.
 - Pictures come from free-licensed sources (stock library, Pexels, Pixabay, Commons), not Google image results, because those are usually copyrighted.
 - Cutout method: "Presenter cutout" in `editor/product-styles/animated-explainer/brands/icici-direct/SHOOT.md` (`u2net_human_seg`). Check hair, fingers and flicker on full-width frames. If the edge is not clean, keep her real background and blur or grade it instead.
